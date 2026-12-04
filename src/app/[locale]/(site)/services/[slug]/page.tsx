@@ -8,7 +8,9 @@ import { getContent, getI18n, getLocale } from "@/i18n/server";
 import { buildMetadata } from "@/lib/seo";
 import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
 import { routes } from "@/lib/routes";
-import { ButtonLink, Arrow } from "@/components/ui/Button";
+import Image from "next/image";
+import { ButtonLink, AnchorButton, Arrow } from "@/components/ui/Button";
+import { whatsappHref } from "@/config/site";
 import { Eyebrow, Section, SectionHeading } from "@/components/ui/Section";
 import { CategoryGlyph } from "@/components/visuals/CategoryGlyph";
 import { ProjectCard } from "@/components/portfolio/ProjectCard";
@@ -45,6 +47,7 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
   const catCopy = c.categories[category.id];
   const sp = t.servicePage;
   const related = service.related.map((slug) => projects.find((p) => p.slug === slug)!).filter(Boolean);
+  const offerPhotos = copy.offer ? (related.find((p) => p.images.length > 0)?.images ?? []) : [];
   const others = categories
     .flatMap((cat) => cat.services)
     .filter((slug): slug is ServiceSlug => slug !== service.slug)
@@ -90,6 +93,59 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
             </ButtonLink>
           </div>
         </section>
+      )}
+
+      {/* Prices + free mockup offer, with real photos (signage) */}
+      {copy.offer && (
+        <Section labelledBy="offer" className="border-b border-line">
+          <div className="grid gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <h2 id="offer" className="text-h3 font-medium">{copy.offer.title}</h2>
+              <p className="mt-4 text-fg-muted">{copy.offer.lead}</p>
+              <ul className="mt-8 border-t border-line">
+                {copy.offer.prices.map((pr) => (
+                  <li key={pr.name} className="border-b border-line py-5">
+                    <div className="flex items-baseline justify-between gap-4">
+                      <span className="text-lg font-medium">{pr.name}</span>
+                      <span className="shrink-0 font-mono text-signal-soft">{pr.price}</span>
+                    </div>
+                    <p className="mt-1 text-sm text-fg-muted">{pr.note}</p>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 text-sm text-fg-subtle">{copy.offer.footnote}</p>
+              {whatsappHref() && (
+                <AnchorButton
+                  href={whatsappHref(copy.offer.waMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="primary"
+                  arrow
+                  data-track={`offer-${service.slug}`}
+                  className="mt-8 w-full sm:w-auto"
+                >
+                  {copy.offer.cta}
+                </AnchorButton>
+              )}
+            </div>
+            {offerPhotos.length > 0 && (
+              <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:col-span-7 lg:grid-cols-4">
+                {offerPhotos.map((img, i) => (
+                  <li key={img.src} className="overflow-hidden border border-line bg-ink-900">
+                    <Image
+                      src={img.src}
+                      alt={`${copy.offer!.photosAlt} (${i + 1})`}
+                      width={img.width}
+                      height={img.height}
+                      className="aspect-[6/7] size-full object-cover"
+                      sizes="(min-width: 1024px) 15vw, (min-width: 640px) 33vw, 50vw"
+                    />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </Section>
       )}
 
       {/* Problems solved */}

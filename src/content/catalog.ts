@@ -23,6 +23,7 @@ export const serviceSlugs = [
 export type ServiceSlug = (typeof serviceSlugs)[number];
 
 export const projectSlugs = [
+  "enseignes-realisations",
   "maison-crousty",
   "bendenia-food",
   "meat-love",
@@ -114,7 +115,7 @@ export const services: Service[] = [
   { slug: "creation-site-web", category: "web", related: ["cyno-protection-service", "bendenia-food"] },
   { slug: "site-e-commerce", category: "web", related: ["bendenia-food", "storeiq"] },
   { slug: "applications-web", category: "web", related: ["storeiq", "signcraft-3d"] },
-  { slug: "enseignes-lumineuses", category: "signage", related: ["signcraft-3d", "pharmacie-digitale"] },
+  { slug: "enseignes-lumineuses", category: "signage", related: ["enseignes-realisations", "signcraft-3d"] },
   { slug: "print-supports", category: "signage", related: ["maison-mia", "bendenia-food"] },
   { slug: "publicite-meta-google", category: "marketing", related: ["yesir-design", "maison-crousty"] },
   { slug: "seo-local", category: "marketing", related: ["pharmacie-digitale", "maison-mia"] },
@@ -128,6 +129,15 @@ export const services: Service[] = [
  * progress — they are displayed publicly on every project card and page.
  */
 export const projects: Project[] = [
+  {
+    slug: "enseignes-realisations",
+    category: "signage",
+    status: "completed",
+    services: ["enseignes-lumineuses"],
+    cover: "brand",
+    featured: true,
+    images: Array.from({ length: 8 }, (_, i) => ({ src: `/projects/enseignes/0${i + 1}.jpg`, width: 900, height: 1050 })),
+  },
   {
     slug: "maison-crousty",
     category: "products",

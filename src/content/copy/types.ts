@@ -23,6 +23,17 @@ export interface ServiceCopy {
   process: { title: string; text: string }[];
   clients: string[];
   includes: string[];
+  /** Optional price list + free-mockup offer shown near the top of the service page. */
+  offer?: {
+    title: string;
+    lead: string;
+    prices: { name: string; price: string; note: string }[];
+    footnote: string;
+    cta: string;
+    /** Prefilled WhatsApp message. */
+    waMessage: string;
+    photosAlt: string;
+  };
 }
 
 export interface ProjectCopy {

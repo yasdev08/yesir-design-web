@@ -201,6 +201,19 @@ const fr: ContentCopy = {
       ],
       clients: ["Commerces et boutiques", "Restaurants, cafés et pâtisseries", "Pharmacies et cliniques", "Showrooms et agences", "Centres de formation"],
       includes: ["Signalétique professionnelle", "Enseignes lumineuses", "Lettres 3D", "Design de façade", "Habillage de devanture"],
+      offer: {
+        title: "Maquette 3D gratuite en 24 h",
+        lead: "Envoyez une photo de votre façade sur WhatsApp : nous vous renvoyons la maquette 3D de votre enseigne sur VOTRE façade, avec le prix exact. Vous ne payez rien avant d'être convaincu.",
+        prices: [
+          { name: "Panneau lumineux (caisson LED)", price: "dès 20 000 DA", note: "Idéal pour un premier commerce ou un petit budget." },
+          { name: "Lettres 3D lumineuses", price: "dès 35 000 DA", note: "Lettres boîtier rétroéclairées, effet halo, visibles de loin." },
+          { name: "Façade complète", price: "sur devis", note: "Habillage, lettres 3D et éclairage, selon les dimensions." },
+        ],
+        footnote: "Fabrication et pose à Oran et Mascara · Acompte de 30 % à la validation · Délai 5 à 7 jours.",
+        cta: "Envoyer la photo de ma façade",
+        waMessage: "Salam YESIR DESIGN, je veux une maquette 3D gratuite de mon enseigne. Voici la photo de ma façade :",
+        photosAlt: "Enseigne réalisée par YESIR DESIGN",
+      },
     },
     "print-supports": {
       name: "Print & supports publicitaires",
@@ -401,6 +414,15 @@ const fr: ContentCopy = {
         "Nous avons travaillé sur l'organisation des contenus, la conception d'un site adapté au mobile et la mise en avant des moyens de contact, en cohérence avec l'identité de l'entreprise.",
       scope: ["Structure et contenus du site", "Design responsive", "Développement et mise en ligne", "Mise en avant des canaux de contact"],
       coverAlt: "Illustration d'une interface de site web sur fond bleu nuit, en référence au projet MB Pub.",
+    },
+    "enseignes-realisations": {
+      name: "Enseignes réalisées",
+      kind: "Lettres 3D · Caissons lumineux · Façades",
+      summary: "Une sélection d'enseignes fabriquées et posées pour des commerces : lettres 3D, logos lumineux, caissons et façades.",
+      context: "Crèmerie, salon, agence de voyages, magasin de compléments, cabinet : chaque commerce avait besoin d'une façade lisible de jour et visible la nuit.",
+      approach: "Pour chaque projet : maquette sur la façade réelle, validation du prix, fabrication en atelier (lettres boîtier, LED, plexiglas, PVC) puis pose.",
+      scope: ["Lettres 3D rétroéclairées", "Logos lumineux découpés", "Caissons LED", "Façades complètes", "Pose sur site"],
+      coverAlt: "Enseigne en lettres 3D blanches « CRÈMERIE » posée sur une façade.",
     },
     "maison-crousty": {
       name: "Maison Crousty",

@@ -157,6 +157,19 @@ const en: ContentCopy = {
       ],
       clients: ["Shops and boutiques", "Restaurants, cafés and bakeries", "Pharmacies and clinics", "Showrooms and agencies", "Training centres"],
       includes: ["Professional signage", "Illuminated signs", "3D lettering", "Facade design", "Storefront branding"],
+      offer: {
+        title: "Free 3D mockup within 24 h",
+        lead: "Send a photo of your storefront on WhatsApp: we send back a 3D mockup of your sign on YOUR storefront, with the exact price. You pay nothing until you are convinced.",
+        prices: [
+          { name: "Illuminated panel (LED lightbox)", price: "from 20,000 DA", note: "Ideal for a first shop or a small budget." },
+          { name: "Illuminated 3D letters", price: "from 35,000 DA", note: "Backlit channel letters with a halo effect, visible from afar." },
+          { name: "Full storefront", price: "on quote", note: "Cladding, 3D letters and lighting, depending on size." },
+        ],
+        footnote: "Fabrication and installation in Oran and Mascara · 30% deposit on approval · 5 to 7 days.",
+        cta: "Send a photo of my storefront",
+        waMessage: "Hello YESIR DESIGN, I'd like a free 3D mockup of my sign. Here is a photo of my storefront:",
+        photosAlt: "Sign made by YESIR DESIGN",
+      },
     },
     "print-supports": {
       name: "Print & advertising materials",
@@ -350,6 +363,15 @@ const en: ContentCopy = {
       approach: "We worked on content organisation, a mobile-friendly website design and prominent contact options, consistent with the company's identity.",
       scope: ["Site structure and content", "Responsive design", "Development and launch", "Prominent contact channels"],
       coverAlt: "Illustration of a website interface on a midnight-blue background, referencing the MB Pub project.",
+    },
+    "enseignes-realisations": {
+      name: "Signs we made",
+      kind: "3D letters · Lightboxes · Storefronts",
+      summary: "A selection of signs fabricated and installed for local businesses: 3D letters, illuminated logos, lightboxes and storefronts.",
+      context: "A creamery, a salon, a travel agency, a supplement store, a clinic: each needed a storefront that reads by day and stands out at night.",
+      approach: "For every project: a mockup on the real storefront, price approval, workshop fabrication (channel letters, LED, acrylic, PVC), then installation.",
+      scope: ["Backlit 3D letters", "Cut illuminated logos", "LED lightboxes", "Full storefronts", "On-site installation"],
+      coverAlt: "White 3D letter sign reading “CRÈMERIE” installed on a storefront.",
     },
     "maison-crousty": {
       name: "Maison Crousty",

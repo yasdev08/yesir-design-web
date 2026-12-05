@@ -30,6 +30,7 @@ export function GET() {
     `- [About the agency](${url("fr", routes.about)})`,
     `- [Request a quote](${url("fr", routes.quote)})`,
     `- [Restaurants: animated TV menu + QR menu, prices and examples](${url("fr", routes.restaurants)})`,
+    `- [Backlit LED logo signs in 3 sizes (70×35, 100×50, 120×80 cm)](${url("fr", routes.signs)})`,
     `- [Contact](${url("fr", routes.contact)})`,
     "",
     "## Services",

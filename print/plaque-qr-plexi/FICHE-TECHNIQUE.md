@@ -33,7 +33,9 @@ Pour une impression **verso** (au dos, vue à travers le plexi), l'atelier doit 
 - Ordre d'impression recto : **blanc d'abord, puis couleur** (le blanc rend la couleur opaque et le QR lisible).
 - Le carré blanc derrière le QR est **obligatoire** : sans lui, le QR n'est pas lisible sur un support transparent.
 - Tous les textes sont **vectorisés** (aucune police nécessaire). Aucune image matricielle : 100 % vectoriel.
-- Couleurs : bleu YESIR `#2B63F0` (≈ C85 M60 J0 N0), bleu clair `#6B8BFF`, encre `#0B0B0D`.
+- Couleurs (charte v1.0) : Electric Blue `#2A4DFF` (≈ C84 M70 J0 N0 — demander une épreuve), Blue on Dark `#6B8BFF` (petits textes sur mur sombre), YESIR Black `#0B0B0D`.
+- Logo posé depuis le fichier maître SVG (`brand/logos/`), jamais retapé. Coin bleu et DESIGN toujours en bleu ; Y et YESIR en noir (version claire) ou blanc (version sombre).
+- Typographies (vectorisées) : Bricolage Grotesque 600 (titre), Inter 500 (appel à scanner), IBM Plex Mono 500 (services, pied), IBM Plex Sans Arabic 500.
 
 ## Deux versions
 - **clair** : textes foncés → pour un mur clair, une vitre ou une porte vitrée.

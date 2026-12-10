@@ -16,7 +16,7 @@ URL = "https://yesir-design-web.vercel.app/qr"
 W, H = 150.0, 200.0          # plate (mm)
 R_CORNER = 8.0               # plate corner radius
 HOLE_D, HOLE_INSET = 8.0, 12.0
-BLUE, SKY, INK, WHITE = "#2B63F0", "#6B8BFF", "#0B0B0D", "#FFFFFF"
+BLUE, SKY, INK, WHITE = "#2A4DFF", "#6B8BFF", "#0B0B0D", "#FFFFFF"   # Electric Blue, Blue on Dark, YESIR Black (brand v1.0)
 
 # ---------------------------------------------------------------- fonts / text
 class Face:
@@ -55,33 +55,53 @@ def text_path(face, text, size, x, y, anchor="middle", tracking=0.0, rtl=False, 
         pen_x += adv[i] + (tracking if i < n - 1 else 0)
     return " ".join(c for c in d if c), width
 
+# Brand typography (guidelines §06): Bricolage Grotesque 600 headings, Inter text, IBM Plex Mono labels.
 F = {
-    "bold": Face(f"{FONTS}/InterTight-700-latin-static.ttf"),
-    "medium": Face(f"{FONTS}/InterTight-500-latin-static.ttf"),
-    "mono": Face(f"{FONTS}/JetBrainsMono-500-latin.ttf"),
-    "wordmark": Face(f"{FONTS}/Michroma-400-latin.ttf"),
-    "arabic": Face(f"{FONTS}/IBMPlexSansArabic-500-arabic.ttf"),
+    "display": Face(f"{FONTS}/Bricolage-600.ttf"),
+    "medium": Face(f"{FONTS}/Inter-500.ttf"),
+    "mono": Face(f"{FONTS}/PlexMono-500.ttf"),
+    "arabic": Face(f"{FONTS}/PlexArabic-500.ttf"),
 }
 
 # ---------------------------------------------------------------- brand mark
-MARK_W, MARK_H = 172, 181
-MARK_BLUE = [(0, 0.75), (47.5, 0.75), (75.75, 44), (53.25, 79)]
-MARK_WHITE = [(130.75, 0), (172, 0), (105, 100.75), (105, 123.25), (65.75, 180.75), (65.75, 96.5), (92.5, 59.5), (102.5, 70.75), (102.5, 49.5), (100.75, 46.5)]
+# The logo is artwork: placed from the brand-kit SVG master (outlined letters), never retyped.
+import re
+LOGO_SVG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../brand/logos/yesir-lockup-horizontal-dark.svg")
+_paths = re.findall(r' d="([^"]*)"', open(LOGO_SVG).read())
+MASTER = {"wedge": _paths[0], "y": _paths[1], "yesir": _paths[2], "design": _paths[3]}
+MARK_T = (0.2093, 27.58, 33.58)          # transform of the mark group inside the master
+LOCKUP_BOX = (28.00, 30.91, 472.22, 111.50)  # tight bounds of the artwork in master units
 
-def poly(points, s, ox, oy):
-    return "M" + " L".join(f"{x * s + ox:.3f} {y * s + oy:.3f}" for x, y in points) + " Z"
+def xform(d, s, tx, ty):
+    """Scale + translate a path made of absolute M/L/H/V/Q/Z commands (the master uses only these)."""
+    out, cmd = [], None
+    toks = re.findall(r"[MLHVQZ]|-?\d+\.?\d*", d)
+    i = 0
+    while i < len(toks):
+        t = toks[i]
+        if t.isalpha():
+            cmd = t; out.append(t); i += 1
+            if cmd == "Z": continue
+        if cmd in "ML":
+            out.append(f"{float(toks[i]) * s + tx:.3f} {float(toks[i + 1]) * s + ty:.3f}"); i += 2
+        elif cmd == "H":
+            out.append(f"{float(toks[i]) * s + tx:.3f}"); i += 1
+        elif cmd == "V":
+            out.append(f"{float(toks[i]) * s + ty:.3f}"); i += 1
+        elif cmd == "Q":
+            out.append(" ".join(f"{float(toks[i + k]) * s + (tx if k % 2 == 0 else ty):.3f}" for k in range(4))); i += 4
+    return " ".join(out)
 
 def lockup(cx, top, height):
-    """YESIR DESIGN lockup, proportions from the brand file. Returns dict of colored paths + bbox."""
-    s = height / MARK_H                      # mm per mark unit (lockup uses same unit system as Logo.tsx)
-    total_w = (758 - 38) * s                 # lockup viewBox width 720 units
-    ox = cx - total_w / 2 - 38 * s           # translate so lockup is centered
-    oy = top - 134 * s
-    blue = poly(MARK_BLUE, s, ox + 40.5 * s, oy + 138 * s)
-    mark = poly(MARK_WHITE, s, ox + 40.5 * s, oy + 138 * s)
-    yesir, _ = text_path(F["wordmark"], "YESIR", 82 * s, ox + 266 * s, oy + 239 * s, "start", target_width=490 * s * 0.985)
-    design, _ = text_path(F["wordmark"], "DESIGN", 34 * s, ox + 273 * s, oy + 295 * s, "start", target_width=481 * s * 0.96)
-    return {"blue": [blue, design], "main": [mark, yesir], "bbox": (ox + 38 * s, top, total_w, height * 186 / 181)}
+    """Horizontal lockup centred on cx, artwork `height` mm tall. Returns paths by role + bbox."""
+    bx, by, bw, bh = LOCKUP_BOX
+    s = height / bh
+    tx, ty = cx - (bx + bw / 2) * s, top - by * s
+    ms, mx, my = MARK_T
+    mark = lambda d: xform(d, ms * s, mx * s + tx, my * s + ty)
+    return {"wedge": mark(MASTER["wedge"]), "y": mark(MASTER["y"]),
+            "yesir": xform(MASTER["yesir"], s, tx, ty), "design": xform(MASTER["design"], s, tx, ty),
+            "bbox": (cx - bw * s / 2, top, bw * s, height)}
 
 # ---------------------------------------------------------------- QR
 qr = segno.make(URL, error="q", micro=False)
@@ -132,22 +152,39 @@ def build(variant):
     def add(d, fill):
         el.append(("white" if fill == WHITE else "color", fill, d))
 
-    # logo
-    lk = lockup(W / 2, 15.5, 13.0)
-    mark_blue, design_word = lk["blue"]
-    add(mark_blue, BLUE)                                  # the mark's blue arm stays brand blue
-    add(design_word, SKY if dark_wall else BLUE)          # "DESIGN" lighter on dark walls for legibility
-    for d in lk["main"]: add(d, main_col)
+    # logo — wedge and DESIGN always brand blue; Y and YESIR black on light grounds, white on dark (brand §03)
+    lk = lockup(W / 2, 17.0, 12.5)
+    add(lk["wedge"], BLUE)
+    add(lk["design"], BLUE)
+    add(lk["y"], main_col)
+    add(lk["yesir"], main_col)
+    assert lk["bbox"][2] < W - 2 * (HOLE_INSET + HOLE_D / 2 + 2), "logo collides with the standoff holes"
 
-    # eyebrow
-    d, _ = text_path(F["mono"], "SITES WEB · MENUS QR · ÉCRANS TV · ENSEIGNES", 3.0, W / 2, 43.5, tracking=0.32)
-    add(d, accent)
-    assert _ < W - 2 * 12, "services line too wide"
-    # headline
-    d, _ = text_path(F["bold"], "Du pixel", 12.5, W / 2, 59.0, tracking=-0.3)
+    # service line: UPPERCASE mono, items separated by a blue • (brand §08)
+    items = ["SITES WEB", "MENUS QR", "ÉCRANS TV", "ENSEIGNES"]
+    size, trk, gap = 2.9, 0.35, 2.2
+    parts = [text_path(F["mono"], it, size, 0, 0, "start", tracking=trk)[1] for it in items]
+    dot_w = text_path(F["mono"], "•", size, 0, 0, "start")[1]
+    total = sum(parts) + (len(items) - 1) * (dot_w + 2 * gap)
+    assert total < W - 2 * 12, "services line too wide"
+    x = W / 2 - total / 2
+    for k, it in enumerate(items):
+        d, w = text_path(F["mono"], it, size, x, 43.5, "start", tracking=trk)
+        add(d, sub_col); x += w
+        if k < len(items) - 1:
+            d, _ = text_path(F["mono"], "•", size, x + gap, 43.5, "start")
+            add(d, accent); x += dot_w + 2 * gap
+
+    # headline — Bricolage 600, tracked -2%, one word in blue
+    hs = 12.5; ht = -0.02 * hs
+    d, _ = text_path(F["display"], "Du pixel", hs, W / 2, 59.0, tracking=ht)
     add(d, main_col)
-    d, _ = text_path(F["bold"], "à la façade.", 12.5, W / 2, 72.0, tracking=-0.3)
-    add(d, accent)
+    pieces = [("à la ", main_col), ("façade", BLUE if not dark_wall else BLUE), (".", main_col)]
+    widths = [text_path(F["display"], t, hs, 0, 0, "start", tracking=ht)[1] for t, _ in pieces]
+    x = W / 2 - (sum(widths) + ht * (len(pieces) - 1)) / 2
+    for (t, col), w in zip(pieces, widths):
+        d, _ = text_path(F["display"], t, hs, x, 72.0, "start", tracking=ht)
+        add(d, col); x += w + ht
 
     # QR tile (white ink, always — dark modules on white = reliable scan on any wall)
     tile, tx, ty = 82.0, (W - 82.0) / 2, 80.0

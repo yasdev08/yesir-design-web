@@ -7,7 +7,7 @@ export function Steps({ copy }: { copy: RestaurantsCopy }) {
       <div className="mx-auto max-w-6xl px-4 py-16 sm:py-20">
         <p className="font-mono text-xs uppercase tracking-[0.16em] text-lp-sky rtl:tracking-normal">{s.eyebrow}</p>
         <h2 id="steps-title" className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl rtl:tracking-normal">{s.title}</h2>
-        <ol className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-lp-line bg-lp-line sm:grid-cols-2 lg:grid-cols-5">
+        <ol className="mt-10 grid gap-px overflow-hidden rounded-card border border-lp-line bg-lp-line sm:grid-cols-2 lg:grid-cols-5">
           {s.items.map((step, i) => (
             <li key={step.title} className="bg-lp-ink p-6">
               <span className="font-mono text-sm font-semibold text-lp-sky" dir="ltr">{String(i + 1).padStart(2, "0")}</span>

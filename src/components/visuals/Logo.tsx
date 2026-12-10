@@ -1,55 +1,86 @@
 import { cn } from "@/lib/cn";
+import {
+  BRAND,
+  LOCKUP_DESIGN,
+  LOCKUP_MARK_TRANSFORM,
+  LOCKUP_VIEWBOX,
+  LOCKUP_YESIR,
+  MARK_VIEWBOX,
+  MARK_WEDGE,
+  MARK_Y,
+} from "./brand-paths";
 
-/**
- * Official YESIR DESIGN mark, vectorised from the brand logo.
- * Coordinates in a 172 × 181 box: a blue left arm and a white right arm/stem
- * with its characteristic notch.
+export const BRAND_BLUE = BRAND.blue;
+
+type Pt = [number, number];
+
+/*
+ * The brand-kit mark is drawn only with straight segments, so its outline is
+ * also available as polygons for the decorative pixel/blueprint visuals.
+ * Master coordinates (500-unit box) scaled down to a 172-unit box.
  */
+const K = 172 / 497;
+const scale = (pts: Pt[]): Pt[] => pts.map(([x, y]) => [+((x - 2) * K).toFixed(2), +((y - 2) * K).toFixed(2)]);
+
 export const MARK = {
   width: 172,
-  height: 181,
-  blue: [[0, 0.75], [47.5, 0.75], [75.75, 44], [53.25, 79]] as [number, number][],
-  white: [
-    [130.75, 0], [172, 0], [105, 100.75], [105, 123.25], [65.75, 180.75],
-    [65.75, 96.5], [92.5, 59.5], [102.5, 70.75], [102.5, 49.5], [100.75, 46.5],
-  ] as [number, number][],
+  height: 172,
+  blue: scale([[2, 16], [140, 16], [233, 142], [162, 242]]),
+  /* Starts at the top-left of the Y's arm, clockwise; index 1 = top-right, 3 = stem shoulder, 4 = foot. */
+  white: scale([
+    [374, 2], [499, 2], [299, 292], [301, 349], [189, 499], [189, 277.5], [267.5, 167.3],
+    [295.8, 196], [298.1, 176.5], [299.2, 154.5], [297, 142.6], [293, 134], [287, 128],
+  ]),
 };
 
-export const BRAND_BLUE = "#2b63f0";
-
-export const markPoints = (pts: [number, number][], s = 1, ox = 0, oy = 0) =>
+export const markPoints = (pts: Pt[], s = 1, ox = 0, oy = 0) =>
   pts.map(([x, y]) => `${(x * s + ox).toFixed(2)},${(y * s + oy).toFixed(2)}`).join(" ");
 
-/** The mark alone (favicon-like contexts, decorative uses). */
-export function LogoMark({ className, mono = false }: { className?: string; mono?: boolean }) {
+type Tone = "dark" | "light" | "mono";
+
+/** Fill of the Y: silver gradient on black, black on white, white for one-colour uses. */
+function yFill(tone: Tone, id: string) {
+  return tone === "dark" ? `url(#${id})` : tone === "light" ? BRAND.black : BRAND.white;
+}
+
+function Silver({ id }: { id: string }) {
   return (
-    <svg viewBox={`0 0 ${MARK.width} ${MARK.height}`} className={cn("shrink-0", className)} aria-hidden focusable="false">
-      <polygon points={markPoints(MARK.blue)} fill={mono ? "currentColor" : BRAND_BLUE} />
-      <polygon points={markPoints(MARK.white)} fill={mono ? "currentColor" : "#f2f5fa"} />
+    <defs>
+      <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor={BRAND.silverTop} />
+        <stop offset="1" stopColor={BRAND.silverBottom} />
+      </linearGradient>
+    </defs>
+  );
+}
+
+/** The Y alone (avatars, favicons, signatures). Master artwork from the brand kit. */
+export function LogoMark({ className, tone = "dark" }: { className?: string; tone?: Tone }) {
+  const id = `ym-silver-${tone}`;
+  return (
+    <svg viewBox={MARK_VIEWBOX} className={cn("shrink-0", className)} aria-hidden focusable="false">
+      {tone === "dark" && <Silver id={id} />}
+      <path d={MARK_WEDGE} fill={tone === "mono" ? BRAND.white : BRAND.blue} />
+      <path d={MARK_Y} fill={yFill(tone, id)} />
     </svg>
   );
 }
 
 /**
- * Full lockup: mark + "YESIR" + "DESIGN", proportions taken from the brand file.
- * The wordmark uses Michroma (loaded via next/font as --font-michroma);
- * textLength pins each word to its exact width in the original artwork.
+ * Primary horizontal lockup, placed from the brand-kit SVG master (outlined
+ * letters — never retyped). `dark` for black grounds, `light` for white.
  */
-export function Logo({ className, title = "YESIR DESIGN" }: { className?: string; title?: string }) {
+export function Logo({ className, title = "YESIR DESIGN", tone = "dark" }: { className?: string; title?: string; tone?: Tone }) {
+  const id = `yl-silver-${tone}`;
   return (
-    <svg viewBox="38 134 720 186" className={cn("h-9 w-auto shrink-0", className)} role="img" aria-label={title} direction="ltr">
-      <g transform="translate(40.5 138)">
-        <polygon points={markPoints(MARK.blue)} fill={BRAND_BLUE} />
-        <polygon points={markPoints(MARK.white)} fill="#f2f5fa" />
+    <svg viewBox={LOCKUP_VIEWBOX} className={cn("h-9 w-auto shrink-0", className)} role="img" aria-label={title} direction="ltr">
+      {tone === "dark" && <Silver id={id} />}
+      <g transform={LOCKUP_MARK_TRANSFORM}>
+        <path d={MARK_WEDGE} fill={tone === "mono" ? BRAND.white : BRAND.blue} />
+        <path d={MARK_Y} fill={yFill(tone, id)} />
       </g>
-      <g style={{ fontFamily: "var(--font-michroma), 'Eurostile', 'Arial Black', sans-serif" }}>
-        <text x="266" y="239" fontSize="82" fill="#f2f5fa" textLength="490" lengthAdjust="spacingAndGlyphs">
-          YESIR
-        </text>
-        <text x="273" y="295" fontSize="34" fill={BRAND_BLUE} textLength="481" lengthAdjust="spacing">
-          DESIGN
-        </text>
-      </g>
+      <path d={LOCKUP_YESIR} fill={tone === "light" ? BRAND.black : BRAND.white} />
+      <path d={LOCKUP_DESIGN} fill={tone === "mono" ? BRAND.white : BRAND.blue} />
     </svg>
   );
 }

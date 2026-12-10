@@ -22,7 +22,7 @@ export async function CtaBand({ title, accent, lead }: { title?: string; accent?
             {accentText && (
               <>
                 {" "}
-                <em className="accent text-signal-soft">{accentText}</em>
+                <em className="accent text-signal">{accentText}</em>
               </>
             )}
           </h2>

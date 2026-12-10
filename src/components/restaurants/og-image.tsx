@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { business } from "@/content/business";
 import { digitalPresence, formatDA } from "@/content/pricing";
-import { BRAND_BLUE, MARK, markPoints } from "@/components/visuals/Logo";
+import { OgLockup } from "@/components/visuals/OgLockup";
 
 export const ogSize = { width: 1200, height: 630 };
 export const ogAlt = "Menu TV animé + menu QR pour votre restaurant — YESIR DESIGN, Oran";
@@ -20,24 +20,16 @@ export function restaurantsOgImage(locale: string) {
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: business.colors.ink, color: "#fff", padding: 64, fontFamily: "sans-serif", position: "relative" }}>
-        <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 14, background: business.colors.blue }} />
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <svg width="56" height="59" viewBox={`0 0 ${MARK.width} ${MARK.height}`}>
-            <polygon points={markPoints(MARK.blue)} fill={BRAND_BLUE} />
-            <polygon points={markPoints(MARK.white)} fill="#ffffff" />
-          </svg>
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ fontSize: 30, fontWeight: 700, letterSpacing: 7 }}>YESIR</span>
-            <span style={{ fontSize: 13, letterSpacing: 12, color: business.colors.lightBlue }}>DESIGN</span>
-          </div>
-        </div>
+        <div style={{ position: "absolute", left: 0, top: 0, width: 1200, height: 630, display: "flex", backgroundImage: "radial-gradient(ellipse 55% 65% at 70% 0%, rgba(42,77,255,0.42), rgba(11,11,13,0) 70%)" }} />
+        <div style={{ position: "absolute", left: 0, top: 0, width: 1200, height: 630, display: "flex", backgroundImage: "linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px)", backgroundSize: "100px 79px" }} />
+        <OgLockup width={260} />
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <span style={{ fontSize: 80, fontWeight: 700, lineHeight: 1.04, letterSpacing: -2 }}>{title[0]}</span>
-          <span style={{ fontSize: 80, fontWeight: 700, lineHeight: 1.04, letterSpacing: -2, color: business.colors.lightBlue }}>{title[1]}</span>
+          <span style={{ fontSize: 80, fontWeight: 600, lineHeight: 1.04, letterSpacing: -2 }}>{title[0]}</span>
+          <span style={{ fontSize: 80, fontWeight: 600, lineHeight: 1.04, letterSpacing: -2, color: business.colors.blue }}>{title[1]}</span>
           <span style={{ marginTop: 18, fontSize: 34, color: "#c8ccd6" }}>{sub}</span>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <span style={{ display: "flex", background: business.colors.blue, borderRadius: 14, padding: "16px 28px", fontSize: 32, fontWeight: 700 }}>{cta}</span>
+          <span style={{ display: "flex", background: business.colors.blue, borderRadius: 100, padding: "16px 34px", fontSize: 32, fontWeight: 600 }}>{cta}</span>
           <span style={{ fontSize: 30, color: business.colors.lightBlue, fontWeight: 600 }}>{from}</span>
           <span style={{ fontSize: 30, color: "#c8ccd6", marginLeft: "auto" }}>{business.phone.display}</span>
         </div>

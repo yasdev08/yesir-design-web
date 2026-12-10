@@ -37,7 +37,7 @@ export default async function HomePage() {
               <h1 id="hero-title" className="mt-8 text-display font-medium">
                 <span className="block">{h.hero.titleA}</span>
                 <span className="block">
-                  {h.hero.titleB} <em className="accent text-signal-soft">{h.hero.titleAccent}</em>
+                  {h.hero.titleB} <em className="accent text-signal">{h.hero.titleAccent}</em>
                 </span>
               </h1>
               <p className="mt-8 max-w-xl text-lead text-fg-muted">{h.hero.lead}</p>
@@ -201,7 +201,7 @@ function ServiceGrid({ locale, t, c }: { locale: Locale; t: Dictionary; c: Conte
     systems: "lg:col-span-6",
   };
   return (
-    <div className="mt-16 grid gap-px border border-line bg-line lg:grid-cols-12">
+    <div className="mt-16 grid gap-px overflow-hidden rounded-card border border-line bg-line lg:grid-cols-12">
       {categories.map((cat) => {
         const copy = c.categories[cat.id];
         const first = cat.services[0];
@@ -224,7 +224,7 @@ function ServiceGrid({ locale, t, c }: { locale: Locale; t: Dictionary; c: Conte
               </div>
               <ul className={cn("relative z-10 mt-8 flex flex-wrap gap-2", cat.tier === "growth" && "lg:mt-0 lg:content-start")}>
                 {copy.items.map((item) => (
-                  <li key={item} className="border border-line-strong px-3 py-1.5 text-[0.82rem] text-fg-muted">{item}</li>
+                  <li key={item} className="rounded-full border border-line-strong px-3 py-1.5 text-[0.82rem] text-fg-muted">{item}</li>
                 ))}
               </ul>
             </div>

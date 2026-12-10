@@ -8,6 +8,7 @@ import { getChannels } from "@/lib/contact";
 import { ChannelIcon } from "@/components/ui/ChannelIcon";
 import { ButtonLink } from "@/components/ui/Button";
 import { Logo } from "@/components/visuals/Logo";
+import { LOCKUP_YESIR } from "@/components/visuals/brand-paths";
 
 async function CurrentYear() {
   "use cache";
@@ -96,7 +97,7 @@ export async function Footer() {
               <ul className="mt-8 flex flex-wrap gap-2" aria-label={t.footer.followUs}>
                 {socials.map(([key, url]) => (
                   <li key={key}>
-                    <a href={url} target="_blank" rel="noopener noreferrer me" className="inline-flex h-9 items-center border border-line-strong px-3 text-xs text-fg-muted hover:border-signal-soft hover:text-fg">
+                    <a href={url} target="_blank" rel="noopener noreferrer me" className="inline-flex h-9 items-center rounded-full border border-line-strong px-3.5 text-xs text-fg-muted hover:border-signal-soft hover:text-fg">
                       {socialNames[key]}
                     </a>
                   </li>
@@ -108,11 +109,9 @@ export async function Footer() {
       </div>
 
       <div className="container-site" aria-hidden>
-        {/* Decorative wordmark, drawn as SVG so it is not read or contrast-checked as text */}
-        <svg viewBox="0 0 1000 190" className="block w-[min(100%,58rem)] text-ink-800" focusable="false">
-          <text x="0" y="172" fill="currentColor" fontSize="200" textLength="990" lengthAdjust="spacingAndGlyphs" style={{ fontFamily: "var(--font-michroma), sans-serif" }}>
-            YESIR
-          </text>
+        {/* Decorative wordmark from the brand master (outlined), not read or contrast-checked as text */}
+        <svg viewBox="160 29 340 59" className="block w-[min(100%,58rem)] text-ink-800" focusable="false">
+          <path d={LOCKUP_YESIR} fill="currentColor" />
         </svg>
       </div>
 

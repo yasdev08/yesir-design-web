@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Agence créative et digitale en Algérie.",
     start_url: "/fr",
     display: "standalone",
-    background_color: "#04060c",
-    theme_color: "#04060c",
+    background_color: "#0b0b0d",
+    theme_color: "#0b0b0d",
     icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml" }],
   };
 }

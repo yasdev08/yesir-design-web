@@ -33,8 +33,8 @@ export function WaLink({
       data-track={track}
       aria-label={ariaLabel}
       className={cn(
-        "inline-flex min-h-14 items-center justify-center gap-3 rounded-lg px-6 text-base font-semibold transition-colors focus-visible:outline-offset-4",
-        variant === "primary" && "bg-lp-blue text-white shadow-[0_10px_30px_-10px_rgb(42_77_255/0.8)] hover:bg-lp-blue-hover",
+        "inline-flex min-h-14 items-center justify-center gap-3 rounded-full px-7 text-base font-semibold transition-[background-color,border-color,transform] duration-[250ms] ease-out-expo hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 focus-visible:outline-offset-4",
+        variant === "primary" && "bg-lp-blue text-white hover:bg-lp-blue-hover",
         variant === "outline" && "border-2 border-lp-blue text-lp-blue hover:bg-lp-blue hover:text-white",
         variant === "light" && "bg-white text-lp-ink hover:bg-lp-surface",
         className,
@@ -52,7 +52,7 @@ export function CallLink({ track, children, className }: { track: string; childr
       href={telHref}
       data-track={track}
       className={cn(
-        "inline-flex min-h-14 items-center justify-center gap-3 rounded-lg border border-white/25 px-6 text-base font-semibold text-white transition-colors hover:border-white hover:bg-white/5",
+        "inline-flex min-h-14 items-center justify-center gap-3 rounded-full border border-white/25 px-7 text-base font-semibold text-white transition-colors hover:border-white hover:bg-white/5",
         className,
       )}
     >

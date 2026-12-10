@@ -1,38 +1,38 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   YESIR DESIGN — Design system
-   Deep navy surfaces, electric blue signal, editorial typography.
+   YESIR DESIGN — Design system (Brand Identity Guidelines v1.0, Dec 2026)
+   Black, white and one electric blue. Bricolage Grotesque / Inter / IBM Plex Mono.
    ========================================================================== */
 
 @theme {
   /* ---- Colour tokens ---------------------------------------------------- */
-  --color-ink-950: #04060c; /* page background */
-  --color-ink-900: #080c17; /* raised surface */
-  --color-ink-850: #0c1222;
-  --color-ink-800: #111a2f; /* cards, inputs */
-  --color-ink-700: #1a2540; /* hairlines on raised surfaces */
-  --color-line: #18223a; /* default hairline */
-  --color-line-strong: #26334f;
+  --color-ink-950: #0b0b0d; /* YESIR Black — page background */
+  --color-ink-900: #131316; /* surface-paper (dark): cards, form card */
+  --color-ink-850: #16161a;
+  --color-ink-800: #1c1c21; /* inputs, raised panels */
+  --color-ink-700: #26262d;
+  --color-line: #232327; /* hairline: white 10% on black */
+  --color-line-strong: #47474c; /* white 28% on black: ghost-button borders */
 
-  --color-signal: #2b63f0; /* logo blue — primary accent, 5.1:1 with white text */
-  --color-signal-strong: #1f56f0; /* hover / pressed */
-  --color-signal-soft: #8fb0ff; /* refined blue for text on dark */
-  --color-signal-glow: #5b8cff;
-  --color-cyan: #6fd3ff; /* rare highlight — LED tone */
+  --color-signal: #2a4dff; /* Electric Blue — the only hue. Fills, icons, 24px+ type */
+  --color-signal-strong: #1a35cc; /* Blue Deep — hover / pressed */
+  --color-signal-soft: #6b8bff; /* Blue on Dark — small blue text on black (6.3:1) */
+  --color-signal-glow: #6b8bff;
+  --color-cyan: #6b8bff; /* legacy alias: the brand has one blue only */
 
-  --color-fg: #f2f5fa; /* primary text */
-  --color-fg-muted: #a3aec4; /* secondary text */
-  --color-fg-subtle: #6d7a94; /* tertiary text, captions */
+  --color-fg: #ffffff; /* ink on black */
+  --color-fg-muted: #a1a1a8; /* ink-muted on black (7.7:1) */
+  --color-fg-subtle: #85858d; /* captions on black / surface-paper */
 
-  --color-paper: #eef1f6; /* light editorial sections */
-  --color-paper-line: #d5dbe6;
-  --color-ink-text: #0a0f1c;
-  --color-ink-text-muted: #4a556d;
+  --color-paper: #f6f6f8; /* Paper — light sections and cards */
+  --color-paper-line: #e6e6ea;
+  --color-ink-text: #0b0b0d;
+  --color-ink-text-muted: #6f6f78; /* Grey Muted */
 
   /* Restaurant landing palette (/restaurants) */
   --color-lp-blue: #2a4dff; /* CTA — 5.8:1 with white text */
-  --color-lp-blue-hover: #1f3ee0;
+  --color-lp-blue-hover: #1a35cc;
   --color-lp-sky: #6b8bff; /* text accent on ink — 6.3:1 */
   --color-lp-ink: #0b0b0d;
   --color-lp-ink-2: #141418;
@@ -46,45 +46,48 @@
   --color-danger: #ff6b6b;
 
   /* ---- Typography -------------------------------------------------------- */
-  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif; /* legacy alias: no serif in the brand */
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 
   /* Fluid type scale */
-  --text-display-xl: clamp(3.1rem, 10.5vw, 9.5rem);
-  --text-display-xl--line-height: 0.9;
-  --text-display-xl--letter-spacing: -0.045em;
-  --text-display: clamp(2.6rem, 7vw, 6rem);
-  --text-display--line-height: 0.95;
-  --text-display--letter-spacing: -0.04em;
-  --text-h1: clamp(2.3rem, 5.2vw, 4.5rem);
-  --text-h1--line-height: 1;
-  --text-h1--letter-spacing: -0.035em;
-  --text-h2: clamp(1.9rem, 3.8vw, 3.25rem);
-  --text-h2--line-height: 1.05;
-  --text-h2--letter-spacing: -0.03em;
-  --text-h3: clamp(1.35rem, 2.1vw, 1.75rem);
-  --text-h3--line-height: 1.2;
+  /* Bricolage 600, tracked -2%, sentence case. Hero: clamp(38px, 6.2vw, 84px) / 1.04 */
+  --text-display-xl: clamp(2.5rem, 7.4vw, 6rem);
+  --text-display-xl--line-height: 1.02;
+  --text-display-xl--letter-spacing: -0.025em;
+  --text-display: clamp(2.375rem, 6.2vw, 5.25rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.02em;
+  --text-h1: clamp(2.25rem, 5vw, 4.25rem);
+  --text-h1--line-height: 1.06;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h2: clamp(1.75rem, 3.6vw, 2.75rem);
+  --text-h2--line-height: 1.12;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h3: clamp(1.2rem, 1.8vw, 1.375rem);
+  --text-h3--line-height: 1.3;
   --text-h3--letter-spacing: -0.02em;
-  --text-lead: clamp(1.075rem, 1.4vw, 1.3rem);
+  --text-lead: clamp(1.0625rem, 1.3vw, 1.125rem);
   --text-lead--line-height: 1.6;
-  --text-eyebrow: 0.72rem;
-  --text-eyebrow--line-height: 1.2;
-  --text-eyebrow--letter-spacing: 0.16em;
+  /* IBM Plex Mono 500, UPPERCASE, +12% */
+  --text-eyebrow: 0.8125rem;
+  --text-eyebrow--line-height: 1.4;
+  --text-eyebrow--letter-spacing: 0.12em;
 
   /* ---- Spacing / layout -------------------------------------------------- */
   --spacing-section: clamp(5rem, 11vw, 9.5rem);
   --spacing-section-sm: clamp(3.5rem, 7vw, 6rem);
   --spacing-gutter: clamp(1rem, 4vw, 2.5rem);
-  --container-site: 88rem;
+  --container-site: 80rem;
   --container-prose: 44rem;
 
-  --radius-xs: 2px;
-  --radius-sm: 4px;
+  --radius-xs: 12px; /* inputs */
+  --radius-sm: 14px; /* icon tiles */
+  --radius-card: 28px; /* cards, panels, form card */
 
   /* ---- Motion ------------------------------------------------------------ */
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1); /* the one brand easing */
   --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
   --animate-pixel: pixel 4.8s steps(1) infinite;
   --animate-power-on: power-on 2.6s var(--ease-out-expo) 0.4s both;
@@ -145,7 +148,8 @@
     background-color: var(--color-ink-950);
     color: var(--color-fg);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01", "cv11";
+    font-size: 0.9375rem; /* 15px brand body */
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -160,12 +164,16 @@
     color: #fff;
   }
   :focus-visible {
-    outline: 2px solid var(--color-signal-glow);
+    outline: 2px solid var(--color-signal-soft);
     outline-offset: 3px;
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
+    font-weight: 600;
     text-wrap: balance;
+  }
+  :lang(ar) :is(h1, h2, h3, h4) {
+    font-family: var(--font-plex-arabic), var(--font-display);
   }
   p {
     text-wrap: pretty;
@@ -178,12 +186,12 @@
 }
 
 @layer components {
-  /* Editorial accent word: serif italic in Latin scripts, brand blue in Arabic. */
+  /* Highlighted headline word: same face, set in brand blue — never italic (brand §05). */
   .accent {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: -0.01em;
+    font-family: inherit;
+    font-style: normal;
+    font-weight: inherit;
+    letter-spacing: inherit;
   }
   :lang(ar) .accent {
     font-style: normal;
@@ -194,8 +202,8 @@
   /* Blueprint grid backdrop */
   .bg-blueprint {
     background-image:
-      linear-gradient(to right, rgb(143 176 255 / 0.055) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(143 176 255 / 0.055) 1px, transparent 1px);
+      linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
     background-size: 64px 64px;
   }
   .bg-blueprint-fade {
@@ -243,7 +251,7 @@
     width: 100%;
     background: var(--color-ink-900);
     border: 1px solid var(--color-line-strong);
-    border-radius: var(--radius-xs);
+    border-radius: var(--radius-xs); /* 12px */
     color: var(--color-fg);
     padding: 0.85rem 1rem;
     font-size: 1rem; /* 16px: avoids iOS zoom */
@@ -254,20 +262,20 @@
     color: var(--color-fg-subtle);
   }
   .field-control:hover {
-    border-color: #34446a;
+    border-color: #6a6a70;
   }
   .field-control:focus {
     outline: none;
     border-color: var(--color-signal);
     background: var(--color-ink-850);
-    box-shadow: 0 0 0 3px rgb(47 107 255 / 0.18);
+    box-shadow: 0 0 0 3px rgb(42 77 255 / 0.22);
   }
   .field-control[aria-invalid="true"] {
     border-color: var(--color-danger);
   }
   select.field-control {
     appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23a3aec4' stroke-width='1.5'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23a1a1a8' stroke-width='1.5'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 1rem center;
     padding-inline-end: 2.5rem;
@@ -281,7 +289,7 @@
 @utility glow-blob {
   pointer-events: none;
   border-radius: 9999px;
-  background: radial-gradient(closest-side, rgb(47 107 255 / var(--glow-alpha, 0.16)), transparent);
+  background: radial-gradient(closest-side, rgb(42 77 255 / var(--glow-alpha, 0.16)), transparent);
 }
 
 @utility container-site {
@@ -343,7 +351,7 @@
 /* ---- Header: background solidifies on scroll (CSS scroll-driven, no JS) */
 /* Opacity-only (GPU-composited) — no backdrop-filter, which repaints on every scroll frame. */
 .header-bg {
-  background: rgb(4 6 12 / 0.94);
+  background: rgb(11 11 13 / 0.94);
   border-color: var(--color-line);
 }
 @supports (animation-timeline: scroll()) {

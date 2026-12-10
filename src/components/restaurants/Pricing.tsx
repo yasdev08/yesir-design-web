@@ -22,8 +22,8 @@ export function Pricing({ copy, locale }: { copy: RestaurantsCopy; locale: Local
               <li
                 key={pack.id}
                 className={cn(
-                  "relative flex flex-col rounded-2xl border bg-white p-6",
-                  highlighted ? "border-2 border-lp-blue shadow-[0_20px_50px_-20px_rgb(42_77_255/0.45)]" : "border-zinc-200",
+                  "relative flex flex-col rounded-card border bg-white p-6",
+                  highlighted ? "border-2 border-lp-blue" : "border-zinc-200",
                 )}
               >
                 {highlighted && (
@@ -58,7 +58,7 @@ export function Pricing({ copy, locale }: { copy: RestaurantsCopy; locale: Local
         </ul>
 
         <div className="mt-8 grid gap-4 md:grid-cols-2">
-          <div className="rounded-2xl border border-zinc-200 bg-white p-6">
+          <div className="rounded-card border border-zinc-200 bg-white p-6">
             <p className="text-lg font-semibold">{p.qrOnlyLine}</p>
             <ul className="mt-3 flex flex-wrap gap-2 text-sm text-lp-muted-dark">
               {qrOnly.tiers.map((tier) => (
@@ -68,7 +68,7 @@ export function Pricing({ copy, locale }: { copy: RestaurantsCopy; locale: Local
               ))}
             </ul>
           </div>
-          <div className="rounded-2xl border border-zinc-200 bg-white p-6">
+          <div className="rounded-card border border-zinc-200 bg-white p-6">
             <p className="text-lg font-semibold">{p.monthly}</p>
             <p className="mt-1 text-sm text-lp-muted-dark">{p.monthlyIncludes}</p>
             <p className="mt-4 font-medium">{p.payment}</p>

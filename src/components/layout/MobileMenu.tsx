@@ -31,7 +31,7 @@ export function MobileMenu({ locale, items, cta, contacts, labels }: Props) {
       <button
         type="button"
         onClick={open}
-        className="inline-flex h-11 items-center gap-2 border border-line-strong px-3.5 text-sm text-fg lg:hidden"
+        className="inline-flex h-11 items-center gap-2 rounded-full border border-line-strong px-4 text-sm text-fg lg:hidden"
         aria-haspopup="dialog"
       >
         <Menu aria-hidden className="size-4" strokeWidth={1.75} />
@@ -49,7 +49,7 @@ export function MobileMenu({ locale, items, cta, contacts, labels }: Props) {
               type="button"
               onClick={close}
               autoFocus
-              className="inline-flex h-11 items-center gap-2 border border-line-strong px-3.5 text-sm"
+              className="inline-flex h-11 items-center gap-2 rounded-full border border-line-strong px-4 text-sm"
             >
               <X aria-hidden className="size-4" strokeWidth={1.75} />
               {labels.close}
@@ -78,7 +78,7 @@ export function MobileMenu({ locale, items, cta, contacts, labels }: Props) {
                     <a
                       href={c.href}
                       {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="flex h-12 items-center justify-center border border-line-strong text-sm"
+                      className="flex h-12 items-center justify-center rounded-full border border-line-strong text-sm"
                     >
                       {c.label}
                     </a>

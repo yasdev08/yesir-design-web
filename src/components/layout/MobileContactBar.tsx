@@ -19,13 +19,13 @@ export async function MobileContactBar() {
               key={ch.kind}
               href={ch.href}
               {...(ch.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="flex h-12 flex-1 items-center justify-center gap-2 border border-line-strong text-sm font-medium"
+              className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full border border-line-strong text-sm font-semibold"
             >
               <ChannelIcon kind={ch.kind} className={ch.kind === "whatsapp" ? "text-[#25d366]" : "text-signal-soft"} />
               {ch.label}
             </a>
           ))}
-          <Link href={localePath(locale, routes.quote)} className="flex h-12 flex-[1.4] items-center justify-center bg-signal text-sm font-medium text-white">
+          <Link href={localePath(locale, routes.quote)} className="flex h-12 flex-[1.4] items-center justify-center rounded-full bg-signal text-sm font-semibold text-white">
             {t.common.requestQuote}
           </Link>
         </div>

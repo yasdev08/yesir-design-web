@@ -55,11 +55,11 @@ export default async function ServicesPage() {
                 <p className="mt-8 font-mono text-eyebrow uppercase text-fg-subtle">{s.includes}</p>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {copy.items.map((item) => (
-                    <li key={item} className="border border-line-strong px-3 py-1.5 text-[0.82rem] text-fg-muted">{item}</li>
+                    <li key={item} className="rounded-full border border-line-strong px-3 py-1.5 text-[0.82rem] text-fg-muted">{item}</li>
                   ))}
                 </ul>
               </div>
-              <ul className="grid gap-px self-start border border-line bg-line lg:col-span-7">
+              <ul className="grid gap-px self-start overflow-hidden rounded-card border border-line bg-line lg:col-span-7">
                 {cat.services.map((slug, i) => {
                   const svc = c.services[slug];
                   return (

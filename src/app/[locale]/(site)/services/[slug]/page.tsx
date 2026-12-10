@@ -95,7 +95,7 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
       {/* Problems solved */}
       <Section labelledBy="problems">
         <SectionHeading eyebrow={copy.name} index="01" title={<span id="problems">{sp.problems}</span>} />
-        <ol className="mt-14 grid gap-px border border-line bg-line md:grid-cols-3">
+        <ol className="mt-14 grid gap-px overflow-hidden rounded-card border border-line bg-line md:grid-cols-3">
           {copy.problems.map((p, i) => (
             <li key={p.title} className="bg-ink-950 p-8" data-reveal>
               <span className="font-mono text-xs text-signal-soft">{String(i + 1).padStart(2, "0")}</span>
@@ -126,7 +126,7 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
               <Eyebrow index="03">{sp.clients}</Eyebrow>
               <ul className="mt-8 flex flex-wrap gap-2">
                 {copy.clients.map((cl) => (
-                  <li key={cl} className="border border-line-strong px-3.5 py-2 text-sm text-fg">{cl}</li>
+                  <li key={cl} className="rounded-full border border-line-strong px-3.5 py-2 text-sm text-fg">{cl}</li>
                 ))}
               </ul>
             </div>
@@ -180,7 +180,7 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
       {/* Other services — internal linking */}
       <Section labelledBy="others">
         <h2 id="others" className="text-h3 font-medium">{sp.otherServices}</h2>
-        <ul className="mt-10 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-10 grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {others.map((slug) => (
             <li key={slug} className="bg-ink-950">
               <Link href={href(routes.service(slug))} className="group/btn flex h-full flex-col justify-between gap-8 p-6 transition-colors hover:bg-ink-900">

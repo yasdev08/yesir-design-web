@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans_Arabic, Instrument_Serif, Inter_Tight, JetBrains_Mono, Michroma } from "next/font/google";
+import { Bricolage_Grotesque, IBM_Plex_Mono, IBM_Plex_Sans_Arabic, Inter } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import { localeMeta, locales } from "@/i18n/config";
 import { getContent, getDictionary, getLocale } from "@/i18n/server";
@@ -10,12 +10,12 @@ import { Analytics } from "@vercel/analytics/next";
 import { MetaPixel } from "@/components/analytics/MetaPixel";
 import "../globals.css";
 
-// Preloaded: main text face + the italic accent (hero headline, avoids a late reflow).
-// Mono, logo and Arabic faces load on demand (keeps LCP fast on 4G).
-const interTight = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight", display: "swap" });
-const instrumentSerif = Instrument_Serif({ subsets: ["latin", "latin-ext"], weight: "400", style: "italic", variable: "--font-instrument-serif", display: "swap" });
-const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono", display: "swap", preload: false });
-const michroma = Michroma({ subsets: ["latin"], weight: "400", variable: "--font-michroma", display: "swap", preload: false });
+// Brand typography (guidelines §06): Bricolage Grotesque for headings, Inter for text,
+// IBM Plex Mono for eyebrows and numbers. Display + text are preloaded (hero LCP);
+// mono and Arabic load on demand.
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const bricolage = Bricolage_Grotesque({ subsets: ["latin"], weight: ["600"], variable: "--font-bricolage", display: "swap" });
+const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["500"], variable: "--font-plex-mono", display: "swap", preload: false });
 // "optional": on a slow first visit Arabic text renders immediately in the system face
 // (no late swap, no layout shift); the brand face is used once cached.
 const plexArabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "600"], variable: "--font-plex-arabic", display: "optional", preload: false });
@@ -37,7 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#04060c",
+  themeColor: "#0b0b0d",
   colorScheme: "dark",
 };
 
@@ -46,7 +46,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
   const t = getDictionary(locale);
   const c = getContent(locale);
   const meta = localeMeta[locale];
-  const fontVars = [interTight.variable, instrumentSerif.variable, jetbrainsMono.variable, plexArabic.variable, michroma.variable].join(" ");
+  const fontVars = [inter.variable, bricolage.variable, plexMono.variable, plexArabic.variable].join(" ");
 
   return (
     <html lang={meta.htmlLang} dir={meta.dir} className={fontVars}>

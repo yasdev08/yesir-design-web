@@ -45,7 +45,7 @@ export default async function ContactPage() {
                     <li key={ch.kind} className="border-b border-line">
                       <a href={ch.href} {...(ch.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="group/btn group flex items-center justify-between gap-6 py-6">
                         <span className="flex items-center gap-4">
-                          <span className="inline-flex size-11 items-center justify-center border border-line-strong">
+                          <span className="inline-flex size-11 items-center justify-center rounded-full border border-line-strong">
                             <ChannelIcon kind={ch.kind} className={ch.kind === "whatsapp" ? "size-5 text-[#25d366]" : "size-5 text-signal-soft"} />
                           </span>
                           <span>

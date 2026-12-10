@@ -24,7 +24,7 @@ export function LanguageSwitcher({ current, label, className, variant = "compact
                 aria-current={active ? "true" : undefined}
                 title={meta.label}
                 className={cn(
-                  "inline-flex h-9 items-center justify-center border px-2.5 font-mono text-xs transition-colors",
+                  "inline-flex h-9 items-center justify-center rounded-full border px-3 font-mono text-xs transition-colors",
                   active ? "border-line-strong text-fg" : "border-transparent text-fg-subtle hover:text-fg",
                   variant === "full" && "h-11 px-4 text-sm",
                 )}

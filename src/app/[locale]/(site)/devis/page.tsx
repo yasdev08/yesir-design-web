@@ -41,7 +41,7 @@ export default async function QuotePage() {
               <div className="lg:sticky lg:top-28">
                 <Eyebrow>{q.eyebrow}</Eyebrow>
                 <h1 className="mt-7 text-h1 font-medium">
-                  {q.title} <em className="accent text-signal-soft">{q.titleAccent}</em>
+                  {q.title} <em className="accent text-signal">{q.titleAccent}</em>
                 </h1>
                 <p className="mt-6 max-w-md text-lead text-fg-muted">{q.lead}</p>
                 <div className="mt-12">

@@ -50,7 +50,7 @@ export default async function AboutPage() {
 
       <Section tone="light" labelledBy="principles">
         <SectionHeading tone="light" eyebrow={a.principlesTitle} index="02" title={<span id="principles">{t.home.why.title}</span>} />
-        <ul className="mt-14 grid gap-px border border-paper-line bg-paper-line md:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-14 grid gap-px overflow-hidden rounded-card border border-paper-line bg-paper-line md:grid-cols-2 lg:grid-cols-4">
           {a.principles.map((p, i) => (
             <li key={p.title} className="bg-paper p-8" data-reveal>
               <span className="font-mono text-xs text-signal-strong">{String(i + 1).padStart(2, "0")}</span>
@@ -67,7 +67,7 @@ export default async function AboutPage() {
             <Eyebrow index="03">{a.capabilitiesTitle}</Eyebrow>
             <h2 id="capabilities" className="sr-only">{a.capabilitiesTitle}</h2>
           </div>
-          <ul className="grid gap-px self-start border border-line bg-line sm:grid-cols-2 lg:col-span-8">
+          <ul className="grid gap-px self-start overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 lg:col-span-8">
             {a.capabilities.map((cap, i) => (
               <li key={cap} className="flex items-baseline gap-4 bg-ink-950 p-6 text-lg" data-reveal>
                 <span className="font-mono text-xs text-fg-subtle">{String(i + 1).padStart(2, "0")}</span>

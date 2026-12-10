@@ -1,0 +1,161 @@
+/* YESIR DESIGN — generated from tokens.json */
+:root, [data-theme="light"] {
+  --surface: #ffffff; /* Page background. Light: the white sections of the site (services, industries). Dark: the black sections (hero, why-us, contact) and the business card. */
+  --surface-paper: #f6f6f8; /* Alternating section and card ground: service cards, the process section (light); the contact form card (dark). */
+  --surface-deep: #f6f6f8; /* Footer ground in dark; equals surface-paper in light. */
+  --line: #e6e6ea; /* Hairlines: process-row rules, chip and ghost-light borders, card grids on black. Decorative only — under 3:1, never the only edge of a control. */
+  --line-strong: #0b0b0d; /* Ghost-button border on black (dark) and the hover border of light ghost buttons and chips. */
+  --ink: #0b0b0d; /* Primary text and headings on surface, surface-paper and surface-deep. */
+  --ink-muted: #6f6f78; /* Secondary text — card descriptions, hero sub, process copy — on surface and surface-paper (4.6:1 light, 7.7:1 dark). */
+  --ink-faint: #6f6f78; /* Tertiary text in dark sections: hero marquee items. Dark value is 4.5:1 on surface only; do not use on surface-paper. */
+  --blue: #2a4dff; /* THE brand accent: primary buttons, eyebrow labels, icons, the WhatsApp float, the blue half of the Y mark and DESIGN in the logo. As text: 5.8:1 on surface (light). On black it is 3.4:1 — fine for icons, 24px+ type and fills, too low for small text (use blue-on-dark). */
+  --blue-deep: #1a35cc; /* Hover/pressed state of blue fills (btn-primary:hover). */
+  --blue-tint: #eaf0ff; /* Icon tiles on service cards and chip hover ground; blue text stays 5.1:1 on it (light). */
+  --blue-on-dark: #2a4dff; /* Intentional addition: small blue text (mono eyebrows, links) on black, 6.3:1. Same as blue in light. */
+  --on-blue: #ffffff; /* Text and icons on blue and blue-deep fills (5.8:1). */
+  --black: #0b0b0d; /* Fixed brand black — hero and contact sections, business-card stock — regardless of theme. */
+  --white: #ffffff; /* Fixed white — the YESIR letters of the logo, QR card, text on black blocks. */
+  --navy: #00193b; /* Pack flyers: Business and Premium tier ground (title badge, price box, bottom band). Pair with white or gold text (17.5:1 / 5.5:1). */
+  --navy-deep: #001429; /* Pack Premium price box and upsell panel ground. */
+  --gold: #bb8827; /* Pack Business/Premium accent: crown and icon rings, price-tag badges, keyword highlights. On navy 5.5:1. As text on white it is under 3:1 — keep it for 24px+ or on navy. */
+  --gold-light: #dba747; /* Lighter gold for badges on navy ("1 AN OFFERT", "PRIX SUGGÉRÉ"), with navy text on it (8:1). */
+  --starter-blue: #0059d3; /* Pack Starter tier blue (as printed on the flyer): title badge, price label, bottom band; white text on it 6.2:1. */
+  --check-green: #22c55e; /* Check marks and the WhatsApp 'offert' highlight. Icons on black only (8.6:1); never body text on white. */
+  --shadow-card-hover: 0 24px 48px rgba(11,11,13,0.08); /* Service card on hover only; cards are flat at rest. */
+  --shadow-whatsapp: 0 10px 30px rgba(42,77,255,0.45); /* The floating WhatsApp button — the only coloured shadow. */
+}
+[data-theme="dark"] {
+  --surface: #0b0b0d;
+  --surface-paper: #131316;
+  --surface-deep: #08080a;
+  --line: #ffffff1a;
+  --line-strong: #ffffff47;
+  --ink: #ffffff;
+  --ink-muted: #ffffff9e;
+  --ink-faint: #ffffff73;
+  --blue: #2a4dff;
+  --blue-deep: #1a35cc;
+  --blue-tint: #2a4dff1f;
+  --blue-on-dark: #6b8bff;
+  --on-blue: #ffffff;
+  --black: #0b0b0d;
+  --white: #ffffff;
+}
+:root {
+  --space-8: 8px; /* Icon-to-label gap inside buttons and eyebrows. */
+  --space-14: 14px; /* Gap between hero CTAs; eyebrow to H2. */
+  --space-18: 18px; /* Field spacing; contact rows; feature icon gap. */
+  --space-22: 22px; /* Service-card grid gap. */
+  --space-26: 26px; /* Button horizontal padding; icon tile to title. */
+  --space-28: 28px; /* Page side gutter (wrap padding); process column gap. */
+  --space-34: 34px; /* Feature-item padding; nav link gap. */
+  --space-38: 38px; /* Service-card vertical padding. */
+  --space-64: 64px; /* Section head to content. */
+  --space-120: 120px; /* Section vertical padding (80px under 680px). */
+  --radius-sm: 12px; /* Inputs, selects, textareas. */
+  --radius-icon: 14px; /* 48px icon tiles on service cards. */
+  --radius-md: 18px; /* Medium panels. */
+  --radius-lg: 28px; /* Service cards, the why-us grid, the form card. */
+  --radius-pill: 100px; /* Every button and chip — buttons are always pills. */
+  --container-max: 1180px; /* Max content width (.wrap). */
+  --text-max: 640px; /* Max width of section heads. */
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --text-display-hero: 600 84px/1.04 var(--font-display); /* Hero H1 only, clamp(38px, 6.2vw, 84px); one word may be set in blue. */
+  --text-heading-section: 600 44px/1.12 var(--font-display); /* Section H2, clamp(28px, 3.6vw, 44px), max 640px wide. */
+  --text-heading-card: 600 20px/1.3 var(--font-display); /* Service-card title. */
+  --text-heading-row: 600 19px/1.3 var(--font-display); /* Process step title. */
+  --text-body-lg: 400 18px/1.6 var(--font-sans); /* Hero sub-headline, in ink-muted. */
+  --text-body: 400 15px/1.65 var(--font-sans); /* Card and process copy. */
+  --text-body-sm: 400 14.5px/1.6 var(--font-sans); /* Nav links, chips, why-us copy, inputs. */
+  --text-title-sm: 600 16.5px/1.4 var(--font-sans); /* Why-us item titles (Inter, not display). */
+  --text-button: 600 15px/1.2 var(--font-sans); /* Button labels; 14px in the nav. */
+  --text-caption: 400 12.5px/1.5 var(--font-sans); /* Form notes and fine print. */
+  --text-label-mono: 500 13px/1.4 var(--font-mono); /* Eyebrows and section labels, ALWAYS uppercase, in blue (light) / blue-on-dark (dark). */
+  --text-numeral-mono: 500 15px/1.4 var(--font-mono); /* Process step numbers 01–08, in blue. */
+}
+.display-hero {
+  font-family: var(--font-display);
+  font-size: 84px;
+  line-height: 1.04;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.heading-section {
+  font-family: var(--font-display);
+  font-size: 44px;
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.heading-card {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.heading-row {
+  font-family: var(--font-display);
+  font-size: 19px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.body-lg {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.6;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.65;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-sm {
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.6;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.title-sm {
+  font-family: var(--font-sans);
+  font-size: 16.5px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.button {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label-mono {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+.numeral-mono {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0;
+}

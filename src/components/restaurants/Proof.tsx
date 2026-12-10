@@ -24,7 +24,7 @@ export function Proof({ copy, locale }: { copy: RestaurantsCopy; locale: Locale 
           const hasVideo = hasPublicAsset(project.video);
           const poster = hasPublicAsset(project.poster) ? project.poster : undefined;
           return (
-            <figure key={slug} className={cn("overflow-hidden rounded-xl border border-lp-line bg-lp-ink-2", span)}>
+            <figure key={slug} className={cn("overflow-hidden rounded-card border border-lp-line bg-lp-ink-2", span)}>
               <div className={cn("relative w-full", aspect)}>
                 {hasVideo ? (
                   <LazyVideo src={project.video!} poster={poster} label={`${project.name} — ${project.line[locale]}`} className="absolute inset-0 size-full object-cover" />

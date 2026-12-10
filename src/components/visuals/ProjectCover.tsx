@@ -1,5 +1,6 @@
 import type { CoverVariant } from "@/content/catalog";
 import { BRAND_BLUE, MARK, markPoints } from "./Logo";
+import { LOCKUP_DESIGN, LOCKUP_YESIR } from "./brand-paths";
 
 /**
  * Art-directed SVG covers used until real project visuals are supplied.
@@ -16,15 +17,15 @@ function rng(seed: number) {
 }
 
 const C = {
-  bg: "#080c17",
-  bg2: "#0c1222",
-  panel: "#111a2f",
-  line: "#26334f",
-  signal: "#2f6bff",
-  soft: "#8fb0ff",
-  cyan: "#6fd3ff",
-  fg: "#f2f5fa",
-  muted: "#6d7a94",
+  bg: "#0b0b0d",
+  bg2: "#131316",
+  panel: "#18181c",
+  line: "#2a2a31",
+  signal: "#2a4dff",
+  soft: "#6b8bff",
+  cyan: "#6b8bff",
+  fg: "#ffffff",
+  muted: "#6f6f78",
 };
 
 function Frame({ id, children, label }: { id: string; children: React.ReactNode; label?: string }) {
@@ -291,8 +292,10 @@ function BrandCover({ id, label }: { id: string; label?: string }) {
           <polygon points={markPoints(MARK.blue, s)} fill={BRAND_BLUE} />
           <polygon points={markPoints(MARK.white, s)} fill={C.fg} />
         </g>
-        <text x="40" y="300" fill={C.fg} style={{ fontFamily: "var(--font-michroma), sans-serif" }} fontSize="46" textLength="300" lengthAdjust="spacingAndGlyphs">YESIR</text>
-        <text x="42" y="330" fill={BRAND_BLUE} style={{ fontFamily: "var(--font-michroma), sans-serif" }} fontSize="16" textLength="296" lengthAdjust="spacing">DESIGN</text>
+        <g transform="translate(-102.5 227.5) scale(0.888)">
+          <path d={LOCKUP_YESIR} fill={C.fg} />
+          <path d={LOCKUP_DESIGN} fill={BRAND_BLUE} />
+        </g>
       </g>
       <g transform="translate(540 90)">
         <rect width="200" height="380" rx="22" fill={C.bg} stroke={C.soft} strokeOpacity="0.5" />

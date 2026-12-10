@@ -46,7 +46,7 @@ export function ProjectCard({
   return (
     <article className="group relative" data-reveal>
       <Link href={localePath(locale, routes.project(project.slug))} className="block focus-visible:outline-offset-4">
-        <div className="relative overflow-hidden border border-line">
+        <div className="relative overflow-hidden rounded-card border border-line">
           <ProjectVisual
             project={project}
             c={c}
@@ -56,7 +56,7 @@ export function ProjectCard({
           <div className="absolute start-4 top-4">
             <StatusBadge status={project.status} t={t} />
           </div>
-          <span className="absolute end-4 top-4 inline-flex size-10 items-center justify-center bg-signal text-white opacity-0 transition-all duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
+          <span className="absolute end-4 top-4 inline-flex size-10 items-center justify-center rounded-full bg-signal text-white opacity-0 transition-all duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
             <ArrowUpRight aria-hidden className="size-4 rtl:-scale-x-100" strokeWidth={1.75} />
           </span>
         </div>

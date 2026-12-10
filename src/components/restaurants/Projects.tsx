@@ -19,7 +19,7 @@ export function Projects({ copy, locale }: { copy: RestaurantsCopy; locale: Loca
           const shots = (project.gallery?.images ?? []).filter((s) => hasPublicAsset(s));
           const landscape = project.gallery?.aspect === "16/9";
           return (
-            <li key={project.slug} className="flex flex-col overflow-hidden rounded-2xl border border-lp-line bg-lp-ink-2">
+            <li key={project.slug} className="flex flex-col overflow-hidden rounded-card border border-lp-line bg-lp-ink-2">
               <div className="relative aspect-[16/10] w-full">
                 {cover ? (
                   <Image src={cover} alt={`${project.name} — ${project.line[locale]}`} fill sizes="(min-width: 768px) 560px, 100vw" className="object-cover" />

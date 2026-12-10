@@ -38,7 +38,7 @@ export function SectionHeading({
         {accent && (
           <>
             {" "}
-            <em className={cn("accent", tone === "light" ? "text-signal" : "text-signal-soft")}>{accent}</em>
+            <em className={cn("accent", "text-signal")}>{accent}</em>
           </>
         )}
       </Tag>

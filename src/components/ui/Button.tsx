@@ -7,20 +7,20 @@ type Variant = "primary" | "secondary" | "ghost" | "light";
 type Size = "md" | "lg";
 
 const base =
-  "group/btn relative inline-flex items-center justify-center gap-3 whitespace-nowrap font-medium transition-[background-color,border-color,color,transform] duration-300 ease-out select-none disabled:pointer-events-none disabled:opacity-60";
+  "group/btn relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold transition-[background-color,border-color,color,transform] duration-[250ms] ease-out-expo select-none hover:-translate-y-0.5 active:translate-y-0 disabled:pointer-events-none disabled:opacity-60 motion-reduce:hover:translate-y-0";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-signal text-white hover:bg-signal-strong active:translate-y-px shadow-[0_0_0_1px_rgb(91_140_255/0.4),0_10px_40px_-12px_rgb(47_107_255/0.7)]",
+    "bg-signal text-white hover:bg-signal-strong",
   secondary:
-    "border border-line-strong text-fg hover:border-signal-soft hover:text-white bg-transparent",
-  ghost: "text-fg hover:text-signal-soft px-0!",
-  light: "bg-paper text-ink-text hover:bg-white",
+    "border border-line-strong text-fg hover:border-white bg-transparent",
+  ghost: "text-fg hover:text-signal-soft px-0! hover:translate-y-0",
+  light: "bg-white text-ink-text hover:bg-paper",
 };
 
 const sizes: Record<Size, string> = {
-  md: "h-11 px-5 text-[0.95rem] rounded-xs",
-  lg: "h-14 px-7 text-base rounded-xs",
+  md: "h-11 px-[22px] text-[0.9375rem]",
+  lg: "h-[52px] px-[26px] text-[0.9375rem]",
 };
 
 export function buttonClasses(variant: Variant = "primary", size: Size = "md", className?: string) {

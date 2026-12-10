@@ -58,7 +58,7 @@ export function PageHero({
               {accent && (
                 <>
                   {" "}
-                  <em className="accent text-signal-soft">{accent}</em>
+                  <em className="accent text-signal">{accent}</em>
                 </>
               )}
             </h1>

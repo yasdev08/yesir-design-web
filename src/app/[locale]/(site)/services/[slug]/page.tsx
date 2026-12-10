@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 import { categories, getService, projects, serviceSlugs, type ServiceSlug } from "@/content/catalog";
@@ -16,6 +17,7 @@ import { Breadcrumbs, PageHero } from "@/components/sections/PageHero";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ProcessStrip } from "@/components/portfolio/ProcessStrip";
 import { restaurantsCopy } from "@/content/restaurants-copy";
 
 export function generateStaticParams() {
@@ -65,7 +67,20 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
           />
         }
         aside={
-          <div className="border border-line bg-ink-900 p-6" data-reveal>
+          <div className="overflow-hidden rounded-card border border-line bg-ink-900 p-6" data-reveal>
+            {(() => {
+              const shot = related.find((p) => p.status === "completed" && p.images.length > 0);
+              return shot ? (
+                <Image
+                  src={shot.images[0].src}
+                  alt={c.projects[shot.slug].coverAlt}
+                  width={shot.images[0].width}
+                  height={shot.images[0].height}
+                  className="-mx-6 -mt-6 mb-6 aspect-[16/10] w-[calc(100%+3rem)] max-w-none object-cover"
+                  sizes="(min-width: 1024px) 30vw, 100vw"
+                />
+              ) : null;
+            })()}
             <CategoryGlyph id={category.id} className="size-10 text-signal-soft" />
             <p className="mt-5 text-lg font-medium">{copy.name}</p>
             <p className="mt-2 text-sm text-fg-muted">{copy.short}</p>
@@ -91,6 +106,16 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
           </div>
         </section>
       )}
+
+      {/* Real production steps from a related project (e.g. signage: sketch → 3D → workshop → install) */}
+      {(() => {
+        const showcase = related.find((p) => p.process);
+        return showcase ? (
+          <div className="border-b border-line pt-section-sm">
+            <ProcessStrip project={showcase} copy={c.projects[showcase.slug]} title={`${t.projectPage.process} — ${c.projects[showcase.slug].name}`} id="process" />
+          </div>
+        ) : null;
+      })()}
 
       {/* Problems solved */}
       <Section labelledBy="problems">

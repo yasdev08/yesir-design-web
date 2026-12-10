@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { categories } from "@/content/catalog";
 import { localePath } from "@/i18n/config";
 import { getDictionary, getI18n, getLocale } from "@/i18n/server";
@@ -58,6 +59,23 @@ export default async function ServicesPage() {
                     <li key={item} className="rounded-full border border-line-strong px-3 py-1.5 text-[0.82rem] text-fg-muted">{item}</li>
                   ))}
                 </ul>
+                {cat.photo && (
+                  <figure className="mt-10">
+                    <Link href={href(routes.project(cat.photo.project))} className="group block overflow-hidden rounded-card border border-line">
+                      <Image
+                        src={cat.photo.src}
+                        alt={c.projects[cat.photo.project].coverAlt}
+                        width={cat.photo.width}
+                        height={cat.photo.height}
+                        className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]"
+                        sizes="(min-width: 1024px) 40vw, 100vw"
+                      />
+                    </Link>
+                    <figcaption className="mt-3 font-mono text-eyebrow uppercase text-fg-subtle">
+                      {t.status.completed} · {c.projects[cat.photo.project].name}
+                    </figcaption>
+                  </figure>
+                )}
               </div>
               <ul className="grid gap-px self-start overflow-hidden rounded-card border border-line bg-line lg:col-span-7">
                 {cat.services.map((slug, i) => {

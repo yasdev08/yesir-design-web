@@ -73,7 +73,7 @@ export default async function ContactPage() {
               )}
               <p className="mt-4 text-fg-muted">{t.about.areaText}</p>
             </div>
-            <div className="border border-line bg-ink-900 p-6">
+            <div className="rounded-card border border-line bg-ink-900 p-6">
               <p className="text-fg">{cp.quoteHint}</p>
               <Link href={localePath(locale, routes.quote)} className="group/btn mt-3 inline-flex items-center gap-3 text-signal-soft hover:text-fg">
                 {cp.quoteHintLink}
@@ -82,7 +82,7 @@ export default async function ContactPage() {
             </div>
           </div>
           <div className="lg:col-span-7">
-            <div className="border border-line bg-ink-950 p-6 md:p-10">
+            <div className="rounded-card border border-line bg-ink-950 p-6 md:p-10">
               <h2 className="mb-8 text-h3 font-medium">{cp.formTitle}</h2>
               <LeadForm
                 kind="contact"

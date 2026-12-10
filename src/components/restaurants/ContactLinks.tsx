@@ -15,6 +15,7 @@ export function WaLink({
   children,
   className,
   variant = "primary",
+  size = "md",
   ariaLabel,
 }: {
   message: string;
@@ -22,6 +23,8 @@ export function WaLink({
   children: ReactNode;
   className?: string;
   variant?: "primary" | "outline" | "light";
+  /** sm: compact header button · md: default · lg: hero/sticky CTA. (cn() does not merge conflicting classes.) */
+  size?: "sm" | "md" | "lg";
   ariaLabel?: string;
 }) {
   return (
@@ -33,7 +36,10 @@ export function WaLink({
       data-track={track}
       aria-label={ariaLabel}
       className={cn(
-        "inline-flex min-h-14 items-center justify-center gap-3 rounded-full px-7 text-base font-semibold transition-[background-color,border-color,transform] duration-[250ms] ease-out-expo hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 focus-visible:outline-offset-4",
+        "inline-flex items-center justify-center rounded-full font-semibold transition-[background-color,border-color,transform] duration-[250ms] ease-out-expo hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 focus-visible:outline-offset-4",
+        size === "sm" && "min-h-11 gap-2 px-4 text-sm",
+        size === "md" && "min-h-14 gap-3 px-7 text-base",
+        size === "lg" && "min-h-14 gap-3 px-7 text-lg",
         variant === "primary" && "bg-lp-blue text-white hover:bg-lp-blue-hover",
         variant === "outline" && "border-2 border-lp-blue text-lp-blue hover:bg-lp-blue hover:text-white",
         variant === "light" && "bg-white text-lp-ink hover:bg-lp-surface",

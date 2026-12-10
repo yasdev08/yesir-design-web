@@ -17,6 +17,8 @@ import { Breadcrumbs } from "@/components/sections/PageHero";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { LazyVideo } from "@/components/restaurants/LazyVideo";
+import { ProcessStrip } from "@/components/portfolio/ProcessStrip";
 
 export function generateStaticParams() {
   return projectSlugs.map((slug) => ({ slug }));
@@ -67,7 +69,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
 
         <div className="container-site">
           <figure>
-            <ProjectVisual project={project} c={c} idPrefix="detail" priority className="aspect-[16/10] border border-line md:aspect-[16/8]" />
+            <ProjectVisual project={project} c={c} idPrefix="detail" priority className="aspect-[16/10] rounded-card border border-line md:aspect-[16/8]" />
             {project.images.length === 0 && (
               <figcaption className="mt-3 font-mono text-[0.68rem] uppercase tracking-wider text-fg-subtle">{t.common.illustrationNote}</figcaption>
             )}
@@ -138,7 +140,34 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
           </div>
         </div>
 
-        {project.images.length > 1 && (
+        <ProcessStrip project={project} copy={copy} title={pp.process} id="process" />
+
+        {project.video && (
+          <section aria-labelledby="video" className="container-site pb-section-sm">
+            <h2 id="video" className="text-h2">{pp.video}</h2>
+            <div className="mt-10 flex flex-wrap items-start gap-6">
+              <LazyVideo
+                src={project.video.src}
+                poster={project.video.poster}
+                label={`${pp.videoLabel} — ${copy.name}`}
+                className="aspect-[9/16] w-[min(100%,22rem)] rounded-card border border-line bg-ink-900 object-cover"
+              />
+              {project.images.slice(1).map((img, i) => (
+                <Image
+                  key={img.src}
+                  src={img.src}
+                  alt={`${copy.name} — ${i + 2}`}
+                  width={img.width}
+                  height={img.height}
+                  className="w-[min(100%,22rem)] rounded-card border border-line"
+                  sizes="352px"
+                />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {!project.video && project.images.length > 1 && (
           <div className="container-site flex flex-wrap items-start justify-center gap-6 pb-section-sm">
             {project.images.slice(1).map((img, i) => {
               const portrait = img.height > img.width;
@@ -149,7 +178,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
                   alt={`${copy.name} — ${i + 2}`}
                   width={img.width}
                   height={img.height}
-                  className={portrait ? "w-[min(100%,20rem)] rounded-2xl border border-line" : "w-full border border-line md:w-[calc(50%-0.75rem)]"}
+                  className={portrait ? "w-[min(100%,20rem)] rounded-card border border-line" : "w-full rounded-card border border-line md:w-[calc(50%-0.75rem)]"}
                   sizes={portrait ? "320px" : "(min-width: 768px) 50vw, 100vw"}
                 />
               );

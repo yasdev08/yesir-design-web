@@ -26,7 +26,7 @@ export default async function LandingLayout({ children }: LayoutProps<"/[locale]
           <Link href={localePath(locale, "/")} prefetch={false} aria-label={copy.nav.home} className="flex min-h-11 items-center">
             <Logo className="h-8" />
           </Link>
-          <WaLink message={copy.messages.base} track="header" className="min-h-11 px-4 text-sm">
+          <WaLink message={copy.messages.base} track="header" size="sm">
             {copy.nav.whatsapp}
           </WaLink>
         </div>

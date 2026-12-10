@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { categories, projects, type Category } from "@/content/catalog";
 import type { ContentCopy } from "@/content/copy/types";
 import { localePath, type Locale } from "@/i18n/config";
@@ -207,6 +208,18 @@ function ServiceGrid({ locale, t, c }: { locale: Locale; t: Dictionary; c: Conte
         const first = cat.services[0];
         return (
           <article key={cat.id} className={cn("group relative flex flex-col bg-ink-950 p-7 transition-colors hover:bg-ink-900 md:p-10", layout[cat.tier])} data-reveal>
+            {cat.photo && (
+              <div className="relative -mx-7 -mt-7 mb-8 overflow-hidden md:-mx-10 md:-mt-10">
+                <Image
+                  src={cat.photo.src}
+                  alt={c.projects[cat.photo.project].coverAlt}
+                  width={cat.photo.width}
+                  height={cat.photo.height}
+                  className={cn("w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]", cat.tier === "core" ? "aspect-[16/9]" : "aspect-[21/9]")}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                />
+              </div>
+            )}
             <div className="flex items-start justify-between gap-6">
               <CategoryGlyph id={cat.id} className={cn("text-signal-soft transition-colors group-hover:text-signal", cat.tier === "core" ? "size-14" : "size-11")} />
               <span className="font-mono text-xs text-fg-subtle">

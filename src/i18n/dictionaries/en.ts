@@ -210,6 +210,9 @@ const en: Dictionary = {
     empty: "No projects in this category yet.",
   },
   projectPage: {
+    process: "From sketch to install",
+    video: "On video",
+    videoLabel: "The project on video",
     context: "Context",
     approach: "Approach",
     scope: "Scope",

@@ -60,12 +60,12 @@ export function ProjectCard({
             <ArrowUpRight aria-hidden className="size-4 rtl:-scale-x-100" strokeWidth={1.75} />
           </span>
         </div>
-        <div className="mt-5 flex items-start justify-between gap-6">
-          <div>
+        <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+          <div className="min-w-0">
             <h3 className={cn("font-medium text-fg transition-colors group-hover:text-signal-soft", size === "lg" ? "text-h3" : "text-xl")}>{copy.name}</h3>
             <p className="mt-2 text-fg-muted">{copy.summary}</p>
           </div>
-          <p className="shrink-0 pt-1 font-mono text-xs uppercase text-fg-subtle">{copy.kind}</p>
+          <p className="font-mono text-xs uppercase text-fg-subtle sm:max-w-[13rem] sm:shrink-0 sm:pt-1 sm:text-end">{copy.kind}</p>
         </div>
       </Link>
     </article>

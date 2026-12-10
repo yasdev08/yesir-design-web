@@ -41,7 +41,7 @@ export async function Header() {
               </span>
               {/* CSS-only mega panel (hover & keyboard focus) */}
               <div className="invisible absolute start-1/2 top-full w-[min(56rem,90vw)] -translate-x-1/2 pt-4 opacity-0 transition-[opacity,visibility,translate] duration-300 group-hover/mega:visible group-hover/mega:opacity-100 group-focus-within/mega:visible group-focus-within/mega:opacity-100 rtl:translate-x-1/2">
-                <div className="grid grid-cols-5 border border-line bg-ink-900/98 shadow-2xl shadow-black/50">
+                <div className="grid grid-cols-5 overflow-hidden rounded-card border border-line bg-ink-900/98 shadow-2xl shadow-black/50">
                   {categories.map((cat) => (
                     <div key={cat.id} className="border-e border-line p-5 last:border-e-0">
                       <CategoryGlyph id={cat.id} className="size-8 text-signal-soft" />

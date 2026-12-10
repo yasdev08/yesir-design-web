@@ -14,7 +14,7 @@ export function Hero({ copy }: { copy: RestaurantsCopy }) {
         </h1>
         <p className="mt-5 text-lg text-lp-muted sm:text-xl">{h.sub}</p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <WaLink message={copy.messages.base} track="hero" className="w-full text-lg sm:w-auto">
+          <WaLink message={copy.messages.base} track="hero" size="lg" className="w-full sm:w-auto">
             {h.cta}
           </WaLink>
           <CallLink track="hero" className="w-full sm:w-auto">

@@ -210,6 +210,9 @@ const ar: Dictionary = {
     empty: "لا توجد مشاريع في هذه الفئة حاليًا.",
   },
   projectPage: {
+    process: "من الرسم إلى التركيب",
+    video: "بالفيديو",
+    videoLabel: "المشروع بالفيديو",
     context: "السياق",
     approach: "المقاربة",
     scope: "نطاق العمل",

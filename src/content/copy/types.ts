@@ -35,6 +35,8 @@ export interface ProjectCopy {
   scope: string[];
   /** Alt text describing the cover visual. */
   coverAlt: string;
+  /** Captions for Project.process photos, same order. */
+  process?: { title: string; text: string }[];
 }
 
 export interface ContentCopy {

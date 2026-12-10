@@ -23,6 +23,7 @@ export const serviceSlugs = [
 export type ServiceSlug = (typeof serviceSlugs)[number];
 
 export const projectSlugs = [
+  "dr-meglali",
   "maison-crousty",
   "bendenia-food",
   "meat-love",
@@ -53,6 +54,8 @@ export interface Category {
   /** Index shown in the UI (01, 02…) — also the display order. */
   index: string;
   services: ServiceSlug[];
+  /** Real project photo illustrating the category (home + services overview). */
+  photo?: { src: string; width: number; height: number; project: ProjectSlug };
 }
 
 export interface Service {
@@ -75,6 +78,10 @@ export interface Project {
   images: { src: string; width: number; height: number }[];
   /** Public URL of the live project, if any and if the client agrees. */
   url?: string;
+  /** Step-by-step photos ("from sketch to install"); captions in ProjectCopy.process. */
+  process?: { src: string; width: number; height: number }[];
+  /** Short muted reel shown on the project page. */
+  video?: { src: string; poster: string; width: number; height: number };
 }
 
 export const categories: Category[] = [
@@ -83,12 +90,14 @@ export const categories: Category[] = [
     tier: "core",
     index: "01",
     services: ["creation-site-web", "site-e-commerce", "applications-web"],
+    photo: { src: "/projects/cyno-protection-service/portfolio.jpg", width: 1600, height: 1000, project: "cyno-protection-service" },
   },
   {
     id: "signage",
     tier: "core",
     index: "02",
     services: ["enseignes-lumineuses", "print-supports"],
+    photo: { src: "/projects/dr-meglali/step-pose.jpg", width: 800, height: 600, project: "dr-meglali" },
   },
   {
     id: "marketing",
@@ -101,12 +110,14 @@ export const categories: Category[] = [
     tier: "systems",
     index: "04",
     services: ["automatisation-whatsapp"],
+    photo: { src: "/projects/bendenia-food/cover.jpg", width: 1600, height: 1000, project: "bendenia-food" },
   },
   {
     id: "products",
     tier: "systems",
     index: "05",
     services: ["menu-digital", "outils-digitaux"],
+    photo: { src: "/projects/maison-crousty/cover.jpg", width: 1600, height: 1000, project: "maison-crousty" },
   },
 ];
 
@@ -114,7 +125,7 @@ export const services: Service[] = [
   { slug: "creation-site-web", category: "web", related: ["cyno-protection-service", "bendenia-food"] },
   { slug: "site-e-commerce", category: "web", related: ["bendenia-food", "storeiq"] },
   { slug: "applications-web", category: "web", related: ["storeiq", "signcraft-3d"] },
-  { slug: "enseignes-lumineuses", category: "signage", related: ["signcraft-3d", "pharmacie-digitale"] },
+  { slug: "enseignes-lumineuses", category: "signage", related: ["dr-meglali", "signcraft-3d"] },
   { slug: "print-supports", category: "signage", related: ["maison-mia", "bendenia-food"] },
   { slug: "publicite-meta-google", category: "marketing", related: ["yesir-design", "maison-crousty"] },
   { slug: "seo-local", category: "marketing", related: ["pharmacie-digitale", "maison-mia"] },
@@ -128,6 +139,25 @@ export const services: Service[] = [
  * progress — they are displayed publicly on every project card and page.
  */
 export const projects: Project[] = [
+  {
+    slug: "dr-meglali",
+    category: "signage",
+    status: "completed",
+    services: ["enseignes-lumineuses"],
+    cover: "brand",
+    featured: true,
+    images: [
+      { src: "/projects/dr-meglali/cover.jpg", width: 810, height: 506 },
+      { src: "/projects/dr-meglali/facade.jpg", width: 810, height: 1080 },
+    ],
+    process: [
+      { src: "/projects/dr-meglali/step-croquis.jpg", width: 800, height: 600 },
+      { src: "/projects/dr-meglali/step-maquette-3d.jpg", width: 800, height: 600 },
+      { src: "/projects/dr-meglali/step-fabrication.jpg", width: 800, height: 600 },
+      { src: "/projects/dr-meglali/step-pose.jpg", width: 800, height: 600 },
+    ],
+    video: { src: "/projects/dr-meglali/reel.mp4", poster: "/projects/dr-meglali/reel-poster.jpg", width: 720, height: 1280 },
+  },
   {
     slug: "maison-crousty",
     category: "products",

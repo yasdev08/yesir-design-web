@@ -55,8 +55,8 @@ function Silver({ id }: { id: string }) {
 }
 
 /** The Y alone (avatars, favicons, signatures). Master artwork from the brand kit. */
-export function LogoMark({ className, tone = "dark" }: { className?: string; tone?: Tone }) {
-  const id = `ym-silver-${tone}`;
+export function LogoMark({ className, tone = "dark", idSuffix = "m" }: { className?: string; tone?: Tone; idSuffix?: string }) {
+  const id = `ym-silver-${tone}-${idSuffix}`;
   return (
     <svg viewBox={MARK_VIEWBOX} className={cn("shrink-0", className)} aria-hidden focusable="false">
       {tone === "dark" && <Silver id={id} />}
@@ -70,8 +70,9 @@ export function LogoMark({ className, tone = "dark" }: { className?: string; ton
  * Primary horizontal lockup, placed from the brand-kit SVG master (outlined
  * letters — never retyped). `dark` for black grounds, `light` for white.
  */
-export function Logo({ className, title = "YESIR DESIGN", tone = "dark" }: { className?: string; title?: string; tone?: Tone }) {
-  const id = `yl-silver-${tone}`;
+/** `idSuffix` must differ when several logos share a page (SVG gradient ids are document-wide). */
+export function Logo({ className, title = "YESIR DESIGN", tone = "dark", idSuffix = "a" }: { className?: string; title?: string; tone?: Tone; idSuffix?: string }) {
+  const id = `yl-silver-${tone}-${idSuffix}`;
   return (
     <svg viewBox={LOCKUP_VIEWBOX} className={cn("h-9 w-auto shrink-0", className)} role="img" aria-label={title} direction="ltr">
       {tone === "dark" && <Silver id={id} />}

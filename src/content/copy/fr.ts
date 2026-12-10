@@ -402,6 +402,21 @@ const fr: ContentCopy = {
       scope: ["Structure et contenus du site", "Design responsive", "Développement et mise en ligne", "Mise en avant des canaux de contact"],
       coverAlt: "Illustration d'une interface de site web sur fond bleu nuit, en référence au projet MB Pub.",
     },
+    "dr-meglali": {
+      name: "Dr Meglali",
+      kind: "Enseigne lumineuse · lettres 3D",
+      summary: "Enseigne en lettres 3D rétroéclairées pour le cabinet du Dr Meglali, neurochirurgien à Oran : du croquis sur un carnet à la façade.",
+      context: "Le Dr Meglali, neurochirurgien, ouvrait son cabinet à Oran. Il nous a envoyé un simple croquis sur un carnet : son nom, sa spécialité en arabe et un logo cerveau–colonne.",
+      approach: "Nous avons dessiné une maquette 3D de l'enseigne sur la photo de sa façade, validée avant de lancer la fabrication. Les lettres ont ensuite été découpées en atelier, montées sur un caisson en Alucobond bleu, rétroéclairées par LED et testées avant la pose.",
+      scope: ["Maquette 3D sur la façade réelle", "Lettres 3D en relief rétroéclairées LED", "Texte arabe et logo médical découpés", "Fabrication en atelier et pose"],
+      coverAlt: "Enseigne bleue Dr Meglali en lettres 3D blanches au-dessus de l'entrée du cabinet, avec le texte arabe جراح مخ و أعصاب و عمود فقري.",
+      process: [
+        { title: "Le croquis", text: "Le client nous envoie un dessin sur un carnet." },
+        { title: "La maquette 3D", text: "Nous montrons l'enseigne avant de la fabriquer." },
+        { title: "La fabrication", text: "Lettres 3D découpées et rétroéclairées en atelier." },
+        { title: "La pose", text: "L'enseigne installée sur la façade du cabinet." },
+      ],
+    },
     "maison-crousty": {
       name: "Maison Crousty",
       kind: "Menu TV animé · 3 écrans 4K",

@@ -27,7 +27,7 @@ export async function Footer() {
       <div className="container-site py-16 md:py-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Logo className="h-12" />
+            <Logo className="h-12" idSuffix="footer" />
             <p className="mt-6 max-w-sm text-fg-muted">{t.footer.tagline}</p>
             <p className="mt-6 font-mono text-xs text-fg-subtle">{t.footer.area}</p>
             <ButtonLink href={href(routes.quote)} className="mt-8" arrow>

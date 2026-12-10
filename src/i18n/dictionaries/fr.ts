@@ -213,6 +213,9 @@ const fr = {
     empty: "Aucun projet dans cette catégorie pour le moment.",
   },
   projectPage: {
+    process: "Du croquis à la pose",
+    video: "En vidéo",
+    videoLabel: "Le projet en vidéo",
     context: "Contexte",
     approach: "Approche",
     scope: "Périmètre",

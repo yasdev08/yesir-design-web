@@ -122,7 +122,7 @@ export function LeadForm({ kind, locale, t, serviceGroups = [], initialService =
     const details = [values.name, values.business, serviceLabel, values.city].filter(Boolean).join(" — ");
     const wa = whatsappHref(details ? `${summary}\n${details}` : summary);
     return (
-      <div ref={statusRef} tabIndex={-1} role="status" className="border border-success/40 bg-ink-900 p-8 outline-none md:p-10">
+      <div ref={statusRef} tabIndex={-1} role="status" className="rounded-card border border-success/40 bg-ink-900 p-8 outline-none md:p-10">
         <CheckCircle2 aria-hidden className="size-9 text-success" strokeWidth={1.5} />
         <h2 className="mt-6 text-h3 font-medium">{t.result.successTitle}</h2>
         <p className="mt-3 max-w-xl text-fg-muted">{kind === "quote" ? t.result.successQuote : t.result.successContact}</p>
@@ -227,7 +227,7 @@ export function LeadForm({ kind, locale, t, serviceGroups = [], initialService =
             <label
               key={method}
               className={cn(
-                "flex h-12 cursor-pointer items-center justify-center gap-2 border px-2 text-center text-sm transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-signal-glow",
+                "flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xs border px-2 leading-tight text-center text-sm transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-signal-glow",
                 values.contactMethod === method ? "border-signal bg-signal/10 text-fg" : "border-line-strong text-fg-muted hover:border-signal-soft",
               )}
             >
@@ -253,7 +253,7 @@ export function LeadForm({ kind, locale, t, serviceGroups = [], initialService =
 
       <div ref={statusRef} tabIndex={-1} aria-live="assertive" className="outline-none">
         {errorMessage && (
-          <div role="alert" className="flex gap-3 border border-danger/50 bg-danger/10 p-4 text-sm">
+          <div role="alert" className="flex gap-3 rounded-xs border border-danger/50 bg-danger/10 p-4 text-sm">
             <AlertCircle aria-hidden className="mt-0.5 size-5 shrink-0 text-danger" strokeWidth={1.75} />
             <div>
               <p className="font-medium text-fg">{t.result.errorTitle}</p>

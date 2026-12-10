@@ -14,7 +14,7 @@ export function FinalCta({ copy, locale }: { copy: RestaurantsCopy; locale: Loca
         <h2 id="final-title" className="text-4xl font-semibold tracking-tight sm:text-5xl rtl:tracking-normal">{f.title}</h2>
         <p className="mx-auto mt-4 max-w-xl text-lg text-lp-muted">{f.sub}</p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <WaLink message={copy.messages.base} track="final" className="text-lg">
+          <WaLink message={copy.messages.base} track="final" size="lg">
             {f.cta}
           </WaLink>
           <CallLink track="final">

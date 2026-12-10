@@ -351,6 +351,21 @@ const en: ContentCopy = {
       scope: ["Site structure and content", "Responsive design", "Development and launch", "Prominent contact channels"],
       coverAlt: "Illustration of a website interface on a midnight-blue background, referencing the MB Pub project.",
     },
+    "dr-meglali": {
+      name: "Dr Meglali",
+      kind: "Illuminated sign · 3D letters",
+      summary: "Backlit 3D-letter sign for the practice of Dr Meglali, a neurosurgeon in Oran: from a notebook sketch to the facade.",
+      context: "Dr Meglali, a neurosurgeon, was opening his practice in Oran. He sent us a simple notebook sketch: his name, his specialty in Arabic and a brain-and-spine logo.",
+      approach: "We drew a 3D mockup of the sign on a photo of his facade, approved before production started. The letters were then cut in our workshop, mounted on a blue Alucobond box, backlit with LEDs and tested before installation.",
+      scope: ["3D mockup on the real facade", "Raised 3D letters with LED backlighting", "Arabic text and medical logo cut out", "Workshop production and installation"],
+      coverAlt: "Blue Dr Meglali sign with white 3D letters above the practice entrance, with the Arabic text جراح مخ و أعصاب و عمود فقري.",
+      process: [
+        { title: "The sketch", text: "The client sends us a drawing from a notebook." },
+        { title: "The 3D mockup", text: "We show the sign before we build it." },
+        { title: "Production", text: "3D letters cut and backlit in our workshop." },
+        { title: "Installation", text: "The sign installed on the practice's facade." },
+      ],
+    },
     "maison-crousty": {
       name: "Maison Crousty",
       kind: "Animated TV menu · 3 4K screens",

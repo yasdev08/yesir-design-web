@@ -85,7 +85,7 @@ export default async function HomePage() {
       </section>
 
       {/* ------------------------------------------------------- SERVICES */}
-      <Section className="pt-0" labelledBy="services-title">
+      <Section tone="white" labelledBy="services-title">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <SectionHeading eyebrow={h.services.eyebrow} index="01" title={<span id="services-title">{h.services.title}</span>} lead={h.services.lead} />
           <ButtonLink href={href(routes.services)} variant="secondary" arrow className="self-start lg:self-auto">
@@ -122,21 +122,22 @@ export default async function HomePage() {
       </Section>
 
       {/* ------------------------------------------------------------ WHY */}
-      <Section tone="light" labelledBy="why-title">
-        <SectionHeading tone="light" eyebrow={h.why.eyebrow} index="03" title={<span id="why-title">{h.why.title}</span>} />
-        <ol className="mt-16 grid border-t border-paper-line md:grid-cols-2">
+      <Section labelledBy="why-title">
+        <SectionHeading eyebrow={h.why.eyebrow} index="03" title={<span id="why-title">{h.why.title}</span>} />
+        {/* Brand: why-us on black as a hairline grid inside a 28px frame */}
+        <ol className="mt-16 grid gap-px overflow-hidden rounded-card border border-line bg-line md:grid-cols-2">
           {h.why.items.map((item, i) => (
-            <li key={item.title} className="border-b border-paper-line py-10 md:odd:border-e md:odd:pe-12 md:even:ps-12" data-reveal>
-              <span className="font-mono text-sm text-signal-strong">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="mt-5 text-h3 font-medium text-ink-text">{item.title}</h3>
-              <p className="mt-4 max-w-lg text-ink-text-muted">{item.text}</p>
+            <li key={item.title} className="bg-ink-950 p-8 md:p-10" data-reveal>
+              <span className="font-mono text-sm text-signal-soft">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mt-5 text-h3 font-medium">{item.title}</h3>
+              <p className="mt-4 max-w-lg text-fg-muted">{item.text}</p>
             </li>
           ))}
         </ol>
       </Section>
 
       {/* -------------------------------------------------------- PROCESS */}
-      <Section labelledBy="process-title">
+      <Section tone="paper" labelledBy="process-title">
         <SectionHeading eyebrow={h.process.eyebrow} index="04" title={<span id="process-title">{h.process.title}</span>} />
         <ol className="relative mt-16 grid gap-0 md:grid-cols-5">
           {h.process.steps.map((step, i) => (
@@ -151,11 +152,11 @@ export default async function HomePage() {
       </Section>
 
       {/* ----------------------------------------------------- INDUSTRIES */}
-      <Section tone="raised" labelledBy="industries-title" className="border-y border-line">
+      <Section tone="white" labelledBy="industries-title" className="border-t border-line">
         <SectionHeading eyebrow={h.industries.eyebrow} index="05" title={<span id="industries-title">{h.industries.title}</span>} />
-        <ul className="mt-16 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-16 grid grid-cols-1 gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {h.industries.items.map((item, i) => (
-            <li key={item.name} className="group relative bg-ink-900 p-7 transition-colors hover:bg-ink-850">
+            <li key={item.name} className="group relative bg-ink-900 p-7 transition-colors hover:bg-ink-950">
               <span className="font-mono text-xs text-fg-subtle transition-colors group-hover:text-signal-soft">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="mt-6 text-lg font-medium">
                 {i === 0 ? (

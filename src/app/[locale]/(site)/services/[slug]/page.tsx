@@ -132,7 +132,7 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
       </Section>
 
       {/* Deliverables + clients */}
-      <Section tone="raised" className="border-y border-line" labelledBy="deliverables">
+      <Section tone="white" labelledBy="deliverables">
         <div className="grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <Eyebrow index="02">{sp.deliverables}</Eyebrow>
@@ -203,7 +203,7 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
       )}
 
       {/* Other services — internal linking */}
-      <Section labelledBy="others">
+      <Section tone="paper" labelledBy="others">
         <h2 id="others" className="text-h3 font-medium">{sp.otherServices}</h2>
         <ul className="mt-10 grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {others.map((slug) => (

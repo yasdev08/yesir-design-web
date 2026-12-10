@@ -40,7 +40,7 @@ export default async function ServicesPage() {
         const copy = c.categories[cat.id];
         const isCore = cat.tier === "core";
         return (
-          <section key={cat.id} id={cat.id} aria-labelledby={`cat-${cat.id}`} className={cn("border-b border-line py-section-sm", ci % 2 === 1 && "bg-ink-900")}>
+          <section key={cat.id} id={cat.id} aria-labelledby={`cat-${cat.id}`} className={cn("border-b border-line py-section-sm", ci % 2 === 0 && "theme-light")}>
             <div className="container-site grid gap-12 lg:grid-cols-12">
               <div className="lg:col-span-5" data-reveal>
                 <div className="flex items-center gap-4">

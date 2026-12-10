@@ -110,14 +110,42 @@
     from { transform: translateY(-100%); }
     to { transform: translateY(100%); }
   }
+  /* Rise only, no fade: faded text fails contrast while it scrolls into view (most visible on white sections). */
   @keyframes reveal {
-    from { opacity: 0; transform: translateY(28px); }
-    to { opacity: 1; transform: none; }
+    from { transform: translateY(22px); }
+    to { transform: none; }
   }
   @keyframes page-in {
     from { opacity: 0; transform: translateY(14px); }
     to { opacity: 1; transform: none; }
   }
+}
+
+/* White / Paper sections (brand §05: pages alternate black and white).
+   Remaps the colour tokens, so every utility inside the section flips. */
+.theme-light,
+.theme-paper {
+  --color-ink-950: #ffffff;
+  --color-ink-900: #f6f6f8;
+  --color-ink-850: #eeeef2;
+  --color-ink-800: #ececf0;
+  --color-ink-700: #e0e0e6;
+  --color-line: #e6e6ea;
+  --color-line-strong: #c9c9d1;
+  --color-fg: #0b0b0d;
+  --color-fg-muted: #5f5f68;
+  --color-fg-subtle: #66666f;
+  --color-signal-soft: #2a4dff; /* blue text is 5.8:1 on white */
+  --color-signal-glow: #2a4dff;
+  --color-cyan: #2a4dff;
+  color-scheme: light;
+  background-color: var(--color-ink-950);
+  color: var(--color-fg);
+}
+.theme-paper {
+  --color-ink-950: #f6f6f8;
+  --color-ink-900: #ffffff;
+  --color-ink-850: #ffffff;
 }
 
 /* Arabic: swap fonts and neutralise Latin-only tracking & italics. */

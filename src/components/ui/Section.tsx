@@ -59,7 +59,7 @@ export function Section({
   children: ReactNode;
   className?: string;
   id?: string;
-  tone?: "dark" | "light" | "raised";
+  tone?: "dark" | "light" | "raised" | "white" | "paper";
   labelledBy?: string;
 }) {
   return (
@@ -68,8 +68,10 @@ export function Section({
       aria-labelledby={labelledBy}
       className={cn(
         "relative py-section",
-        tone === "light" && "bg-paper text-ink-text",
+        tone === "light" && "theme-paper text-ink-text",
         tone === "raised" && "bg-ink-900",
+        tone === "white" && "theme-light",
+        tone === "paper" && "theme-paper",
         className,
       )}
     >

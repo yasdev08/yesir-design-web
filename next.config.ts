@@ -25,6 +25,10 @@ const nextConfig: NextConfig = {
       // Short link printed on QR codes (plexi plate, stickers…). Temporary on purpose:
       // the destination can change later without reprinting anything.
       { source: "/qr", destination: "/fr?utm_source=qr&utm_medium=print&utm_campaign=plexi", permanent: false },
+      // Stationery kit (print/papeterie): one short link per support, so analytics show which one brings visitors.
+      { source: "/carte", destination: "/fr/projets?utm_source=carte&utm_medium=print&utm_campaign=carte-visite", permanent: false },
+      { source: "/flyer", destination: "/fr?utm_source=flyer&utm_medium=print&utm_campaign=flyer-agence", permanent: false },
+      { source: "/resto", destination: "/fr/restaurants?utm_source=flyer&utm_medium=print&utm_campaign=flyer-restaurants", permanent: false },
     ];
   },
   async headers() {

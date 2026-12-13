@@ -391,17 +391,6 @@ const fr: ContentCopy = {
   },
 
   projects: {
-    "mb-pub": {
-      name: "MB Pub",
-      kind: "Présence digitale & site web",
-      summary: "Développement du site web et structuration de la présence digitale de MB Pub.",
-      context:
-        "MB Pub souhaitait disposer d'une présence en ligne professionnelle, capable de présenter clairement son activité et de faciliter la prise de contact.",
-      approach:
-        "Nous avons travaillé sur l'organisation des contenus, la conception d'un site adapté au mobile et la mise en avant des moyens de contact, en cohérence avec l'identité de l'entreprise.",
-      scope: ["Structure et contenus du site", "Design responsive", "Développement et mise en ligne", "Mise en avant des canaux de contact"],
-      coverAlt: "Illustration d'une interface de site web sur fond bleu nuit, en référence au projet MB Pub.",
-    },
     "dr-meglali": {
       name: "Dr Meglali",
       kind: "Enseigne lumineuse · lettres 3D",

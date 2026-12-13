@@ -22,6 +22,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/:locale(fr|ar|en)/projets/menus-digitaux-restaurants", destination: "/:locale/restaurants", permanent: true },
+      { source: "/:locale(fr|ar|en)/projets/mb-pub", destination: "/:locale/projets", permanent: true },
       // Short link printed on QR codes (plexi plate, stickers…). Temporary on purpose:
       // the destination can change later without reprinting anything.
       { source: "/qr", destination: "/fr?utm_source=qr&utm_medium=print&utm_campaign=plexi", permanent: false },

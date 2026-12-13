@@ -342,15 +342,6 @@ const en: ContentCopy = {
   },
 
   projects: {
-    "mb-pub": {
-      name: "MB Pub",
-      kind: "Digital presence & website",
-      summary: "Website development and structured digital presence for MB Pub.",
-      context: "MB Pub wanted a professional online presence that clearly presents its business and makes it easy to get in touch.",
-      approach: "We worked on content organisation, a mobile-friendly website design and prominent contact options, consistent with the company's identity.",
-      scope: ["Site structure and content", "Responsive design", "Development and launch", "Prominent contact channels"],
-      coverAlt: "Illustration of a website interface on a midnight-blue background, referencing the MB Pub project.",
-    },
     "dr-meglali": {
       name: "Dr Meglali",
       kind: "Illuminated sign · 3D letters",

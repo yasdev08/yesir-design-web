@@ -57,7 +57,7 @@ export const restaurantProjects: RestaurantProject[] = [
     },
     cover: "/projects/meat-love/cover.jpg",
     poster: "/projects/meat-love/cover.jpg",
-    live: "https://meat-love-hazel.vercel.app",
+    live: "https://meatlove.vercel.app",
   },
   {
     slug: "bendenia-food",

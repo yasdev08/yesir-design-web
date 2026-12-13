@@ -30,7 +30,6 @@ export const projectSlugs = [
   "cyno-protection-service",
   "wonder-food",
   "maison-mia",
-  "mb-pub",
   "signcraft-3d",
   "storeiq",
   "pharmacie-digitale",
@@ -72,7 +71,7 @@ export interface Project {
   cover: CoverVariant;
   featured: boolean;
   /**
-   * Real project visuals in /public (e.g. "/projects/mb-pub/home.webp").
+   * Real project visuals in /public (e.g. "/projects/meat-love/home.jpg").
    * When empty, an art-directed SVG illustration is shown and labelled as such.
    */
   images: { src: string; width: number; height: number }[];
@@ -198,7 +197,7 @@ export const projects: Project[] = [
       { src: "/projects/meat-love/home.jpg", width: 413, height: 893 },
       { src: "/projects/meat-love/dish.jpg", width: 413, height: 893 },
     ],
-    url: "https://meat-love-hazel.vercel.app",
+    url: "https://meatlove.vercel.app",
   },
   {
     slug: "cyno-protection-service",
@@ -237,16 +236,6 @@ export const projects: Project[] = [
       { src: "/projects/maison-mia/portfolio.jpg", width: 1600, height: 1000 },
       { src: "/projects/maison-mia/plaque.jpg", width: 860, height: 1120 },
     ],
-  },
-  {
-    // TODO(owner): confirm what was delivered for MB Pub and its status before featuring it.
-    slug: "mb-pub",
-    category: "web",
-    status: "completed",
-    services: ["creation-site-web", "seo-local"],
-    cover: "web",
-    featured: false,
-    images: [],
   },
   {
     slug: "signcraft-3d",

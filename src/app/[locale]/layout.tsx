@@ -9,6 +9,8 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { MetaPixel } from "@/components/analytics/MetaPixel";
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
+import { business } from "@/content/business";
 import "../globals.css";
 
 // Brand typography (guidelines §06): Bricolage Grotesque for headings, Inter for text,
@@ -28,12 +30,14 @@ export function generateStaticParams() {
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const t = getDictionary(locale);
+  const bing = (process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ?? business.bingVerification).trim();
   return {
     metadataBase: new URL(siteConfig.url),
     applicationName: siteConfig.name,
     ...buildMetadata({ locale, path: "/", title: t.meta.title, description: t.meta.description, absoluteTitle: true }),
     title: { default: t.meta.title, template: t.meta.titleTemplate },
     formatDetection: { telephone: false },
+    ...(bing ? { verification: { other: { "msvalidate.01": bing } } } : {}),
   };
 }
 
@@ -62,6 +66,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
         <Analytics />
         <SpeedInsights />
         <MetaPixel />
+        <GoogleAnalytics />
         <JsonLd data={organizationSchema(locale, t.meta.description, Object.values(c.services).map((s) => s.name))} />
       </body>
     </html>

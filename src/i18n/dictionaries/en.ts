@@ -2,10 +2,10 @@ import type { Dictionary } from "./fr";
 
 const en: Dictionary = {
   meta: {
-    title: "Illuminated Signs & Alucobond Facades in Oran — YESIR DESIGN",
+    title: "Illuminated Signs & Websites in Oran — YESIR DESIGN",
     titleTemplate: "%s — YESIR DESIGN",
     description:
-      "Illuminated signs, 3D lettering and Alucobond facades in Oran, with a 3D mockup on a photo of your facade before fabrication. Also: websites, QR menus and advertising. Oran, Mascara, Algiers.",
+      "Illuminated signs, 3D lettering and websites in Oran, with a 3D mockup on a photo of your facade before fabrication. Also: QR menus, TV menus and advertising. Oran, Mascara, Algiers.",
   },
   nav: {
     skip: "Skip to content",

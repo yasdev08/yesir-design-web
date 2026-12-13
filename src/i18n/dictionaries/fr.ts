@@ -4,7 +4,7 @@
  */
 const fr = {
   meta: {
-    title: "YESIR DESIGN — Agence créative et digitale en Algérie",
+    title: "YESIR DESIGN — Agence web, enseignes et digital à Oran, Algérie",
     titleTemplate: "%s — YESIR DESIGN",
     description:
       "Agence créative et digitale en Algérie : création de sites web et e-commerce, publicité Facebook & Google, automatisation WhatsApp, enseignes lumineuses et menus digitaux. Mascara, Oran, Alger.",

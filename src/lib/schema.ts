@@ -1,4 +1,5 @@
 import { siteConfig } from "@/config/site";
+import { business } from "@/content/business";
 import { localePath, localeMeta, type Locale } from "@/i18n/config";
 import { absoluteUrl } from "./seo";
 
@@ -27,6 +28,8 @@ export function organizationSchema(locale: Locale, description: string, services
       { "@type": "Country", name: "Algérie" },
     ],
     knowsAbout: services,
+    openingHours: business.hours.schema,
+    hasMap: business.address.mapsUrl,
     sameAs: Object.values(social).filter(Boolean),
   };
   if (hasAddress) {

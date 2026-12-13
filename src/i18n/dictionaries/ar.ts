@@ -2,7 +2,7 @@ import type { Dictionary } from "./fr";
 
 const ar: Dictionary = {
   meta: {
-    title: "YESIR DESIGN — وكالة إبداعية ورقمية في الجزائر",
+    title: "YESIR DESIGN — وكالة مواقع ويب ولافتات ورقمية في وهران، الجزائر",
     titleTemplate: "%s — YESIR DESIGN",
     description:
       "وكالة إبداعية ورقمية في الجزائر: تصميم مواقع الويب والمتاجر الإلكترونية، إعلانات فيسبوك وغوغل، أتمتة واتساب، اللافتات المضيئة والقوائم الرقمية. معسكر، وهران، الجزائر العاصمة.",

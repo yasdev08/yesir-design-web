@@ -2,7 +2,7 @@ import type { Dictionary } from "./fr";
 
 const en: Dictionary = {
   meta: {
-    title: "YESIR DESIGN — Creative & Digital Agency in Algeria",
+    title: "YESIR DESIGN — Web, Signage & Digital Agency in Oran, Algeria",
     titleTemplate: "%s — YESIR DESIGN",
     description:
       "Creative and digital agency in Algeria: websites and e-commerce, Facebook & Google advertising, WhatsApp automation, illuminated signage and digital menus. Mascara, Oran, Algiers.",

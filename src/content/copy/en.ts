@@ -131,11 +131,11 @@ const en: ContentCopy = {
     "enseignes-lumineuses": {
       name: "Signs & signage",
       short: "Illuminated signs, 3D lettering and storefronts designed as an extension of your brand.",
-      seoTitle: "Illuminated signs and 3D lettering in Algeria",
+      seoTitle: "Illuminated signs in Oran — 3D lettering, Alucobond, neon",
       metaDescription: "Design of illuminated signs, 3D lettering, facade branding and professional signage in Algeria. Visualisation before fabrication by YESIR DESIGN.",
-      headline: "Your storefront is",
-      headlineAccent: "your first advertisement.",
-      lead: "Illuminated signs, channel letters, storefront branding and interior signage: we design a physical presence that's visible from afar and consistent with your digital brand.",
+      headline: "Illuminated signs and 3D lettering",
+      headlineAccent: "in Oran.",
+      lead: "Your storefront is your first advertisement. Illuminated signs, channel letters, storefront branding and interior signage: we design a physical presence that's visible from afar and consistent with your digital brand.",
       problems: [
         { title: "A storefront that goes unnoticed", text: "An illegible or ageing sign loses customers every day, without you knowing it." },
         { title: "A result that differs from what was planned", text: "We prepare an accurate visualisation to validate dimensions, colours and lighting before fabrication." },

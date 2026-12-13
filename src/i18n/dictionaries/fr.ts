@@ -4,10 +4,10 @@
  */
 const fr = {
   meta: {
-    title: "YESIR DESIGN — Agence web, enseignes et digital à Oran, Algérie",
+    title: "Enseignes lumineuses & façades Alucobond à Oran — YESIR DESIGN",
     titleTemplate: "%s — YESIR DESIGN",
     description:
-      "Agence créative et digitale en Algérie : création de sites web et e-commerce, publicité Facebook & Google, automatisation WhatsApp, enseignes lumineuses et menus digitaux. Mascara, Oran, Alger.",
+      "Enseignes lumineuses, lettres 3D et façades Alucobond à Oran, avec maquette 3D sur la photo de votre façade avant fabrication. Aussi : sites web, menus QR et publicité. Oran, Mascara, Alger.",
   },
   nav: {
     skip: "Aller au contenu",

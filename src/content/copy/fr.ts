@@ -174,12 +174,12 @@ const fr: ContentCopy = {
     "enseignes-lumineuses": {
       name: "Enseignes & signalétique",
       short: "Enseignes lumineuses, lettres 3D et façades conçues comme une extension de votre identité.",
-      seoTitle: "Enseigne lumineuse et lettres 3D en Algérie",
+      seoTitle: "Enseigne lumineuse à Oran — lettres 3D, Alucobond, néon",
       metaDescription:
         "Conception d'enseignes lumineuses, lettres 3D, habillage de façade et signalétique professionnelle en Algérie. Visualisation avant fabrication par YESIR DESIGN.",
-      headline: "Votre façade est",
-      headlineAccent: "votre première publicité.",
-      lead: "Enseignes lumineuses, lettres boîtier, habillage de devanture et signalétique intérieure : nous concevons une présence physique qui se voit de loin et reste cohérente avec votre image digitale.",
+      headline: "Enseignes lumineuses et lettres 3D",
+      headlineAccent: "à Oran.",
+      lead: "Votre façade est votre première publicité. Enseignes lumineuses, lettres boîtier, habillage de devanture et signalétique intérieure : nous concevons une présence physique qui se voit de loin et reste cohérente avec votre image digitale.",
       problems: [
         { title: "Une devanture qui passe inaperçue", text: "Une enseigne peu lisible ou vieillissante fait perdre des clients chaque jour, sans que vous le sachiez." },
         { title: "Un rendu final différent de ce qui était prévu", text: "Nous préparons une visualisation précise du projet pour valider dimensions, couleurs et éclairage avant la fabrication." },

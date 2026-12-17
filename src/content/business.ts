@@ -34,7 +34,9 @@ export const business = {
   /** Meta Pixel (public ID, visible in every page's source). NEXT_PUBLIC_META_PIXEL_ID overrides it. */
   metaPixelId: "1389158877617713",
   /** Google Analytics 4 measurement ID ("G-XXXXXXXXXX"). NEXT_PUBLIC_GA_ID overrides it. Empty disables GA. */
-  gaMeasurementId: "",
+  gaMeasurementId: "G-NXTDWYFVQ0",
+  /** Google Tag Manager container ("GTM-XXXXXXX"). NEXT_PUBLIC_GTM_ID overrides it. Empty disables GTM. */
+  gtmContainerId: "GTM-5CQ2W3BR",
   /** Bing Webmaster Tools verification code (msvalidate.01). NEXT_PUBLIC_BING_SITE_VERIFICATION overrides it. */
   bingVerification: "",
   social: {

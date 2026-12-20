@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b0b0d;
+  --color-paper: #ffffff;
+  --color-blue: #2a4dff;
+  --color-blue-deep: #1a35cc;
+  --color-blue-on-dark: #6b8bff;
+  --color-muted: #6f6f78;
+
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+/* Eyebrows: IBM Plex Mono 500, uppercase, tracked 0.12em. */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Hero ribbon: draws itself once, CSS only (no JS needed for the hero). */
+@keyframes ribbon-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.ribbon-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ribbon-draw 1.9s var(--ease-brand) 0.15s forwards;
+}
+
+@keyframes rise-in {
+  from { transform: translateY(18px); }
+  to { transform: none; }
+}
+.rise-in {
+  animation: rise-in 0.9s var(--ease-brand) both;
+}
+
+/* Outlined display text (sliding words, decorative numbers). */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px currentColor;
+}
+.text-outline-white {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ribbon-path { animation: none; stroke-dashoffset: 0; }
+  .rise-in { animation: none; }
+  html { scroll-behavior: auto; }
+}

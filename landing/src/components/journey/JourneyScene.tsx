@@ -2,15 +2,31 @@
 
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, Lightformer, RoundedBox } from "@react-three/drei";
-import { useEffect, useMemo, useRef, type MutableRefObject } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, type MutableRefObject } from "react";
 import * as THREE from "three";
 import { backOut, easeOut, seg } from "./stages";
 import { bubbleTexture, glowTexture, phoneScreenTexture, qrTexture, signTexture, vendTexture } from "./textures";
 
 export type ProgressRef = MutableRefObject<number>;
+export type CameraKey = [number, [number, number, number], [number, number, number]];
+
+/**
+ * Render mode (video ads): time comes from timeRef instead of the clock, no scroll damping,
+ * optional custom camera path and a vertical "lift" that pushes the subject down the frame.
+ */
+export interface RenderMode {
+  timeRef: MutableRefObject<number>;
+  keys?: CameraKey[];
+  lift?: number;
+}
+const RenderCtx = createContext<RenderMode | null>(null);
+const useSceneTime = () => {
+  const r = useContext(RenderCtx);
+  return (clockTime: number) => (r ? r.timeRef.current : clockTime);
+};
 
 /* Camera path: [progress, position, lookAt] */
-const KEYS: [number, [number, number, number], [number, number, number]][] = [
+const KEYS: CameraKey[] = [
   [0.0, [0, 2.2, 14.5], [0, 2.6, 0]],
   [0.2, [-1.2, 2.4, 10.5], [0, 3.0, 0]],
   [0.36, [-2.4, 2.9, 7.6], [0, 3.3, 0]],
@@ -25,25 +41,32 @@ const _l = new THREE.Vector3();
 const _a = new THREE.Vector3();
 const _b = new THREE.Vector3();
 
-function sampleCamera(p: number) {
+function sampleCamera(p: number, keys: CameraKey[] = KEYS) {
   let i = 0;
-  while (i < KEYS.length - 2 && p > KEYS[i + 1][0]) i++;
-  const [p0, pos0, look0] = KEYS[i];
-  const [p1, pos1, look1] = KEYS[i + 1];
+  while (i < keys.length - 2 && p > keys[i + 1][0]) i++;
+  const [p0, pos0, look0] = keys[i];
+  const [p1, pos1, look1] = keys[i + 1];
   const t = THREE.MathUtils.smootherstep(p, p0, p1);
   _p.lerpVectors(_a.fromArray(pos0), _b.fromArray(pos1), t);
   _l.lerpVectors(_a.fromArray(look0), _b.fromArray(look1), t);
 }
 
 function CameraRig({ progressRef, smoothRef }: { progressRef: ProgressRef; smoothRef: MutableRefObject<number> }) {
+  const render = useContext(RenderCtx);
   useFrame(({ camera, size, scene }, dt) => {
+    if (render || smoothRef.current < 0) smoothRef.current = progressRef.current;
     // damp the scroll value so the camera glides
-    if (smoothRef.current < 0) smoothRef.current = progressRef.current;
-    smoothRef.current = THREE.MathUtils.damp(smoothRef.current, progressRef.current, 4.5, Math.min(dt, 0.05));
+    else smoothRef.current = THREE.MathUtils.damp(smoothRef.current, progressRef.current, 4.5, Math.min(dt, 0.05));
     const p = smoothRef.current;
-    sampleCamera(p);
+    sampleCamera(p, render?.keys);
     const aspect = size.width / size.height;
-    if (aspect < 1) {
+    if (render?.lift) {
+      _p.y += render.lift;
+      _l.y += render.lift;
+    }
+    if (render?.keys) {
+      // custom paths are framed for their own aspect ratio
+    } else if (aspect < 1) {
       // portrait: pull back along the view axis so the subject fits the narrow width
       const kMax = Math.max(1, 0.92 / aspect);
       const k = 1 + (kMax - 1) * THREE.MathUtils.lerp(0.25, 1, seg(p, 0.15, 0.45));
@@ -83,11 +106,13 @@ function Storefront({ smoothRef }: { smoothRef: MutableRefObject<number> }) {
   const signLight = useRef<THREE.PointLight>(null);
   const winMats = useRef<(THREE.MeshStandardMaterial | null)[]>([]);
 
+  const sceneTime = useSceneTime();
   useFrame(({ clock }) => {
+    const elapsed = sceneTime(clock.elapsedTime);
     const p = smoothRef.current;
     // sign turns on between 0.18 and 0.30, with a neon flicker
     const on = seg(p, 0.18, 0.3);
-    const flicker = on > 0 && on < 1 ? (Math.sin(clock.elapsedTime * 60) > 0.2 ? 1 : 0.25) : 1;
+    const flicker = on > 0 && on < 1 ? (Math.sin(elapsed * 60) > 0.2 ? 1 : 0.25) : 1;
     const level = on * flicker;
     if (signMat.current) signMat.current.emissiveIntensity = 0.04 + level * 2.6;
     if (ledMat.current) ledMat.current.opacity = 0.15 + level * 0.85;
@@ -267,9 +292,10 @@ function PhoneAndSale({ smoothRef }: { smoothRef: MutableRefObject<number> }) {
   const stamp = useRef<THREE.Mesh>(null);
   const scan = useRef<THREE.Mesh>(null);
 
-  useFrame(({ clock }, dt) => {
+  const sceneTime = useSceneTime();
+  useFrame(({ clock }) => {
     const p = smoothRef.current;
-    const t = clock.elapsedTime;
+    const t = sceneTime(clock.elapsedTime);
     // phone rises 0.38 → 0.52
     const rise = easeOut(seg(p, 0.38, 0.52));
     if (phone.current) {
@@ -302,7 +328,7 @@ function PhoneAndSale({ smoothRef }: { smoothRef: MutableRefObject<number> }) {
       // halo that keeps turning: wobble on x/y so the chrome reflections sweep
       ringInner.current.rotation.x = Math.sin(t * 0.9) * 0.42;
       ringInner.current.rotation.y = Math.cos(t * 0.7) * 0.5;
-      ringInner.current.rotation.z += dt * 0.6;
+      ringInner.current.rotation.z = t * 0.6;
     }
     if (ringGlow.current) ringGlow.current.opacity = v * (0.75 + Math.sin(t * 2) * 0.1);
     if (ringLight.current) ringLight.current.intensity = v * 18;
@@ -386,10 +412,12 @@ export default function JourneyScene({
   progressRef,
   active,
   onReady,
+  render,
 }: {
   progressRef: ProgressRef;
   active: boolean;
   onReady?: () => void;
+  render?: RenderMode;
 }) {
   useEffect(() => {
     // make sure brand fonts are ready before the canvas textures are drawn
@@ -397,13 +425,15 @@ export default function JourneyScene({
   }, []);
   return (
     <Canvas
-      dpr={[1, 1.5]}
-      frameloop={active ? "always" : "never"}
-      gl={{ antialias: true, powerPreference: "high-performance", alpha: false }}
+      dpr={render ? 1 : [1, 1.5]}
+      frameloop={render ? "never" : active ? "always" : "never"}
+      gl={{ antialias: true, powerPreference: "high-performance", alpha: false, preserveDrawingBuffer: Boolean(render) }}
       camera={{ fov: 42, near: 0.1, far: 60, position: [0, 2.2, 14.5] }}
       onCreated={() => onReady?.()}
     >
-      <Scene progressRef={progressRef} />
+      <RenderCtx.Provider value={render ?? null}>
+        <Scene progressRef={progressRef} />
+      </RenderCtx.Provider>
     </Canvas>
   );
 }

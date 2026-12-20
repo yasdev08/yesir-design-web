@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { track } from "@/lib/track";
 import { stages } from "./stages";
-import { fonts } from "./textures";
+import { fonts } from "./fonts";
 
 const JourneyScene = dynamic(() => import("./JourneyScene"), { ssr: false });
 

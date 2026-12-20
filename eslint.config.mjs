@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Print production files and their generator scripts (not part of the website).
     "print/**",
+    // Separate Next.js app (Meta ads landing page + ad renders), built on its own.
+    "landing/**",
   ]),
 ]);
 

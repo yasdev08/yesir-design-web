@@ -13,9 +13,18 @@ export const offer = {
    * Price in Algerian dinars, as a number (e.g. 35000), or null to show "[PRIX DA]".
    * Rendered as "35 000 DA" with a thin (narrow no-break) space.
    */
-  price: null as number | null,
+  price: 35000 as number | null,
   /** Shown before the price. */
   pricePrefix: "À partir de",
+} as const;
+
+/** Facts reused by the FAQ and the process (from the studio's own pricing page). */
+export const terms = {
+  delivery: "5 à 7 jours",
+  deliveryMax: "15 jours",
+  payment: "50\u00A0% au démarrage, 50\u00A0% à la livraison",
+  monthly: 3000,
+  monthlyIncludes: "hébergement + mises à jour de prix",
 } as const;
 
 export const brand = {

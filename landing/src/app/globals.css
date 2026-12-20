@@ -24,6 +24,7 @@ html {
 
 body {
   font-family: var(--font-sans);
+  overflow-x: clip;
 }
 
 /* Eyebrows: IBM Plex Mono 500, uppercase, tracked 0.12em. */
@@ -70,3 +71,23 @@ body {
   .rise-in { animation: none; }
   html { scroll-behavior: auto; }
 }
+
+/* Sliding words (CSS marquee, GPU transform only). */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee 28s linear infinite;
+}
+.marquee-reverse {
+  animation-direction: reverse;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee { animation: none; }
+}
+
+/* FAQ disclosure */
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .faq-plus { transform: rotate(45deg); }

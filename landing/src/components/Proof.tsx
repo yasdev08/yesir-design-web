@@ -13,6 +13,13 @@ const projects: { name: string; kind: string; image: string | null; alt: string;
     alt: "Menu digital de Wonder Food's Maraval sur téléphone : catégories et plats avec photos.",
     live: "https://wonderfood-menu.vercel.app",
   },
+  {
+    name: "Meat Love",
+    kind: "Site + menu mobile · smokehouse",
+    image: "/proof/meat-love.webp",
+    alt: "Page d'accueil du site Meat Love sur téléphone, avec boutons « Découvrir le menu » et « Commander ».",
+    live: "https://meatlove.vercel.app",
+  },
   { name: "Eyüp Sultan", kind: "Menu digital", image: null, alt: "" },
   {
     name: "Maison Mia",
@@ -29,7 +36,7 @@ export function Proof() {
       <div className={wrap}>
         <Eyebrow dark>Projets livrés</Eyebrow>
         <H2 id="preuves-title">Ils sont déjà dans le téléphone de leurs clients.</H2>
-        <ul className="-mx-5 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0">
+        <ul className="-mx-5 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
           {projects.map((p) => (
             <li key={p.name} className="relative w-[78%] shrink-0 snap-start sm:w-auto">
               <div className="aspect-[600/1230] overflow-hidden rounded-[28px] bg-white/5 ring-1 ring-white/10">

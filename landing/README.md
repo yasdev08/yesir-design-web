@@ -76,8 +76,8 @@ Every CTA opens `https://wa.me/213555343765?text=…` with:
 
 Edit the `projects` array in `src/components/Proof.tsx`:
 - Put a portrait screenshot (about **600×1230**, `.webp`) in `public/proof/` and set `image: "/proof/xxx.webp"`.
-- `image: null` shows a `[SCREENSHOT]` slot. **Eyüp Sultan** is hidden (commented out in the array) until there is a screenshot: add `public/proof/eyup-sultan.webp`, uncomment the line, and change `lg:grid-cols-3` to `lg:grid-cols-4` on the `<ul>`.
-- Current files: `wonder-food.webp` (from the main site's Wonder Food capture), `meat-love.webp` (capture of meatlove.vercel.app), `maison-mia.webp` (capture of maisonmia.vercel.app).
+- `image: null` shows a `[SCREENSHOT]` slot. **Eyüp Sultan** is hidden (commented out in the array) until there is a screenshot: add `public/proof/eyup-sultan.webp`, uncomment the line, and adjust `lg:grid-cols-4` on the `<ul>` (5 cards wrap to a second row; `lg:grid-cols-5` is too narrow).
+- Current files: `wonder-food.webp` (from the main site's Wonder Food capture), `meat-love.webp` (capture of meatlove.vercel.app), `bendenia-food.webp` (capture of bendenia-food.vercel.app), `maison-mia.webp` (capture of maisonmia.vercel.app).
 - Only real, delivered projects. Update `alt` text when you change an image.
 
 ## 3D scene & performance

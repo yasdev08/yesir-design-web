@@ -38,6 +38,7 @@ function sampleCamera(p: number) {
 function CameraRig({ progressRef, smoothRef }: { progressRef: ProgressRef; smoothRef: MutableRefObject<number> }) {
   useFrame(({ camera, size, scene }, dt) => {
     // damp the scroll value so the camera glides
+    if (smoothRef.current < 0) smoothRef.current = progressRef.current;
     smoothRef.current = THREE.MathUtils.damp(smoothRef.current, progressRef.current, 4.5, Math.min(dt, 0.05));
     const p = smoothRef.current;
     sampleCamera(p);
@@ -357,7 +358,7 @@ function PhoneAndSale({ smoothRef }: { smoothRef: MutableRefObject<number> }) {
 }
 
 function Scene({ progressRef }: { progressRef: ProgressRef }) {
-  const smoothRef = useRef(progressRef.current);
+  const smoothRef = useRef(-1); // -1 = snap to the scroll position on the first frame
   return (
     <>
       <color attach="background" args={["#0b0b0d"]} />

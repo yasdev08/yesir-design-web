@@ -137,7 +137,7 @@ export function JourneySection() {
         />
         <div className={`absolute inset-0 transition-opacity duration-700 ease-brand ${ready ? "opacity-100" : "opacity-0"}`}>
           {mode === "3d" && near && fontsOk && (
-            <JourneyScene progress={progress} active={visible} onReady={() => setReady(true)} />
+            <JourneyScene progressRef={progress} active={visible} onReady={() => setReady(true)} />
           )}
         </div>
 

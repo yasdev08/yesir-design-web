@@ -1,6 +1,6 @@
 "use client";
 
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, Lightformer, RoundedBox } from "@react-three/drei";
 import { useEffect, useMemo, useRef, type MutableRefObject } from "react";
 import * as THREE from "three";
@@ -35,12 +35,11 @@ function sampleCamera(p: number) {
   _l.lerpVectors(_a.fromArray(look0), _b.fromArray(look1), t);
 }
 
-function CameraRig({ progress, smooth }: { progress: ProgressRef; smooth: MutableRefObject<number> }) {
-  const { camera, size, scene } = useThree();
-  useFrame((_, dt) => {
+function CameraRig({ progressRef, smoothRef }: { progressRef: ProgressRef; smoothRef: MutableRefObject<number> }) {
+  useFrame(({ camera, size, scene }, dt) => {
     // damp the scroll value so the camera glides
-    smooth.current = THREE.MathUtils.damp(smooth.current, progress.current, 4.5, Math.min(dt, 0.05));
-    const p = smooth.current;
+    smoothRef.current = THREE.MathUtils.damp(smoothRef.current, progressRef.current, 4.5, Math.min(dt, 0.05));
+    const p = smoothRef.current;
     sampleCamera(p);
     const aspect = size.width / size.height;
     if (aspect < 1) {
@@ -70,7 +69,7 @@ const windowsLayout: [number, number, boolean][] = [
   [-1.9, 6.4, true], [0, 6.4, false], [1.9, 6.4, false],
 ];
 
-function Storefront({ smooth }: { smooth: MutableRefObject<number> }) {
+function Storefront({ smoothRef }: { smoothRef: MutableRefObject<number> }) {
   const signTex = useMemo(() => signTexture(), []);
   const glowTex = useMemo(() => glowTexture("#6b8bff"), []);
   const warmGlow = useMemo(() => glowTexture("#ffb35c"), []);
@@ -84,7 +83,7 @@ function Storefront({ smooth }: { smooth: MutableRefObject<number> }) {
   const winMats = useRef<(THREE.MeshStandardMaterial | null)[]>([]);
 
   useFrame(({ clock }) => {
-    const p = smooth.current;
+    const p = smoothRef.current;
     // sign turns on between 0.18 and 0.30, with a neon flicker
     const on = seg(p, 0.18, 0.3);
     const flicker = on > 0 && on < 1 ? (Math.sin(clock.elapsedTime * 60) > 0.2 ? 1 : 0.25) : 1;
@@ -252,7 +251,7 @@ function Street() {
   );
 }
 
-function PhoneAndSale({ smooth }: { smooth: MutableRefObject<number> }) {
+function PhoneAndSale({ smoothRef }: { smoothRef: MutableRefObject<number> }) {
   const screenTex = useMemo(() => phoneScreenTexture(), []);
   const bubbleTex = useMemo(() => bubbleTexture(), []);
   const vendTex = useMemo(() => vendTexture(), []);
@@ -268,7 +267,7 @@ function PhoneAndSale({ smooth }: { smooth: MutableRefObject<number> }) {
   const scan = useRef<THREE.Mesh>(null);
 
   useFrame(({ clock }, dt) => {
-    const p = smooth.current;
+    const p = smoothRef.current;
     const t = clock.elapsedTime;
     // phone rises 0.38 → 0.52
     const rise = easeOut(seg(p, 0.38, 0.52));
@@ -357,8 +356,8 @@ function PhoneAndSale({ smooth }: { smooth: MutableRefObject<number> }) {
   );
 }
 
-function Scene({ progress }: { progress: ProgressRef }) {
-  const smooth = useRef(progress.current);
+function Scene({ progressRef }: { progressRef: ProgressRef }) {
+  const smoothRef = useRef(progressRef.current);
   return (
     <>
       <color attach="background" args={["#0b0b0d"]} />
@@ -373,21 +372,21 @@ function Scene({ progress }: { progress: ProgressRef }) {
         <Lightformer form="ring" intensity={2} color="#ffffff" position={[0, 0, 6]} scale={3} />
         <Lightformer intensity={1.2} color="#6b8bff" position={[0, -4, 1]} rotation-x={Math.PI / 2} scale={[10, 3, 1]} />
       </Environment>
-      <CameraRig progress={progress} smooth={smooth} />
+      <CameraRig progressRef={progressRef} smoothRef={smoothRef} />
       <Street />
-      <Storefront smooth={smooth} />
-      <PhoneAndSale smooth={smooth} />
+      <Storefront smoothRef={smoothRef} />
+      <PhoneAndSale smoothRef={smoothRef} />
     </>
   );
 }
 
 /** Mounted only when the section is near the viewport (see JourneySection). */
 export default function JourneyScene({
-  progress,
+  progressRef,
   active,
   onReady,
 }: {
-  progress: ProgressRef;
+  progressRef: ProgressRef;
   active: boolean;
   onReady?: () => void;
 }) {
@@ -403,7 +402,7 @@ export default function JourneyScene({
       camera={{ fov: 42, near: 0.1, far: 60, position: [0, 2.2, 14.5] }}
       onCreated={() => onReady?.()}
     >
-      <Scene progress={progress} />
+      <Scene progressRef={progressRef} />
     </Canvas>
   );
 }

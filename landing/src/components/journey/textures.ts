@@ -123,7 +123,7 @@ export function phoneScreenTexture() {
 }
 
 /** WhatsApp-style message bubble. */
-export function bubbleTexture(text = "Bonjour, je voudrais réserver") {
+export function bubbleTexture(text = "Bonjour, je voudrais réserver", read = true) {
   const W = 900;
   const H = 260;
   const { c, ctx } = makeCanvas(W, H);
@@ -144,8 +144,8 @@ export function bubbleTexture(text = "Bonjour, je voudrais réserver") {
   ctx.font = `500 30px ${f.mono}`;
   ctx.fillStyle = "#6f6f78";
   ctx.fillText("21:04", W - 230, 190);
-  // read ticks
-  ctx.strokeStyle = "#2a4dff";
+  // ticks: grey when sent, blue once read
+  ctx.strokeStyle = read ? "#2a4dff" : "#a3a3ad";
   ctx.lineWidth = 6;
   ctx.lineCap = "round";
   ctx.beginPath();
@@ -199,5 +199,62 @@ export function qrTexture() {
   finder(0, 0);
   finder(N - 7, 0);
   finder(0, N - 7);
+  return toTexture(c);
+}
+
+/** Lit apartment window: warm gradient, curtains and a cross frame. `lit=false` → dark pane with a cold TV glow. */
+export function windowTexture(variant = 0, lit = true) {
+  const W = 128;
+  const H = 148;
+  const { c, ctx } = makeCanvas(W, H);
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  if (lit) {
+    g.addColorStop(0, ["#ffd79a", "#ffc680", "#ffe0b0"][variant % 3]);
+    g.addColorStop(1, ["#c4682c", "#a95320", "#d0823e"][variant % 3]);
+  } else {
+    g.addColorStop(0, "#1b2140");
+    g.addColorStop(1, "#0a0c16");
+  }
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+  if (lit) {
+    // curtains
+    ctx.fillStyle = "rgba(90,35,12,0.55)";
+    const cw = 18 + (variant % 3) * 8;
+    ctx.fillRect(0, 0, cw, H);
+    ctx.fillRect(W - cw + 6, 0, cw, H);
+    // a lamp shade / plant silhouette
+    ctx.fillStyle = "rgba(40,16,6,0.6)";
+    if (variant % 2) {
+      ctx.beginPath();
+      ctx.ellipse(W * 0.62, H * 0.86, 16, 26, 0, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      ctx.beginPath();
+      ctx.moveTo(W * 0.4, H * 0.3);
+      ctx.lineTo(W * 0.6, H * 0.3);
+      ctx.lineTo(W * 0.66, H * 0.44);
+      ctx.lineTo(W * 0.34, H * 0.44);
+      ctx.fill();
+    }
+  }
+  // frame cross + border
+  ctx.fillStyle = "#14141a";
+  ctx.fillRect(W / 2 - 4, 0, 8, H);
+  ctx.fillRect(0, H * 0.42, W, 7);
+  ctx.lineWidth = 10;
+  ctx.strokeStyle = "#14141a";
+  ctx.strokeRect(0, 0, W, H);
+  return toTexture(c);
+}
+
+/** WhatsApp "typing…" bubble (three dots, animated in the scene). */
+export function typingTexture() {
+  const W = 300;
+  const H = 150;
+  const { c, ctx } = makeCanvas(W, H);
+  roundRect(ctx, 8, 8, W - 16, H - 16, 64);
+  ctx.fillStyle = "#ffffff";
+  ctx.fill();
   return toTexture(c);
 }

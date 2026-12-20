@@ -5,7 +5,16 @@ import { Environment, Lightformer, RoundedBox } from "@react-three/drei";
 import { createContext, useContext, useEffect, useMemo, useRef, type MutableRefObject } from "react";
 import * as THREE from "three";
 import { backOut, easeOut, seg } from "./stages";
-import { bubbleTexture, glowTexture, phoneScreenTexture, qrTexture, signTexture, vendTexture } from "./textures";
+import {
+  bubbleTexture,
+  glowTexture,
+  phoneScreenTexture,
+  qrTexture,
+  signTexture,
+  typingTexture,
+  vendTexture,
+  windowTexture,
+} from "./textures";
 
 export type ProgressRef = MutableRefObject<number>;
 export type CameraKey = [number, [number, number, number], [number, number, number]];
@@ -36,6 +45,11 @@ const KEYS: CameraKey[] = [
   [1.0, [0.2, 2.0, 7.9], [0.3, 1.8, 2.6]],
 ];
 
+/** Deterministic RNG so particles look the same on every load (and in the ad renders). */
+function rng(seed: number) {
+  return () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+}
+
 const _p = new THREE.Vector3();
 const _l = new THREE.Vector3();
 const _a = new THREE.Vector3();
@@ -53,7 +67,9 @@ function sampleCamera(p: number, keys: CameraKey[] = KEYS) {
 
 function CameraRig({ progressRef, smoothRef }: { progressRef: ProgressRef; smoothRef: MutableRefObject<number> }) {
   const render = useContext(RenderCtx);
-  useFrame(({ camera, size, scene }, dt) => {
+  const sceneTime = useSceneTime();
+  useFrame(({ camera, size, scene, clock }, dt) => {
+    const t = sceneTime(clock.elapsedTime);
     if (render || smoothRef.current < 0) smoothRef.current = progressRef.current;
     // damp the scroll value so the camera glides
     else smoothRef.current = THREE.MathUtils.damp(smoothRef.current, progressRef.current, 4.5, Math.min(dt, 0.05));
@@ -82,6 +98,16 @@ function CameraRig({ progressRef, smoothRef }: { progressRef: ProgressRef; smoot
       _p.x -= shift;
       _l.x -= shift;
     }
+    // slow handheld drift so the frame never feels frozen
+    _p.x += Math.sin(t * 0.37) * 0.06;
+    _p.y += Math.sin(t * 0.53) * 0.04;
+    // short shake when "Vendu." lands
+    const hit = seg(p, 0.9, 0.95);
+    if (hit > 0 && hit < 1) {
+      const amp = (1 - hit) * 0.05;
+      _p.x += Math.sin(hit * 60) * amp;
+      _p.y += Math.cos(hit * 47) * amp;
+    }
     camera.position.copy(_p);
     camera.lookAt(_l);
   });
@@ -98,6 +124,13 @@ function Storefront({ smoothRef }: { smoothRef: MutableRefObject<number> }) {
   const glowTex = useMemo(() => glowTexture("#6b8bff"), []);
   const warmGlow = useMemo(() => glowTexture("#ffb35c"), []);
   const qrTex = useMemo(() => qrTexture(), []);
+  const winTex = useMemo(() => windowsLayout.map((_, i) => windowTexture(i, true)), []);
+  const darkWinTex = useMemo(() => windowTexture(0, false), []);
+  const ping = useRef<THREE.Mesh>(null);
+  const pingMat = useRef<THREE.MeshBasicMaterial>(null);
+  const qrFrame = useRef<THREE.MeshBasicMaterial>(null);
+  const puddleBlue = useRef<THREE.MeshBasicMaterial>(null);
+  const puddleWarm = useRef<THREE.MeshBasicMaterial>(null);
   const signMat = useRef<THREE.MeshStandardMaterial>(null);
   const ledMat = useRef<THREE.MeshBasicMaterial>(null);
   const glowMat = useRef<THREE.MeshBasicMaterial>(null);
@@ -123,9 +156,29 @@ function Storefront({ smoothRef }: { smoothRef: MutableRefObject<number> }) {
     if (shopGlow.current) shopGlow.current.opacity = shop * 0.35;
     winMats.current.forEach((m, i) => {
       if (!m) return;
-      const base = windowsLayout[i][2] ? 0.38 : 0;
-      m.emissiveIntensity = base + seg(p, 0.26 + i * 0.02, 0.34 + i * 0.02) * (base ? 0 : 0.32);
+      const alwaysOn = windowsLayout[i][2];
+      const on = alwaysOn ? 1 : seg(p, 0.26 + i * 0.03, 0.32 + i * 0.03);
+      // dark panes switch to the warm texture as the neighbours turn their lights on
+      const tex = on > 0.02 ? winTex[i] : darkWinTex;
+      if (m.map !== tex) {
+        m.map = tex;
+        m.emissiveMap = tex;
+        m.needsUpdate = true;
+      }
+      m.emissiveIntensity = on > 0.02 ? (alwaysOn ? 0.75 : 0.55 * on) : 0.25 + Math.sin(elapsed * 7 + i) * 0.04;
     });
+    // wet pavement picks up the sign and the shop window
+    if (puddleBlue.current) puddleBlue.current.opacity = level * 0.5;
+    if (puddleWarm.current) puddleWarm.current.opacity = shop * 0.35;
+    // QR plate pings twice before the scan (0.36 → 0.46)
+    const q = seg(p, 0.36, 0.46);
+    const phase = (q * 2) % 1;
+    if (ping.current) {
+      ping.current.visible = q > 0 && q < 1;
+      ping.current.scale.setScalar(1 + phase * 1.6);
+    }
+    if (pingMat.current) pingMat.current.opacity = (1 - phase) * 0.9;
+    if (qrFrame.current) qrFrame.current.opacity = Math.max(seg(p, 0.34, 0.38) - seg(p, 0.56, 0.62), 0) * 0.9;
   });
 
   return (
@@ -148,8 +201,10 @@ function Storefront({ smoothRef }: { smoothRef: MutableRefObject<number> }) {
             ref={(m) => {
               winMats.current[i] = m;
             }}
-            color="#0c0c11"
-            emissive="#ffb35c"
+            map={darkWinTex}
+            emissiveMap={darkWinTex}
+            color="#3a3a44"
+            emissive="#ffffff"
             emissiveIntensity={0}
             roughness={0.3}
           />
@@ -180,6 +235,24 @@ function Storefront({ smoothRef }: { smoothRef: MutableRefObject<number> }) {
       <mesh position={[-1.9, 1.2, 0.08]}>
         <planeGeometry args={[0.55, 0.55]} />
         <meshBasicMaterial map={qrTex} toneMapped={false} />
+      </mesh>
+      {/* blue frame + ping rings around the QR while it is being scanned */}
+      <mesh position={[-1.9, 1.2, 0.085]}>
+        <ringGeometry args={[0.36, 0.39, 4, 1, Math.PI / 4]} />
+        <meshBasicMaterial ref={qrFrame} color="#6b8bff" transparent opacity={0} toneMapped={false} />
+      </mesh>
+      <mesh ref={ping} position={[-1.9, 1.2, 0.09]} visible={false}>
+        <ringGeometry args={[0.36, 0.38, 4, 1, Math.PI / 4]} />
+        <meshBasicMaterial ref={pingMat} color="#6b8bff" transparent opacity={0} toneMapped={false} depthWrite={false} />
+      </mesh>
+      {/* reflections on the wet pavement */}
+      <mesh position={[0, 0.125, 1.5]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[7, 2.8]} />
+        <meshBasicMaterial ref={puddleBlue} map={glowTex} transparent opacity={0} blending={THREE.AdditiveBlending} depthWrite={false} />
+      </mesh>
+      <mesh position={[-0.7, 0.13, 0.9]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[4.5, 1.8]} />
+        <meshBasicMaterial ref={puddleWarm} map={warmGlow} transparent opacity={0} blending={THREE.AdditiveBlending} depthWrite={false} />
       </mesh>
       {/* door */}
       <mesh position={[2.0, 1.2, 0.04]}>
@@ -229,6 +302,7 @@ function Storefront({ smoothRef }: { smoothRef: MutableRefObject<number> }) {
 
 function Street() {
   const lampGlow = useMemo(() => glowTexture("#ffcf8a"), []);
+  const nTex = useMemo(() => [windowTexture(1, true), windowTexture(2, true), windowTexture(0, false)], []);
   return (
     <group>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 4]}>
@@ -250,11 +324,11 @@ function Street() {
         <meshStandardMaterial color="#121218" roughness={0.9} />
       </mesh>
       {[
-        [-5.4, 6.8], [-7.8, 3.6], [5.6, 4.4], [7.9, 2.0],
-      ].map(([x, y], i) => (
+        [-5.4, 6.8, 0], [-7.8, 3.6, 1], [-5.4, 3.6, 2], [-7.8, 6.8, 2], [5.6, 4.4, 1], [7.9, 2.0, 0], [7.9, 4.4, 2],
+      ].map(([x, y, k], i) => (
         <mesh key={i} position={[x, y, -0.28]}>
-          <boxGeometry args={[0.9, 1.0, 0.05]} />
-          <meshStandardMaterial color="#0c0c11" emissive="#ffb35c" emissiveIntensity={i % 2 ? 0.12 : 0.24} />
+          <boxGeometry args={[0.9, 1.04, 0.05]} />
+          <meshStandardMaterial map={nTex[k]} emissiveMap={nTex[k]} color="#2a2a33" emissive="#ffffff" emissiveIntensity={k === 2 ? 0.2 : 0.45} />
         </mesh>
       ))}
       {/* street lamp */}
@@ -272,28 +346,115 @@ function Street() {
           <meshBasicMaterial map={lampGlow} transparent opacity={0.6} blending={THREE.AdditiveBlending} depthWrite={false} />
         </mesh>
         <pointLight position={[0, 4.2, 0]} color="#ffc98a" intensity={14} distance={9} decay={1.6} />
+        <mesh position={[0, 0.13, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+          <planeGeometry args={[3.4, 3.4]} />
+          <meshBasicMaterial map={lampGlow} transparent opacity={0.22} blending={THREE.AdditiveBlending} depthWrite={false} />
+        </mesh>
       </group>
     </group>
   );
 }
 
+/** Dust in the air, lit by the sign. Cheap: one Points draw call. */
+function Dust({ smoothRef }: { smoothRef: MutableRefObject<number> }) {
+  const COUNT = 160;
+  const tex = useMemo(() => glowTexture("#c9d3ff"), []);
+  const base = useMemo(() => {
+    const r = rng(11);
+    return Array.from({ length: COUNT }, () => [(r() - 0.5) * 9, r() * 6.5, r() * 6 - 0.2, r() * Math.PI * 2, 0.15 + r() * 0.25]);
+  }, []);
+  const geo = useMemo(() => {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(COUNT * 3), 3));
+    return g;
+  }, []);
+  const mat = useRef<THREE.PointsMaterial>(null);
+  const pts = useRef<THREE.Points>(null);
+  const sceneTime = useSceneTime();
+  useFrame(({ clock }) => {
+    const t = sceneTime(clock.elapsedTime);
+    if (!pts.current) return;
+    const pos = pts.current.geometry.attributes.position as THREE.BufferAttribute;
+    base.forEach(([x, y, z, ph, sp], i) => {
+      pos.setXYZ(i, x + Math.sin(t * sp + ph) * 0.25, (y + t * sp * 0.25) % 6.5, z + Math.cos(t * sp * 0.8 + ph) * 0.2);
+    });
+    pos.needsUpdate = true;
+    if (mat.current) mat.current.opacity = 0.15 + seg(smoothRef.current, 0.18, 0.32) * 0.55;
+  });
+  return (
+    <points ref={pts} geometry={geo}>
+      <pointsMaterial
+        ref={mat}
+        map={tex}
+        size={0.07}
+        sizeAttenuation
+        transparent
+        opacity={0.15}
+        blending={THREE.AdditiveBlending}
+        depthWrite={false}
+        toneMapped={false}
+      />
+    </points>
+  );
+}
+
+// QR plate, in PhoneAndSale's local space (group sits at [0.3, 0, 2.6])
+const QR_LOCAL = new THREE.Vector3(-2.2, 1.2, -2.5);
+const _up = new THREE.Vector3(0, 1, 0);
+const _dir = new THREE.Vector3();
+const _ph = new THREE.Vector3();
+
 function PhoneAndSale({ smoothRef }: { smoothRef: MutableRefObject<number> }) {
-  const screenTex = useMemo(() => phoneScreenTexture(), []);
-  const bubbleTex = useMemo(() => bubbleTexture(), []);
+  const screenTex = useMemo(() => {
+    const t = phoneScreenTexture();
+    t.repeat.set(1, 0.8); // show 80% of the page, scroll the rest into view
+    t.offset.set(0, 0.2);
+    return t;
+  }, []);
+  const bubbleTex = useMemo(() => bubbleTexture(undefined, false), []);
+  const bubbleReadTex = useMemo(() => bubbleTexture(undefined, true), []);
+  const typingTex = useMemo(() => typingTexture(), []);
   const vendTex = useMemo(() => vendTexture(), []);
   const ringGlowTex = useMemo(() => glowTexture("#2a4dff"), []);
+  const sparkTex = useMemo(() => glowTexture("#dfe5ff"), []);
   const phone = useRef<THREE.Group>(null);
   const screenMat = useRef<THREE.MeshBasicMaterial>(null);
+  const beam = useRef<THREE.Mesh>(null);
+  const beamMat = useRef<THREE.MeshBasicMaterial>(null);
+  const packet = useRef<THREE.Mesh>(null);
+  const tap = useRef<THREE.Mesh>(null);
+  const tapMat = useRef<THREE.MeshBasicMaterial>(null);
+  const typing = useRef<THREE.Group>(null);
+  const dots = useRef<(THREE.Mesh | null)[]>([]);
   const bubble = useRef<THREE.Group>(null);
+  const bubbleMat = useRef<THREE.MeshBasicMaterial>(null);
   const ring = useRef<THREE.Group>(null);
   const ringInner = useRef<THREE.Mesh>(null);
   const ringGlow = useRef<THREE.MeshBasicMaterial>(null);
   const ringLight = useRef<THREE.PointLight>(null);
   const stamp = useRef<THREE.Mesh>(null);
-  const scan = useRef<THREE.Mesh>(null);
+  const burstMat = useRef<THREE.PointsMaterial>(null);
+  const burstPts = useRef<THREE.Points>(null);
+
+  // "Vendu." burst: fixed directions, position = progress along them (scroll-reversible)
+  const BURST = 70;
+  const burstDirs = useMemo(() => {
+    const r = rng(29);
+    return Array.from({ length: BURST }, () => {
+      const a = r() * Math.PI * 2;
+      const d = 1.2 + r() * 1.6;
+      return [Math.cos(a) * d, Math.sin(a) * d, (r() - 0.3) * 0.8];
+    });
+  }, []);
+  const burstGeo = useMemo(() => {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(BURST * 3), 3));
+    return g;
+  }, []);
 
   const sceneTime = useSceneTime();
-  useFrame(({ clock }) => {
+  useFrame(({ clock, size }) => {
+    const portrait = size.width < size.height;
     const p = smoothRef.current;
     const t = sceneTime(clock.elapsedTime);
     // phone rises 0.38 → 0.52
@@ -304,22 +465,71 @@ function PhoneAndSale({ smoothRef }: { smoothRef: MutableRefObject<number> }) {
       phone.current.rotation.x = THREE.MathUtils.lerp(0.5, -0.04, rise);
       phone.current.visible = rise > 0.001;
     }
-    if (screenMat.current) screenMat.current.color.setScalar(0.25 + 0.75 * seg(p, 0.46, 0.53));
-    // scan line sweeps the screen once the phone is up
-    if (scan.current) {
-      const s = seg(p, 0.5, 0.58);
-      scan.current.visible = s > 0 && s < 1;
-      scan.current.position.y = THREE.MathUtils.lerp(0.95, -0.95, s);
+    if (screenMat.current) {
+      screenMat.current.color.setScalar(0.25 + 0.75 * seg(p, 0.46, 0.53));
+      // the menu scrolls down to the "Réserver" button
+      if (screenMat.current.map) screenMat.current.map.offset.y = 0.2 * (1 - easeOut(seg(p, 0.53, 0.6)));
     }
-    // WhatsApp bubble pops 0.63 → 0.69
+
+    // scan beam QR → phone (0.42 → 0.54), with a data packet travelling along it
+    const bm = seg(p, 0.42, 0.46) * (1 - seg(p, 0.52, 0.55));
+    if (beam.current && phone.current) {
+      _ph.copy(phone.current.position);
+      _dir.subVectors(_ph, QR_LOCAL);
+      const len = _dir.length();
+      beam.current.position.copy(QR_LOCAL).addScaledVector(_dir, 0.5);
+      beam.current.quaternion.setFromUnitVectors(_up, _dir.normalize());
+      beam.current.scale.set(1, len, 1);
+      beam.current.visible = bm > 0.001;
+      if (packet.current) {
+        const f = (t * 1.2) % 1;
+        packet.current.position.copy(QR_LOCAL).lerp(_ph, f);
+        packet.current.visible = bm > 0.001;
+      }
+    }
+    if (beamMat.current) beamMat.current.opacity = bm * (0.55 + Math.sin(t * 14) * 0.1);
+
+    // finger tap on "Réserver une table" (0.6 → 0.64)
+    const tp = seg(p, 0.6, 0.64);
+    if (tap.current) {
+      tap.current.visible = tp > 0 && tp < 1;
+      tap.current.scale.setScalar(0.15 + easeOut(tp) * 0.85);
+    }
+    if (tapMat.current) tapMat.current.opacity = (1 - tp) * 0.8;
+
+    // typing… (0.62 → 0.67), then the message pops (0.66 → 0.71)
+    const ty = seg(p, 0.615, 0.635) * (1 - seg(p, 0.65, 0.66));
+    if (typing.current) {
+      typing.current.position.set(portrait ? -0.35 : -0.6, portrait ? 2.55 : 2.35, 0.35);
+      typing.current.scale.setScalar(Math.max(0.0001, backOut(ty)));
+      typing.current.visible = ty > 0.001;
+    }
+    dots.current.forEach((d, i) => {
+      if (d) d.position.y = Math.max(0, Math.sin(t * 9 - i * 0.9)) * 0.05;
+    });
+    // bubble flies into the phone as the ring arrives (0.8 → 0.86)
+    const out = easeOut(seg(p, 0.79, 0.86));
     if (bubble.current) {
-      const b = backOut(seg(p, 0.63, 0.69));
+      const b = (portrait ? 1 : 1.3) * backOut(seg(p, 0.66, 0.71)) * (1 - out);
       bubble.current.scale.setScalar(Math.max(0.0001, b));
       bubble.current.visible = b > 0.001;
-      bubble.current.position.y = 2.95 + Math.sin(t * 1.6) * 0.03;
+      bubble.current.position.set(
+        // portrait: overlap the phone's corner like a notification, so it stays in the narrow frame
+        THREE.MathUtils.lerp(portrait ? -0.8 : -1.55, 0, out),
+        THREE.MathUtils.lerp(portrait ? 2.55 : 2.35, 1.75, out) + Math.sin(t * 1.6) * 0.03,
+        0.35,
+      );
     }
-    // chrome ring + "Vendu." 0.8 → 0.9
-    const v = seg(p, 0.8, 0.9);
+    if (bubbleMat.current) {
+      const read = p > 0.74 ? bubbleReadTex : bubbleTex; // ticks turn blue once read
+      if (bubbleMat.current.map !== read) {
+        bubbleMat.current.map = read;
+        bubbleMat.current.needsUpdate = true;
+      }
+    }
+
+    // chrome ring + "Vendu." 0.82 → 0.92
+    const v = seg(p, 0.82, 0.9);
     if (ring.current) {
       ring.current.scale.setScalar(Math.max(0.0001, backOut(v)));
       ring.current.visible = v > 0.001;
@@ -333,10 +543,23 @@ function PhoneAndSale({ smoothRef }: { smoothRef: MutableRefObject<number> }) {
     if (ringGlow.current) ringGlow.current.opacity = v * (0.75 + Math.sin(t * 2) * 0.1);
     if (ringLight.current) ringLight.current.intensity = v * 18;
     if (stamp.current) {
-      const s = backOut(seg(p, 0.86, 0.92));
-      stamp.current.scale.setScalar(Math.max(0.0001, s));
+      // slams in from large and tilted
+      const s = easeOut(seg(p, 0.88, 0.92));
+      stamp.current.scale.setScalar(s > 0 ? THREE.MathUtils.lerp(2.6, 1, s) : 0.0001);
+      stamp.current.rotation.z = THREE.MathUtils.lerp(-0.5, -0.14, s);
       stamp.current.visible = s > 0.001;
+      const m = stamp.current.material as THREE.MeshBasicMaterial;
+      m.opacity = s;
     }
+    // sparks burst out of the ring when the stamp lands
+    const bu = seg(p, 0.9, 0.99);
+    if (burstPts.current) {
+      const pos = burstPts.current.geometry.attributes.position as THREE.BufferAttribute;
+      const e = easeOut(bu);
+      burstDirs.forEach(([x, y, z], i) => pos.setXYZ(i, x * e, 1.75 + y * e - bu * bu * 0.6, -0.4 + z * e));
+      pos.needsUpdate = true;
+    }
+    if (burstMat.current) burstMat.current.opacity = bu > 0 ? 1 - bu : 0;
   });
 
   return (
@@ -354,6 +577,30 @@ function PhoneAndSale({ smoothRef }: { smoothRef: MutableRefObject<number> }) {
         <pointLight ref={ringLight} color="#2a4dff" intensity={0} distance={6} decay={1.4} position={[0, 0, 0.6]} />
       </group>
 
+      <points ref={burstPts} geometry={burstGeo}>
+        <pointsMaterial
+          ref={burstMat}
+          map={sparkTex}
+          size={0.22}
+          sizeAttenuation
+          transparent
+          opacity={0}
+          blending={THREE.AdditiveBlending}
+          depthWrite={false}
+          toneMapped={false}
+        />
+      </points>
+
+      {/* scan beam (unit cylinder stretched between the QR plate and the phone) */}
+      <mesh ref={beam} visible={false}>
+        <cylinderGeometry args={[0.09, 0.02, 1, 16, 1, true]} />
+        <meshBasicMaterial ref={beamMat} color="#6b8bff" transparent opacity={0} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
+      </mesh>
+      <mesh ref={packet} visible={false}>
+        <planeGeometry args={[0.6, 0.6]} />
+        <meshBasicMaterial map={sparkTex} transparent blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
+      </mesh>
+
       <group ref={phone} position={[0, -2.4, 0]}>
         <RoundedBox args={[1.08, 2.2, 0.1]} radius={0.12} smoothness={4}>
           <meshStandardMaterial color="#0e0e12" metalness={0.8} roughness={0.25} />
@@ -362,22 +609,43 @@ function PhoneAndSale({ smoothRef }: { smoothRef: MutableRefObject<number> }) {
           <planeGeometry args={[0.98, 2.08]} />
           <meshBasicMaterial ref={screenMat} map={screenTex} toneMapped={false} />
         </mesh>
-        <mesh ref={scan} position={[0, 0, 0.056]}>
-          <planeGeometry args={[0.98, 0.03]} />
-          <meshBasicMaterial color="#6b8bff" transparent opacity={0.9} toneMapped={false} />
+        {/* tap ripple on the CTA */}
+        <mesh ref={tap} position={[0.1, -0.8, 0.058]} visible={false}>
+          <ringGeometry args={[0.1, 0.16, 40]} />
+          <meshBasicMaterial ref={tapMat} color="#ffffff" transparent opacity={0} toneMapped={false} depthWrite={false} />
         </mesh>
       </group>
 
-      <group ref={bubble} position={[-0.55, 2.95, 0.35]}>
-        <mesh position={[-0.2, 0, 0]}>
+      {/* typing indicator */}
+      <group ref={typing} position={[-0.6, 2.35, 0.35]} visible={false}>
+        <mesh>
+          <planeGeometry args={[0.6, 0.3]} />
+          <meshBasicMaterial map={typingTex} transparent toneMapped={false} />
+        </mesh>
+        {[-0.13, 0, 0.13].map((x, i) => (
+          <mesh
+            key={x}
+            position={[x, 0, 0.01]}
+            ref={(m) => {
+              dots.current[i] = m;
+            }}
+          >
+            <circleGeometry args={[0.035, 16]} />
+            <meshBasicMaterial color="#8a8a94" toneMapped={false} />
+          </mesh>
+        ))}
+      </group>
+
+      <group ref={bubble} position={[-1.35, 2.35, 0.35]} visible={false}>
+        <mesh>
           <planeGeometry args={[1.85, 0.53]} />
-          <meshBasicMaterial map={bubbleTex} transparent toneMapped={false} />
+          <meshBasicMaterial ref={bubbleMat} map={bubbleTex} transparent toneMapped={false} />
         </mesh>
       </group>
 
-      <mesh ref={stamp} position={[0.85, 0.95, 0.5]} rotation={[0, 0, -0.14]}>
+      <mesh ref={stamp} position={[0.85, 0.95, 0.5]} rotation={[0, 0, -0.14]} visible={false}>
         <planeGeometry args={[1.5, 0.56]} />
-        <meshBasicMaterial map={vendTex} transparent toneMapped={false} />
+        <meshBasicMaterial map={vendTex} transparent opacity={0} toneMapped={false} />
       </mesh>
     </group>
   );
@@ -402,6 +670,7 @@ function Scene({ progressRef }: { progressRef: ProgressRef }) {
       <CameraRig progressRef={progressRef} smoothRef={smoothRef} />
       <Street />
       <Storefront smoothRef={smoothRef} />
+      <Dust smoothRef={smoothRef} />
       <PhoneAndSale smoothRef={smoothRef} />
     </>
   );

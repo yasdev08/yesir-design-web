@@ -99,10 +99,13 @@ export function JourneySection() {
           if (bar.current) bar.current.style.transform = `scaleX(${p})`;
           captions.current.forEach((el, i) => {
             if (!el) return;
-            const d = Math.abs(p - stages[i].at);
+            // first and last captions stay put before/after their own point
+            const edge = (i === 0 && p < stages[i].at) || (i === stages.length - 1 && p > stages[i].at);
+            const d = edge ? 0 : Math.abs(p - stages[i].at);
             const o = Math.max(0, 1 - Math.max(0, d - 0.05) / 0.06);
             el.style.opacity = String(o);
             el.style.transform = `translateY(${(1 - o) * (p < stages[i].at ? 24 : -24)}px)`;
+            el.style.filter = o > 0.99 ? "none" : `blur(${((1 - o) * 10).toFixed(1)}px)`;
           });
         },
       });

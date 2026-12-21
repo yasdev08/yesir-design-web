@@ -1,0 +1,160 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* YESIR palette: deep navy, white, black, one electric blue. */
+:root {
+  color-scheme: light;
+  --bg: #f3f5f9;
+  --panel: #ffffff;
+  --raised: #eef1f7;
+  --line: #dce1eb;
+  --line-strong: #b9c2d3;
+  --ink: #0b1224;
+  --muted: #55617a;
+  --accent: #2a4dff;
+  --accent-ink: #2340d9;
+  --accent-soft: #e6ebff;
+  --good: #0f7a4c;
+  --good-soft: #dff4ea;
+  --warn: #8f5a00;
+  --warn-soft: #fbeed3;
+  --bad: #c22f34;
+  --bad-soft: #fde6e6;
+  --chart-1: #2a4dff;
+  --chart-2: #f47230;
+  --grid: #e6eaf2;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #090e1a;
+  --panel: #0f1628;
+  --raised: #18213a;
+  --line: #212c47;
+  --line-strong: #3a4869;
+  --ink: #eff2f9;
+  --muted: #9ba7c0;
+  --accent: #2a4dff;
+  --accent-ink: #93a8ff;
+  --accent-soft: #1a2754;
+  --good: #4fd39a;
+  --good-soft: #10352b;
+  --warn: #f0b84c;
+  --warn-soft: #3a2c10;
+  --bad: #ff8486;
+  --bad-soft: #421c26;
+  --chart-1: #5f7dff;
+  --chart-2: #e76624;
+  --grid: #1c2640;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-navy: #0a1633;
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-plex), ui-monospace, monospace;
+  --default-transition-duration: 160ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html { background: var(--bg); color: var(--ink); }
+  body { font-family: var(--font-sans); font-size: 14px; line-height: 1.5; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; text-wrap: balance; }
+  button, select, summary, [role="button"] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  [data-theme="dark"] :focus-visible { outline-color: var(--accent-ink); }
+  input[type="number"]::-webkit-inner-spin-button { display: none; }
+  input[type="number"] { appearance: textfield; }
+  * { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+}
+
+.num { font-variant-numeric: tabular-nums; }
+
+/* Dimension label drawn over the 3D scene, like on an architect's plan. */
+.dim-tag {
+  font: 500 11px/1 var(--font-plex), monospace;
+  padding: 3px 5px;
+  border-radius: 3px;
+  background: #0a1633;
+  color: #fff;
+  white-space: nowrap;
+}
+
+/* Map */
+.leaflet-container { background: var(--raised) !important; font: inherit !important; z-index: 0; }
+[data-theme="dark"] .leaflet-tile-pane { filter: invert(1) hue-rotate(185deg) brightness(0.85) contrast(0.88) saturate(0.45); }
+.leaflet-control-attribution { background: color-mix(in srgb, var(--panel) 80%, transparent) !important; color: var(--muted) !important; }
+.leaflet-control-attribution a { color: var(--accent-ink) !important; }
+.leaflet-bar a { background: var(--panel) !important; color: var(--ink) !important; border-color: var(--line) !important; }
+.map-pin { display: flex; justify-content: center; }
+.map-pin > button, .map-pin > span {
+  font: 600 12px/1 var(--font-inter), sans-serif;
+  font-variant-numeric: tabular-nums;
+  padding: 6px 9px;
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgb(5 12 30 / 0.2);
+}
+.map-pin[data-active="true"] > * { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+@media print {
+  .no-print { display: none !important; }
+}
+
+/* Floor plans: white lines on blueprint navy in cards, ink on paper in the editor. */
+.plan-blue {
+  background-color: #0a1633;
+  --plan-wall: #e9eefc;
+  --plan-floor: #12224c;
+  --plan-floor-on: #182d66;
+  --plan-line: #b8c6f2;
+  --plan-object: #213a80;
+  --plan-object-line: #7f97e6;
+  --plan-on: #ffffff;
+  --plan-bad: #ff8486;
+}
+.plan-paper {
+  --plan-wall: #27314a;
+  --plan-floor: #ffffff;
+  --plan-floor-on: #eef2ff;
+  --plan-line: #27314a;
+  --plan-object: rgb(42 77 255 / 0.1);
+  --plan-object-line: #6377a8;
+  --plan-on: #2a4dff;
+  --plan-bad: #c22f34;
+}
+[data-theme="dark"] .plan-paper {
+  --plan-wall: #b9c5e2;
+  --plan-floor: #141d34;
+  --plan-floor-on: #1b2850;
+  --plan-line: #b9c5e2;
+  --plan-object: rgb(95 125 255 / 0.18);
+  --plan-object-line: #7d90c4;
+  --plan-on: #93a8ff;
+  --plan-bad: #ff8486;
+}

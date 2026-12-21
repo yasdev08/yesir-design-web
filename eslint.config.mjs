@@ -16,6 +16,8 @@ const eslintConfig = defineConfig([
     "print/**",
     // Separate Next.js app (Meta ads landing page + ad renders), built on its own.
     "landing/**",
+    // Separate Next.js app (rental space explorer with the 3D studio), built on its own.
+    "explorer/**",
   ]),
 ]);
 

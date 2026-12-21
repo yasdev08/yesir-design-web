@@ -8,6 +8,8 @@ the only server code is the lead-submission Server Action.
 
 ---
 
+> Two standalone apps live beside the website, each with its own `package.json` and README: `landing/` (ads landing page) and `explorer/` (rental space explorer with the 3D studio).
+
 ## Architecture
 
 ```

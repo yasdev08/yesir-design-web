@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Standalone app with its own build: its classes must not leak into this site. */
+@source not "../../explorer";
 
 /* ==========================================================================
    YESIR DESIGN — Design system (Brand Identity Guidelines v1.0, Dec 2026)

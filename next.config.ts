@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { business } from "./src/content/business";
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -30,6 +31,12 @@ const nextConfig: NextConfig = {
       { source: "/carte", destination: "/fr/projets?utm_source=carte&utm_medium=print&utm_campaign=carte-visite", permanent: false },
       { source: "/flyer", destination: "/fr?utm_source=flyer&utm_medium=print&utm_campaign=flyer-agence", permanent: false },
       { source: "/resto", destination: "/fr/restaurants?utm_source=flyer&utm_medium=print&utm_campaign=flyer-restaurants", permanent: false },
+      // One short link per channel, all for signs, so analytics and forms show where each request comes from.
+      { source: "/ouedkniss", destination: "/fr/services/enseignes-lumineuses?utm_source=ouedkniss&utm_medium=annonce", permanent: false },
+      { source: "/google", destination: "/fr/services/enseignes-lumineuses?utm_source=google-business&utm_medium=profil", permanent: false },
+      { source: "/partenaire", destination: "/fr/partenaires?utm_source=partenaire&utm_medium=recommandation", permanent: false },
+      { source: "/bio", destination: "/fr/services/enseignes-lumineuses?utm_source=social&utm_medium=bio", permanent: false },
+      { source: "/avis", destination: business.google.reviewUrl, permanent: false },
     ];
   },
   async headers() {

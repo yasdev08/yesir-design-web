@@ -65,4 +65,9 @@ python ad.py            # out/yesir_ad.mp4
 python ad.py --draft    # quick check
 ```
 
+## Sword-hit demo
+
+`hit.py` shows how a hit gets its weight: the same swing, with one more layer each time (reaction, hit-stop,
+slash trail, sparks, camera shake, sound). Timings and layers are constants at the top. Same options as `ad.py`.
+
 `engine.py` is the renderer: triangles, shadows, sunbeams, motion blur, film look.

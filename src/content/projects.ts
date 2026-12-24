@@ -55,8 +55,8 @@ export const restaurantProjects: RestaurantProject[] = [
       en: "Mobile menu with photos, prices, French and Arabic, and a call button.",
       ar: "قائمة على الهاتف بالصور والأسعار، بالفرنسية والعربية، مع زرّ اتصال.",
     },
-    cover: "/projects/meat-love/cover.jpg",
-    poster: "/projects/meat-love/cover.jpg",
+    cover: "/projects/meat-love/cover-v2.jpg",
+    poster: "/projects/meat-love/cover-v2.jpg",
     live: "https://meatlove.vercel.app",
   },
   {
@@ -68,8 +68,8 @@ export const restaurantProjects: RestaurantProject[] = [
       en: "WhatsApp ordering page + acrylic QR plate.",
       ar: "صفحة طلب عبر واتساب + لوحة QR من البليكسي.",
     },
-    cover: "/projects/bendenia-food/cover.jpg",
-    poster: "/projects/bendenia-food/cover.jpg",
+    cover: "/projects/bendenia-food/cover-v2.jpg",
+    poster: "/projects/bendenia-food/cover-v2.jpg",
     live: "https://bendenia-food.vercel.app",
   },
 ];

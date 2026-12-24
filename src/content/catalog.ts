@@ -71,7 +71,7 @@ export interface Project {
   cover: CoverVariant;
   featured: boolean;
   /**
-   * Real project visuals in /public (e.g. "/projects/meat-love/home.jpg").
+   * Real project visuals in /public (e.g. "/projects/meat-love/home-v2.jpg").
    * When empty, an art-directed SVG illustration is shown and labelled as such.
    */
   images: { src: string; width: number; height: number }[];
@@ -96,7 +96,7 @@ export const categories: Category[] = [
     tier: "core",
     index: "02",
     services: ["enseignes-lumineuses", "print-supports"],
-    photo: { src: "/projects/dr-meglali/step-pose.jpg", width: 800, height: 600, project: "dr-meglali" },
+    photo: { src: "/projects/dr-meglali/step-pose-v2.jpg", width: 800, height: 600, project: "dr-meglali" },
   },
   {
     id: "marketing",
@@ -109,7 +109,7 @@ export const categories: Category[] = [
     tier: "systems",
     index: "04",
     services: ["automatisation-whatsapp"],
-    photo: { src: "/projects/bendenia-food/cover.jpg", width: 1600, height: 1000, project: "bendenia-food" },
+    photo: { src: "/projects/bendenia-food/cover-v2.jpg", width: 1600, height: 1000, project: "bendenia-food" },
   },
   {
     id: "products",
@@ -147,13 +147,13 @@ export const projects: Project[] = [
     featured: true,
     images: [
       { src: "/projects/dr-meglali/cover.jpg", width: 810, height: 506 },
-      { src: "/projects/dr-meglali/facade.jpg", width: 810, height: 1080 },
+      { src: "/projects/dr-meglali/facade-v2.jpg", width: 810, height: 1080 },
     ],
     process: [
       { src: "/projects/dr-meglali/step-croquis.jpg", width: 800, height: 600 },
       { src: "/projects/dr-meglali/step-maquette-3d.jpg", width: 800, height: 600 },
       { src: "/projects/dr-meglali/step-fabrication.jpg", width: 800, height: 600 },
-      { src: "/projects/dr-meglali/step-pose.jpg", width: 800, height: 600 },
+      { src: "/projects/dr-meglali/step-pose-v2.jpg", width: 800, height: 600 },
     ],
     video: { src: "/projects/dr-meglali/reel-nuit.mp4", poster: "/projects/dr-meglali/reel-nuit-poster.jpg", width: 720, height: 1280 },
   },
@@ -179,9 +179,9 @@ export const projects: Project[] = [
     cover: "web",
     featured: true,
     images: [
-      { src: "/projects/bendenia-food/portfolio.jpg", width: 1600, height: 1000 },
-      { src: "/projects/bendenia-food/home.jpg", width: 413, height: 893 },
-      { src: "/projects/bendenia-food/contact.jpg", width: 413, height: 893 },
+      { src: "/projects/bendenia-food/portfolio-v2.jpg", width: 1600, height: 1000 },
+      { src: "/projects/bendenia-food/home-v2.jpg", width: 413, height: 893 },
+      { src: "/projects/bendenia-food/contact-v2.jpg", width: 413, height: 893 },
     ],
     url: "https://bendenia-food.vercel.app",
   },
@@ -193,8 +193,8 @@ export const projects: Project[] = [
     cover: "menu",
     featured: true,
     images: [
-      { src: "/projects/meat-love/portfolio.jpg", width: 1600, height: 1000 },
-      { src: "/projects/meat-love/home.jpg", width: 413, height: 893 },
+      { src: "/projects/meat-love/portfolio-v2.jpg", width: 1600, height: 1000 },
+      { src: "/projects/meat-love/home-v2.jpg", width: 413, height: 893 },
       { src: "/projects/meat-love/dish.jpg", width: 413, height: 893 },
     ],
     url: "https://meatlove.vercel.app",

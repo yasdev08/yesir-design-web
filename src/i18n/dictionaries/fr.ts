@@ -212,6 +212,15 @@ const fr = {
     legend: "Statuts",
     empty: "Aucun projet dans cette catégorie pour le moment.",
   },
+  reviews: {
+    eyebrow: "Avis Google",
+    title: "Ce que dit notre client.",
+    profile: "Voir notre profil Google",
+    rating: "Note : {n} sur 5",
+    quote: "« {text} »",
+    source: "Avis Google",
+    translated: "Traduit du français",
+  },
   signs: {
     whatsappCta: "Envoyer la photo de ma façade",
     whatsappMessage: "Bonjour YESIR DESIGN, je veux une enseigne. Voici la photo de ma façade, la largeur et le texte :",

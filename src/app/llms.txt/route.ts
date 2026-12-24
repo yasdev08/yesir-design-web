@@ -2,6 +2,7 @@ import { categories, projects } from "@/content/catalog";
 import { siteConfig } from "@/config/site";
 import fr from "@/content/copy/fr";
 import en from "@/content/copy/en";
+import { reviews } from "@/content/reviews";
 import { routes } from "@/lib/routes";
 
 /**
@@ -19,7 +20,9 @@ export function GET() {
     "",
     "> Creative and digital agency in Algeria. Websites and e-commerce, Meta & Google advertising, local SEO, WhatsApp and workflow automation, illuminated signage and storefronts, print, QR digital menus and digital products. Serving businesses in Mascara, Oran, Algiers and across Algeria. Website in French (default), Arabic and English.",
     "",
-    "Project statuses on this site are explicit (completed / concept / internal product / in progress); no testimonials or results are claimed.",
+    reviews.length > 0
+      ? "Project statuses on this site are explicit (completed / concept / internal product / in progress). Client reviews shown are quoted word for word from Google; no results are claimed."
+      : "Project statuses on this site are explicit (completed / concept / internal product / in progress); no testimonials or results are claimed.",
     "",
     "## Main pages",
     `- [Home (FR)](${url("fr", "/")})`,

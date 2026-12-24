@@ -17,6 +17,7 @@ import { StatusBadge } from "@/components/ui/StatusBadge";
 import { ProjectVisual } from "@/components/portfolio/ProjectCard";
 import { Breadcrumbs } from "@/components/sections/PageHero";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { Reviews } from "@/components/sections/Reviews";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { LazyVideo } from "@/components/restaurants/LazyVideo";
@@ -204,6 +205,8 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
           </div>
         )}
       </article>
+
+      <Reviews projects={[project.slug]} className="border-b-0" />
 
       <nav aria-label={pp.next} className="border-t border-line">
         <Link href={href(routes.project(next.slug))} className="group/btn group container-site flex items-center justify-between gap-8 py-14">

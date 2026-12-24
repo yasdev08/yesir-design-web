@@ -209,6 +209,15 @@ const en: Dictionary = {
     legend: "Statuses",
     empty: "No projects in this category yet.",
   },
+  reviews: {
+    eyebrow: "Google review",
+    title: "What our client says.",
+    profile: "See our Google profile",
+    rating: "Rated {n} out of 5",
+    quote: "“{text}”",
+    source: "Google review",
+    translated: "Translated from French",
+  },
   signs: {
     whatsappCta: "Send a photo of my facade",
     whatsappMessage: "Hello YESIR DESIGN, I want a sign. Here is the photo of my facade, the width and the text:",

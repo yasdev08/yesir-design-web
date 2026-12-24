@@ -44,6 +44,12 @@ export const business = {
     facebook: "https://www.facebook.com/profile.php?id=61574381280810",
     tiktok: "https://www.tiktok.com/@yesirdesign",
   },
+  google: {
+    /** Public Google Business profile. */
+    profileUrl: "https://g.page/r/CRI7sZb-UncAEAE",
+    /** Opens the "write a review" form (short link /avis). */
+    reviewUrl: "https://g.page/r/CRI7sZb-UncAEAE/review",
+  },
   serviceArea: {
     label: {
       fr: "Oran + toute l'Algérie (menu QR livré à distance)",

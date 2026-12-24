@@ -209,6 +209,15 @@ const ar: Dictionary = {
     legend: "الحالات",
     empty: "لا توجد مشاريع في هذه الفئة حاليًا.",
   },
+  reviews: {
+    eyebrow: "تقييم Google",
+    title: "ماذا يقول زبوننا.",
+    profile: "شاهد صفحتنا على Google",
+    rating: "التقييم: {n} من 5",
+    quote: "«{text}»",
+    source: "تقييم Google",
+    translated: "مترجم من الفرنسية",
+  },
   signs: {
     whatsappCta: "أرسل صورة واجهتي",
     whatsappMessage: "السلام عليكم YESIR DESIGN، أريد لافتة. هذه صورة واجهتي والعرض والنص:",

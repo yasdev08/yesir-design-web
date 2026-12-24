@@ -15,6 +15,7 @@ import { HeroVisual } from "@/components/visuals/HeroVisual";
 import { CategoryGlyph } from "@/components/visuals/CategoryGlyph";
 import { ProjectCard } from "@/components/portfolio/ProjectCard";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { Reviews } from "@/components/sections/Reviews";
 import { Faq } from "@/components/sections/Faq";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -120,6 +121,8 @@ export default async function HomePage() {
           </ButtonLink>
         </div>
       </Section>
+
+      <Reviews className="border-t-0" />
 
       {/* ------------------------------------------------------------ WHY */}
       <Section labelledBy="why-title">

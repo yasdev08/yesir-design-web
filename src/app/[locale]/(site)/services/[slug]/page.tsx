@@ -18,6 +18,7 @@ import { ProjectCard } from "@/components/portfolio/ProjectCard";
 import { Breadcrumbs, PageHero } from "@/components/sections/PageHero";
 import { Faq } from "@/components/sections/Faq";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { Reviews } from "@/components/sections/Reviews";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ProcessStrip } from "@/components/portfolio/ProcessStrip";
@@ -201,6 +202,8 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
           ))}
         </ol>
       </Section>
+
+      {isSigns && <Reviews projects={service.related} />}
 
       {copy.faq && (
         <Section tone="paper" labelledBy="svc-faq">

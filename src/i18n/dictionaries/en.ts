@@ -209,6 +209,12 @@ const en: Dictionary = {
     legend: "Statuses",
     empty: "No projects in this category yet.",
   },
+  signs: {
+    whatsappCta: "Send a photo of my facade",
+    whatsappMessage: "Hello YESIR DESIGN, I want a sign. Here is the photo of my facade, the width and the text:",
+    faqEyebrow: "Frequently asked questions",
+    faqTitle: "Your questions about signs",
+  },
   projectPage: {
     process: "From sketch to install",
     video: "On video",

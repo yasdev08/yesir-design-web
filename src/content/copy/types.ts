@@ -23,6 +23,8 @@ export interface ServiceCopy {
   process: { title: string; text: string }[];
   clients: string[];
   includes: string[];
+  /** Questions shown on the service page and output as FAQPage structured data. */
+  faq?: { q: string; a: string }[];
 }
 
 export interface ProjectCopy {

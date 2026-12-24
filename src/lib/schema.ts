@@ -68,7 +68,9 @@ export function breadcrumbSchema(items: { name: string; path: string }[], locale
   };
 }
 
-export function serviceSchema({ name, description, path, locale, category }: { name: string; description: string; path: string; locale: Locale; category: string }) {
+/** `cities`: cities named explicitly in areaServed, in addition to the country. */
+export function serviceSchema({ name, description, path, locale, category, cities = [] }: { name: string; description: string; path: string; locale: Locale; category: string; cities?: string[] }) {
+  const country = { "@type": "Country", name: "Algérie" };
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -77,7 +79,7 @@ export function serviceSchema({ name, description, path, locale, category }: { n
     serviceType: category,
     url: absoluteUrl(localePath(locale, path)),
     provider: { "@id": orgId() },
-    areaServed: { "@type": "Country", name: "Algérie" },
+    areaServed: cities.length > 0 ? [...cities.map((city) => ({ "@type": "City", name: city })), country] : country,
     inLanguage: localeMeta[locale].htmlLang,
   };
 }

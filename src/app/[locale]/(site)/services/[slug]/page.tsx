@@ -7,13 +7,16 @@ import { categories, getService, projects, serviceSlugs, type ServiceSlug } from
 import { localePath } from "@/i18n/config";
 import { getContent, getI18n, getLocale } from "@/i18n/server";
 import { buildMetadata } from "@/lib/seo";
-import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
+import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
 import { routes } from "@/lib/routes";
-import { ButtonLink, Arrow } from "@/components/ui/Button";
+import { whatsappHref } from "@/config/site";
+import { AnchorButton, ButtonLink, Arrow } from "@/components/ui/Button";
+import { ChannelIcon } from "@/components/ui/ChannelIcon";
 import { Eyebrow, Section, SectionHeading } from "@/components/ui/Section";
 import { CategoryGlyph } from "@/components/visuals/CategoryGlyph";
 import { ProjectCard } from "@/components/portfolio/ProjectCard";
 import { Breadcrumbs, PageHero } from "@/components/sections/PageHero";
+import { Faq } from "@/components/sections/Faq";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -46,6 +49,9 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
   const category = categories.find((cat) => cat.id === service.category)!;
   const catCopy = c.categories[category.id];
   const sp = t.servicePage;
+  const isSigns = service.slug === "enseignes-lumineuses";
+  const signsHref = isSigns ? whatsappHref(t.signs.whatsappMessage) : undefined;
+  const quoteHref = `${href(routes.quote)}?service=${service.slug}`;
   const related = service.related.map((slug) => projects.find((p) => p.slug === slug)!).filter(Boolean);
   const others = categories
     .flatMap((cat) => cat.services)
@@ -84,12 +90,23 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
             <CategoryGlyph id={category.id} className="size-10 text-signal-soft" />
             <p className="mt-5 text-lg font-medium">{copy.name}</p>
             <p className="mt-2 text-sm text-fg-muted">{copy.short}</p>
-            <ButtonLink href={`${href(routes.quote)}?service=${service.slug}`} className="mt-6 w-full" arrow>
+            <ButtonLink href={quoteHref} variant={signsHref ? "secondary" : "primary"} className="mt-6 w-full" arrow>
               {t.common.requestQuote}
             </ButtonLink>
           </div>
         }
-      />
+      >
+        {signsHref && (
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <AnchorButton href={signsHref} target="_blank" rel="noopener noreferrer" variant="primary" size="lg" icon={<ChannelIcon kind="whatsapp" />}>
+              {t.signs.whatsappCta}
+            </AnchorButton>
+            <ButtonLink href={quoteHref} variant="secondary" size="lg" arrow>
+              {t.common.requestQuote}
+            </ButtonLink>
+          </div>
+        )}
+      </PageHero>
 
       {service.slug === "menu-digital" && (
         <section aria-label={sp.restaurantsBanner.title} className="border-b border-line bg-signal/10">
@@ -185,11 +202,24 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
         </ol>
       </Section>
 
+      {copy.faq && (
+        <Section tone="paper" labelledBy="svc-faq">
+          <div className="grid gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <SectionHeading eyebrow={t.signs.faqEyebrow} index="06" title={<span id="svc-faq">{t.signs.faqTitle}</span>} />
+            </div>
+            <div className="lg:col-span-8">
+              <Faq items={copy.faq} />
+            </div>
+          </div>
+        </Section>
+      )}
+
       {/* Related projects */}
       {related.length > 0 && (
         <Section tone="raised" className="border-y border-line" labelledBy="related">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <SectionHeading eyebrow={t.nav.projects} index="06" title={<span id="related">{sp.related}</span>} />
+            <SectionHeading eyebrow={t.nav.projects} index={copy.faq ? "07" : "06"} title={<span id="related">{sp.related}</span>} />
             <ButtonLink href={href(routes.projects)} variant="secondary" arrow className="self-start">
               {t.common.allProjects}
             </ButtonLink>
@@ -220,10 +250,11 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
         </ul>
       </Section>
 
-      <CtaBand title={sp.ctaTitle} accent="" lead={sp.ctaLead} />
+      <CtaBand title={sp.ctaTitle} accent="" lead={sp.ctaLead} whatsapp={isSigns ? { label: t.signs.whatsappCta, message: t.signs.whatsappMessage } : undefined} />
       <JsonLd
         data={[
-          serviceSchema({ name: copy.name, description: copy.metaDescription, path: routes.service(service.slug), locale, category: catCopy.name }),
+          serviceSchema({ name: copy.name, description: copy.metaDescription, path: routes.service(service.slug), locale, category: catCopy.name, cities: isSigns ? ["Oran", "Mascara"] : undefined }),
+          ...(copy.faq ? [faqSchema(copy.faq)] : []),
           breadcrumbSchema(
             [
               { name: t.common.breadcrumbHome, path: "/" },

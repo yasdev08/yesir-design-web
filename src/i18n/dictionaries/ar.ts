@@ -209,6 +209,12 @@ const ar: Dictionary = {
     legend: "الحالات",
     empty: "لا توجد مشاريع في هذه الفئة حاليًا.",
   },
+  signs: {
+    whatsappCta: "أرسل صورة واجهتي",
+    whatsappMessage: "السلام عليكم YESIR DESIGN، أريد لافتة. هذه صورة واجهتي والعرض والنص:",
+    faqEyebrow: "أسئلة شائعة",
+    faqTitle: "أسئلتكم حول اللافتات",
+  },
   projectPage: {
     process: "من الرسم إلى التركيب",
     video: "بالفيديو",

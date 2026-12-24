@@ -131,10 +131,10 @@ const en: ContentCopy = {
     "enseignes-lumineuses": {
       name: "Signs & signage",
       short: "Illuminated signs, 3D lettering and storefronts designed as an extension of your brand.",
-      seoTitle: "Illuminated signs in Oran — 3D lettering, Alucobond, neon",
-      metaDescription: "Design of illuminated signs, 3D lettering, facade branding and professional signage in Algeria. Visualisation before fabrication by YESIR DESIGN.",
+      seoTitle: "Illuminated signs in Oran and Mascara: 3D letters, Alucobond",
+      metaDescription: "Illuminated signs, 3D letters and Alucobond panels in Oran and Mascara. See the 3D mockup on a photo of your facade before fabrication.",
       headline: "Illuminated signs and 3D lettering",
-      headlineAccent: "in Oran.",
+      headlineAccent: "in Oran and Mascara.",
       lead: "Your storefront is your first advertisement. Illuminated signs, channel letters, storefront branding and interior signage: we design a physical presence that's visible from afar and consistent with your digital brand.",
       problems: [
         { title: "A storefront that goes unnoticed", text: "An illegible or ageing sign loses customers every day, without you knowing it." },
@@ -157,6 +157,36 @@ const en: ContentCopy = {
       ],
       clients: ["Shops and boutiques", "Restaurants, cafés and bakeries", "Pharmacies and clinics", "Showrooms and agencies", "Training centres"],
       includes: ["Professional signage", "Illuminated signs", "3D lettering", "Facade design", "Storefront branding"],
+      faq: [
+        {
+          q: "How much does an illuminated sign cost in Oran?",
+          a: "The price depends on each facade, so we set it in a written quote. What changes it: the size, the number of letters, lit or unlit, the material, the height and access for installation, and transport. To get a quote, send a photo of your facade, the width and the text on WhatsApp.",
+        },
+        {
+          q: "How long does it take to make a sign?",
+          a: "It depends on the project, and the deadline is written in each quote. A real example: Dr Meglali's sign in Oran took 2 weeks from the first message to installation.",
+        },
+        {
+          q: "Can I see the sign before paying?",
+          a: "Yes. We prepare a 3D mockup of the sign on a photo of your facade, supplied with the quote. You see the size, colours and lighting before you decide.",
+        },
+        {
+          q: "3D letters, lightbox or printed panel: which should I choose?",
+          a: "3D letters add depth and a premium look by day and by night, and suit a short name well. A lightbox lights the whole surface, which is handy for showing a logo, a name and an activity together. A printed panel is the simplest option, but it does not light up by itself at night. The right choice depends on reading distance, opening hours and budget.",
+        },
+        {
+          q: "Do you install signs in Oran, Mascara and elsewhere?",
+          a: "Yes, we install signs in Oran and Mascara. For other cities in Algeria, we study each request according to the distance and the type of sign.",
+        },
+        {
+          q: "How does payment work for a sign?",
+          a: "The payment terms are written in each quote, before production starts. You first approve the quote and the 3D mockup, then production begins with our partner workshop.",
+        },
+        {
+          q: "What should I send to get started?",
+          a: "A photo of the facade, the approximate width, the exact text and your city. Add your logo if you have one. You can send everything on WhatsApp.",
+        },
+      ],
     },
     "print-supports": {
       name: "Print & advertising materials",
@@ -345,15 +375,15 @@ const en: ContentCopy = {
     "dr-meglali": {
       name: "Dr Meglali",
       kind: "Illuminated sign · 3D letters",
-      summary: "Backlit 3D-letter sign for the practice of Dr Meglali, a neurosurgeon in Oran: from a notebook sketch to the facade.",
+      summary: "Illuminated 3D-letter sign for the practice of Dr Meglali, a neurosurgeon in Oran: from a notebook sketch to the facade.",
       context: "Dr Meglali, a neurosurgeon, was opening his practice in Oran. He sent us a simple notebook sketch: his name, his specialty in Arabic and a brain-and-spine logo.",
-      approach: "We drew a 3D mockup of the sign on a photo of his facade, approved before production started. The letters were then cut in our workshop, mounted on a blue Alucobond box, backlit with LEDs and tested before installation.",
-      scope: ["3D mockup on the real facade", "Raised 3D letters with LED backlighting", "Arabic text and medical logo cut out", "Workshop production and installation"],
+      approach: "We drew a 3D mockup of the sign on a photo of his facade, approved before production started. The letters and logo were then made with our partner workshop, mounted on a blue Alucobond box and tested before installation. Their front face lights up with LEDs; the Arabic text is not lit.",
+      scope: ["3D mockup on the real facade", "Front-lit 3D letters and medical logo (LED)", "Cut-out Arabic text, not lit", "Production with our partner workshop and installation"],
       coverAlt: "Blue Dr Meglali sign with white 3D letters above the practice entrance, with the Arabic text جراح مخ و أعصاب و عمود فقري.",
       process: [
         { title: "The sketch", text: "The client sends us a drawing from a notebook." },
         { title: "The 3D mockup", text: "We show the sign before we build it." },
-        { title: "Production", text: "3D letters cut and backlit in our workshop." },
+        { title: "Production", text: "Illuminated 3D letters, made with our partner workshop." },
         { title: "Installation", text: "The sign installed on the practice's facade." },
       ],
       videoNote: "Night simulation",

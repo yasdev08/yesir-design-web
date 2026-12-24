@@ -212,6 +212,12 @@ const fr = {
     legend: "Statuts",
     empty: "Aucun projet dans cette catégorie pour le moment.",
   },
+  signs: {
+    whatsappCta: "Envoyer la photo de ma façade",
+    whatsappMessage: "Bonjour YESIR DESIGN, je veux une enseigne. Voici la photo de ma façade, la largeur et le texte :",
+    faqEyebrow: "Questions fréquentes",
+    faqTitle: "Vos questions sur les enseignes",
+  },
   projectPage: {
     process: "Du croquis à la pose",
     video: "En vidéo",

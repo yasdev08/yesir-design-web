@@ -9,7 +9,9 @@ import { getContent, getDictionary, getI18n, getLocale } from "@/i18n/server";
 import { buildMetadata } from "@/lib/seo";
 import { breadcrumbSchema } from "@/lib/schema";
 import { routes } from "@/lib/routes";
-import { Arrow } from "@/components/ui/Button";
+import { whatsappHref } from "@/config/site";
+import { AnchorButton, Arrow, ButtonLink } from "@/components/ui/Button";
+import { ChannelIcon } from "@/components/ui/ChannelIcon";
 import { Eyebrow } from "@/components/ui/Section";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { ProjectVisual } from "@/components/portfolio/ProjectCard";
@@ -45,6 +47,9 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
   const href = (p: string) => localePath(locale, p);
   const copy = c.projects[project.slug];
   const pp = t.projectPage;
+  // A finished sign: visitors who want one too go straight to WhatsApp.
+  const isSign = project.category === "signage" && project.status === "completed";
+  const signsHref = isSign ? whatsappHref(t.signs.whatsappMessage) : undefined;
   const index = projects.findIndex((p) => p.slug === project.slug);
   const next = projects[(index + 1) % projects.length];
 
@@ -64,6 +69,16 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
             </div>
             <h1 className="mt-6 text-display font-medium">{copy.name}</h1>
             <p className="mt-6 max-w-3xl text-lead text-fg-muted">{copy.summary}</p>
+            {signsHref && (
+              <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+                <AnchorButton href={signsHref} target="_blank" rel="noopener noreferrer" variant="primary" size="lg" icon={<ChannelIcon kind="whatsapp" />}>
+                  {t.signs.whatsappCta}
+                </AnchorButton>
+                <ButtonLink href={`${href(routes.quote)}?service=enseignes-lumineuses`} variant="secondary" size="lg" arrow>
+                  {t.common.requestQuote}
+                </ButtonLink>
+              </div>
+            )}
           </div>
         </header>
 
@@ -200,7 +215,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
         </Link>
       </nav>
 
-      <CtaBand title={pp.ctaTitle} accent="" lead={pp.ctaLead} />
+      <CtaBand title={pp.ctaTitle} accent="" lead={pp.ctaLead} whatsapp={isSign ? { label: t.signs.whatsappCta, message: t.signs.whatsappMessage } : undefined} />
       <JsonLd
         data={breadcrumbSchema(
           [

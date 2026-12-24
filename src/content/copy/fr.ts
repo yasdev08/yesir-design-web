@@ -174,11 +174,11 @@ const fr: ContentCopy = {
     "enseignes-lumineuses": {
       name: "Enseignes & signalétique",
       short: "Enseignes lumineuses, lettres 3D et façades conçues comme une extension de votre identité.",
-      seoTitle: "Enseigne lumineuse à Oran — lettres 3D, Alucobond, néon",
+      seoTitle: "Enseigne lumineuse à Oran et Mascara : lettres 3D, Alucobond",
       metaDescription:
-        "Conception d'enseignes lumineuses, lettres 3D, habillage de façade et signalétique professionnelle en Algérie. Visualisation avant fabrication par YESIR DESIGN.",
+        "Enseignes lumineuses, lettres 3D et panneaux Alucobond à Oran et Mascara. Vous voyez la maquette 3D sur la photo de votre façade avant la fabrication.",
       headline: "Enseignes lumineuses et lettres 3D",
-      headlineAccent: "à Oran.",
+      headlineAccent: "à Oran et Mascara.",
       lead: "Votre façade est votre première publicité. Enseignes lumineuses, lettres boîtier, habillage de devanture et signalétique intérieure : nous concevons une présence physique qui se voit de loin et reste cohérente avec votre image digitale.",
       problems: [
         { title: "Une devanture qui passe inaperçue", text: "Une enseigne peu lisible ou vieillissante fait perdre des clients chaque jour, sans que vous le sachiez." },
@@ -201,6 +201,36 @@ const fr: ContentCopy = {
       ],
       clients: ["Commerces et boutiques", "Restaurants, cafés et pâtisseries", "Pharmacies et cliniques", "Showrooms et agences", "Centres de formation"],
       includes: ["Signalétique professionnelle", "Enseignes lumineuses", "Lettres 3D", "Design de façade", "Habillage de devanture"],
+      faq: [
+        {
+          q: "Combien coûte une enseigne lumineuse à Oran ?",
+          a: "Le prix dépend de chaque façade, donc nous l'établissons dans un devis écrit. Ce qui le fait varier : la taille, le nombre de lettres, l'éclairage ou non, le matériau, la hauteur et l'accès pour la pose, et le transport. Pour recevoir un devis, envoyez sur WhatsApp une photo de votre façade, la largeur et le texte.",
+        },
+        {
+          q: "Combien de temps faut-il pour faire une enseigne ?",
+          a: "Le délai dépend du projet, et il est écrit dans chaque devis. Un exemple réel : l'enseigne du Dr Meglali, à Oran, a pris 2 semaines entre le premier message et la pose.",
+        },
+        {
+          q: "Peut-on voir l'enseigne avant de payer ?",
+          a: "Oui. Nous préparons une maquette 3D de l'enseigne sur la photo de votre façade, et elle est fournie avec le devis. Vous voyez la taille, les couleurs et l'éclairage avant de décider.",
+        },
+        {
+          q: "Lettres 3D, caisson lumineux ou panneau imprimé : que choisir ?",
+          a: "Les lettres 3D donnent du relief et un rendu haut de gamme, de jour comme de nuit : elles conviennent bien à un nom court. Le caisson lumineux éclaire toute la surface : il est pratique pour afficher un logo, un nom et une activité ensemble. Le panneau imprimé est la solution la plus simple, mais il ne s'éclaire pas seul la nuit. Le bon choix dépend de la distance de lecture, des horaires d'ouverture et du budget.",
+        },
+        {
+          q: "Posez-vous des enseignes à Oran, à Mascara et ailleurs ?",
+          a: "Oui, nous posons des enseignes à Oran et à Mascara. Pour les autres villes d'Algérie, nous étudions chaque demande selon la distance et le type d'enseigne.",
+        },
+        {
+          q: "Comment se passe le paiement d'une enseigne ?",
+          a: "Les conditions de paiement sont écrites dans chaque devis, avant le début de la fabrication. Vous validez d'abord le devis et la maquette 3D, puis la fabrication commence avec notre atelier partenaire.",
+        },
+        {
+          q: "Que faut-il envoyer pour commencer ?",
+          a: "Une photo de la façade, la largeur approximative, le texte exact et votre ville. Ajoutez votre logo si vous en avez un. Tout peut être envoyé sur WhatsApp.",
+        },
+      ],
     },
     "print-supports": {
       name: "Print & supports publicitaires",
@@ -394,15 +424,15 @@ const fr: ContentCopy = {
     "dr-meglali": {
       name: "Dr Meglali",
       kind: "Enseigne lumineuse · lettres 3D",
-      summary: "Enseigne en lettres 3D rétroéclairées pour le cabinet du Dr Meglali, neurochirurgien à Oran : du croquis sur un carnet à la façade.",
+      summary: "Enseigne en lettres 3D lumineuses pour le cabinet du Dr Meglali, neurochirurgien à Oran : du croquis sur un carnet à la façade.",
       context: "Le Dr Meglali, neurochirurgien, ouvrait son cabinet à Oran. Il nous a envoyé un simple croquis sur un carnet : son nom, sa spécialité en arabe et un logo cerveau–colonne.",
-      approach: "Nous avons dessiné une maquette 3D de l'enseigne sur la photo de sa façade, validée avant de lancer la fabrication. Les lettres ont ensuite été découpées en atelier, montées sur un caisson en Alucobond bleu, rétroéclairées par LED et testées avant la pose.",
-      scope: ["Maquette 3D sur la façade réelle", "Lettres 3D en relief rétroéclairées LED", "Texte arabe et logo médical découpés", "Fabrication en atelier et pose"],
+      approach: "Nous avons dessiné une maquette 3D de l'enseigne sur la photo de sa façade, validée avant de lancer la fabrication. Les lettres et le logo ont ensuite été fabriqués avec notre atelier partenaire, montés sur un caisson en Alucobond bleu et testés avant la pose. Leur face avant s'éclaire par LED ; le texte arabe n'est pas lumineux.",
+      scope: ["Maquette 3D sur la façade réelle", "Lettres 3D et logo médical, éclairés par l'avant (LED)", "Texte arabe découpé, non lumineux", "Fabrication avec notre atelier partenaire et pose"],
       coverAlt: "Enseigne bleue Dr Meglali en lettres 3D blanches au-dessus de l'entrée du cabinet, avec le texte arabe جراح مخ و أعصاب و عمود فقري.",
       process: [
         { title: "Le croquis", text: "Le client nous envoie un dessin sur un carnet." },
         { title: "La maquette 3D", text: "Nous montrons l'enseigne avant de la fabriquer." },
-        { title: "La fabrication", text: "Lettres 3D découpées et rétroéclairées en atelier." },
+        { title: "La fabrication", text: "Lettres 3D lumineuses, fabriquées avec notre atelier partenaire." },
         { title: "La pose", text: "L'enseigne installée sur la façade du cabinet." },
       ],
       videoNote: "Simulation de nuit",

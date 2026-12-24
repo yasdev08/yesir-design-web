@@ -356,6 +356,7 @@ const en: ContentCopy = {
         { title: "Production", text: "3D letters cut and backlit in our workshop." },
         { title: "Installation", text: "The sign installed on the practice's facade." },
       ],
+      videoNote: "Night simulation",
     },
     "maison-crousty": {
       name: "Maison Crousty",

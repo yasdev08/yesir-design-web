@@ -355,6 +355,7 @@ const ar: ContentCopy = {
         { title: "التصنيع", text: "حروف ثلاثية الأبعاد مقصوصة ومضاءة في الورشة." },
         { title: "التركيب", text: "اللافتة مركّبة على واجهة العيادة." },
       ],
+      videoNote: "محاكاة ليلية",
     },
     "maison-crousty": {
       name: "Maison Crousty",

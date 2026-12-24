@@ -79,7 +79,7 @@ export interface Project {
   url?: string;
   /** Step-by-step photos ("from sketch to install"); captions in ProjectCopy.process. */
   process?: { src: string; width: number; height: number }[];
-  /** Short muted reel shown on the project page. */
+  /** Short muted reel shown on the project page; ProjectCopy.videoNote is displayed under it. */
   video?: { src: string; poster: string; width: number; height: number };
 }
 
@@ -155,7 +155,7 @@ export const projects: Project[] = [
       { src: "/projects/dr-meglali/step-fabrication.jpg", width: 800, height: 600 },
       { src: "/projects/dr-meglali/step-pose.jpg", width: 800, height: 600 },
     ],
-    video: { src: "/projects/dr-meglali/reel.mp4", poster: "/projects/dr-meglali/reel-poster.jpg", width: 720, height: 1280 },
+    video: { src: "/projects/dr-meglali/reel-nuit.mp4", poster: "/projects/dr-meglali/reel-nuit-poster.jpg", width: 720, height: 1280 },
   },
   {
     slug: "maison-crousty",

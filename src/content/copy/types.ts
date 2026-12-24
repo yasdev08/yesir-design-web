@@ -37,6 +37,8 @@ export interface ProjectCopy {
   coverAlt: string;
   /** Captions for Project.process photos, same order. */
   process?: { title: string; text: string }[];
+  /** Visible note under the video, e.g. when it is a simulation. */
+  videoNote?: string;
 }
 
 export interface ContentCopy {

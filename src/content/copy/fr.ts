@@ -405,6 +405,7 @@ const fr: ContentCopy = {
         { title: "La fabrication", text: "Lettres 3D découpées et rétroéclairées en atelier." },
         { title: "La pose", text: "L'enseigne installée sur la façade du cabinet." },
       ],
+      videoNote: "Simulation de nuit",
     },
     "maison-crousty": {
       name: "Maison Crousty",

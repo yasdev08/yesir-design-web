@@ -146,12 +146,15 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
           <section aria-labelledby="video" className="container-site pb-section-sm">
             <h2 id="video" className="text-h2">{pp.video}</h2>
             <div className="mt-10 flex flex-wrap items-start gap-6">
-              <LazyVideo
-                src={project.video.src}
-                poster={project.video.poster}
-                label={`${pp.videoLabel} — ${copy.name}`}
-                className="aspect-[9/16] w-[min(100%,22rem)] rounded-card border border-line bg-ink-900 object-cover"
-              />
+              <figure className="w-[min(100%,22rem)]">
+                <LazyVideo
+                  src={project.video.src}
+                  poster={project.video.poster}
+                  label={`${pp.videoLabel} — ${copy.name}${copy.videoNote ? ` (${copy.videoNote})` : ""}`}
+                  className="aspect-[9/16] w-full rounded-card border border-line bg-ink-900 object-cover"
+                />
+                {copy.videoNote && <figcaption className="mt-3 text-sm text-fg-muted">{copy.videoNote}</figcaption>}
+              </figure>
               {project.images.slice(1).map((img, i) => (
                 <Image
                   key={img.src}

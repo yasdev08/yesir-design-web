@@ -203,31 +203,31 @@ const fr: ContentCopy = {
       includes: ["Signalétique professionnelle", "Enseignes lumineuses", "Lettres 3D", "Design de façade", "Habillage de devanture"],
       faq: [
         {
-          q: "Combien coûte une enseigne lumineuse à Oran ?",
-          a: "Le prix dépend de chaque façade, donc nous l'établissons dans un devis écrit. Ce qui le fait varier : la taille, le nombre de lettres, l'éclairage ou non, le matériau, la hauteur et l'accès pour la pose, et le transport. Pour recevoir un devis, envoyez sur WhatsApp une photo de votre façade, la largeur et le texte.",
+          q: "Combien coûte une enseigne lumineuse à Oran ?",
+          a: "Le prix dépend de chaque façade, donc nous l'établissons dans un devis écrit. Ce qui le fait varier : la taille, le nombre de lettres, l'éclairage ou non, le matériau, la hauteur et l'accès pour la pose, et le transport. Pour recevoir un devis, envoyez sur WhatsApp une photo de votre façade, la largeur et le texte.",
         },
         {
-          q: "Combien de temps faut-il pour faire une enseigne ?",
-          a: "Le délai dépend du projet, et il est écrit dans chaque devis. Un exemple réel : l'enseigne du Dr Meglali, à Oran, a pris 2 semaines entre le premier message et la pose.",
+          q: "Combien de temps faut-il pour faire une enseigne ?",
+          a: "Le délai dépend du projet, et il est écrit dans chaque devis. Un exemple réel : l'enseigne du Dr Meglali, à Oran, a pris 2 semaines entre le premier message et la pose.",
         },
         {
-          q: "Peut-on voir l'enseigne avant de payer ?",
+          q: "Peut-on voir l'enseigne avant de payer ?",
           a: "Oui. Nous préparons une maquette 3D de l'enseigne sur la photo de votre façade, et elle est fournie avec le devis. Vous voyez la taille, les couleurs et l'éclairage avant de décider.",
         },
         {
-          q: "Lettres 3D, caisson lumineux ou panneau imprimé : que choisir ?",
-          a: "Les lettres 3D donnent du relief et un rendu haut de gamme, de jour comme de nuit : elles conviennent bien à un nom court. Le caisson lumineux éclaire toute la surface : il est pratique pour afficher un logo, un nom et une activité ensemble. Le panneau imprimé est la solution la plus simple, mais il ne s'éclaire pas seul la nuit. Le bon choix dépend de la distance de lecture, des horaires d'ouverture et du budget.",
+          q: "Lettres 3D, caisson lumineux ou panneau imprimé : que choisir ?",
+          a: "Les lettres 3D donnent du relief et un rendu haut de gamme, de jour comme de nuit : elles conviennent bien à un nom court. Le caisson lumineux éclaire toute la surface : il est pratique pour afficher un logo, un nom et une activité ensemble. Le panneau imprimé est la solution la plus simple, mais il ne s'éclaire pas seul la nuit. Le bon choix dépend de la distance de lecture, des horaires d'ouverture et du budget.",
         },
         {
-          q: "Posez-vous des enseignes à Oran, à Mascara et ailleurs ?",
+          q: "Posez-vous des enseignes à Oran, à Mascara et ailleurs ?",
           a: "Oui, nous posons des enseignes à Oran et à Mascara. Pour les autres villes d'Algérie, nous étudions chaque demande selon la distance et le type d'enseigne.",
         },
         {
-          q: "Comment se passe le paiement d'une enseigne ?",
+          q: "Comment se passe le paiement d'une enseigne ?",
           a: "Les conditions de paiement sont écrites dans chaque devis, avant le début de la fabrication. Vous validez d'abord le devis et la maquette 3D, puis la fabrication commence avec notre atelier partenaire.",
         },
         {
-          q: "Que faut-il envoyer pour commencer ?",
+          q: "Que faut-il envoyer pour commencer ?",
           a: "Une photo de la façade, la largeur approximative, le texte exact et votre ville. Ajoutez votre logo si vous en avez un. Tout peut être envoyé sur WhatsApp.",
         },
       ],

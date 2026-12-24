@@ -18,11 +18,11 @@ export const business = {
     whatsapp: "213555343765",
   },
   address: {
-    street: "29 rue Colonel AEK",
+    street: "29 rue Colonel Chabou AEK",
     district: "Maraval",
     city: "Oran",
     country: "DZ",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("29 rue Colonel AEK, Maraval, Oran, Algérie"),
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("29 rue Colonel Chabou AEK, Maraval, Oran, Algérie"),
   },
   hours: {
     opens: "09:00",

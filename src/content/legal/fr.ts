@@ -5,7 +5,7 @@ import type { LegalCopy } from "./types";
  * with the company's registration details before going live.
  */
 const fr: LegalCopy = {
-  updated: "2026-11-03",
+  updated: "2026-12-24",
   privacy: {
     intro:
       "Cette politique explique quelles données personnelles {brand} collecte via ce site, pourquoi, combien de temps elles sont conservées et comment exercer vos droits. Elle s'inscrit dans le cadre de la loi algérienne n° 18-07 du 10 juin 2018 relative à la protection des personnes physiques dans le traitement des données à caractère personnel.",
@@ -21,6 +21,7 @@ const fr: LegalCopy = {
           "nom, nom de l'entreprise et ville ;",
           "numéro de téléphone / WhatsApp et, si vous la fournissez, adresse e-mail ;",
           "service souhaité, budget estimé, moyen de contact préféré et description du projet ;",
+          "si vous l'indiquez, la façon dont vous nous avez connus, et la source du lien qui vous a amené sur le site (utm_source) ;",
           "des informations techniques limitées liées à l'envoi (page d'origine, type de navigateur), utilisées pour la sécurité et la lutte contre les abus.",
         ],
       },

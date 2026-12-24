@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { headers } from "next/headers";
 import { hasLocale } from "@/i18n/config";
 import { deliverLead, missingConfig, type LeadRecord } from "@/lib/lead-delivery";
+import { cleanUtm } from "@/lib/first-utm";
 import { formFields, normalizePhone, OTHER_SERVICE, validateLead, type LeadInput, type LeadResult } from "@/lib/leads";
 
 /* ------------------------------------------------------------------------
@@ -60,6 +61,7 @@ export async function submitLead(_prev: LeadResult, formData: FormData): Promise
     budget: str(formData, "budget"),
     contactMethod: str(formData, "contactMethod"),
     description: str(formData, "description"),
+    source: str(formData, "source", 40),
   };
   const errors = validateLead(input);
   if (Object.keys(errors).length > 0) return { status: "invalid", errors };
@@ -83,6 +85,8 @@ export async function submitLead(_prev: LeadResult, formData: FormData): Promise
     budget: pick("budget"),
     contact_method: input.contactMethod,
     description: input.description.trim(),
+    source: pick("source"),
+    utm_source: cleanUtm(str(formData, "utm_source", 200)) || null,
     page: h.get("referer")?.slice(0, 300) ?? null,
     user_agent: h.get("user-agent")?.slice(0, 300) ?? null,
   };

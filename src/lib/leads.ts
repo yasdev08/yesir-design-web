@@ -6,6 +6,8 @@ import { serviceSlugs } from "@/content/catalog";
 
 export const budgetIds = ["lt-50k", "50-150k", "150-400k", "400k-1m", "gt-1m", "unknown"] as const;
 export const contactMethodIds = ["whatsapp", "phone", "email"] as const;
+/** Answers to "How did you hear about us?" (optional). Labels live in the dictionaries. */
+export const sourceIds = ["google", "ai", "instagram", "facebook", "tiktok", "ouedkniss", "referral", "sign", "other"] as const;
 export const OTHER_SERVICE = "autre";
 
 export type LeadKind = "quote" | "contact";
@@ -22,17 +24,19 @@ export interface LeadInput {
   budget: string;
   contactMethod: string;
   description: string;
+  /** One of sourceIds, or empty. */
+  source: string;
 }
 
 export type LeadField = Exclude<keyof LeadInput, "kind">;
 export type LeadErrors = Partial<Record<LeadField, FieldError>>;
 
-export const leadFields: LeadField[] = ["name", "business", "phone", "email", "city", "service", "budget", "contactMethod", "description"];
+export const leadFields: LeadField[] = ["name", "business", "phone", "email", "city", "service", "budget", "contactMethod", "description", "source"];
 
 /** Fields that the given form actually shows. */
 export const formFields: Record<LeadKind, LeadField[]> = {
   quote: leadFields,
-  contact: ["name", "phone", "email", "contactMethod", "description"],
+  contact: ["name", "phone", "email", "contactMethod", "description", "source"],
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -71,6 +75,7 @@ export function validateLead(input: LeadInput): LeadErrors {
   if (!email && input.contactMethod === "email") errors.email = "emailRequired";
 
   if (!(contactMethodIds as readonly string[]).includes(input.contactMethod)) errors.contactMethod = "choice";
+  if (input.source && !(sourceIds as readonly string[]).includes(input.source)) errors.source = "choice";
 
   if (quote) {
     set("business", length(input.business, 2, 120, true));
@@ -86,7 +91,7 @@ export function validateLead(input: LeadInput): LeadErrors {
 }
 
 export function emptyLead(kind: LeadKind): LeadInput {
-  return { kind, name: "", business: "", phone: "", email: "", city: "", service: "", budget: "", contactMethod: "whatsapp", description: "" };
+  return { kind, name: "", business: "", phone: "", email: "", city: "", service: "", budget: "", contactMethod: "whatsapp", description: "", source: "" };
 }
 
 export type LeadResult =

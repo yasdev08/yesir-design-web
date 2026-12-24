@@ -7,7 +7,8 @@ import { submitLead } from "@/app/actions/leads";
 import { whatsappHref } from "@/config/site";
 import type { Dictionary } from "@/i18n/dictionaries/fr";
 import type { Locale } from "@/i18n/config";
-import { budgetIds, contactMethodIds, emptyLead, formFields, OTHER_SERVICE, validateLead, type FieldError, type LeadErrors, type LeadField, type LeadInput, type LeadKind, type LeadResult } from "@/lib/leads";
+import { budgetIds, contactMethodIds, emptyLead, formFields, OTHER_SERVICE, sourceIds, validateLead, type FieldError, type LeadErrors, type LeadField, type LeadInput, type LeadKind, type LeadResult } from "@/lib/leads";
+import { firstUtmSource } from "@/lib/first-utm";
 import { cn } from "@/lib/cn";
 import { Arrow, buttonClasses } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/ChannelIcon";
@@ -44,6 +45,7 @@ export function LeadForm({ kind, locale, t, serviceGroups = [], initialService =
   const [clientErrors, setClientErrors] = useState<LeadErrors>({});
   const [touched, setTouched] = useState<Partial<Record<LeadField, boolean>>>({});
   const startedRef = useRef<HTMLInputElement>(null);
+  const utmRef = useRef<HTMLInputElement>(null);
   const [dismissed, setDismissed] = useState<LeadResult | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
@@ -57,6 +59,7 @@ export function LeadForm({ kind, locale, t, serviceGroups = [], initialService =
   // Fill-time marker for the anti-spam check (set on the client only, avoids hydration mismatch).
   useEffect(() => {
     if (startedRef.current && !startedRef.current.value) startedRef.current.value = String(Date.now());
+    if (utmRef.current) utmRef.current.value = firstUtmSource();
   }, []);
 
   // Move focus to the result so screen-reader and keyboard users notice it.
@@ -162,6 +165,7 @@ export function LeadForm({ kind, locale, t, serviceGroups = [], initialService =
       <input type="hidden" name="kind" value={kind} />
       <input type="hidden" name="locale" value={locale} />
       <input ref={startedRef} type="hidden" name="startedAt" defaultValue="" />
+      <input ref={utmRef} type="hidden" name="utm_source" defaultValue="" />
       {/* Honeypot: hidden from people, tempting for bots */}
       <div aria-hidden className="absolute -start-[9999px] h-px w-px overflow-hidden">
         <label htmlFor={`${kind}-website`}>{t.honeypot}</label>
@@ -249,6 +253,15 @@ export function LeadForm({ kind, locale, t, serviceGroups = [], initialService =
           className="field-control min-h-40 resize-y"
           onChange={(e) => update("description", e.target.value)}
         />
+      </Field>
+
+      <Field label={t.source} optional field="source" kind={kind} error={errors.source} t={t}>
+        <select {...fieldProps("source")} className="field-control" onChange={(e) => update("source", e.target.value)}>
+          <option value="">{t.sourcePlaceholder}</option>
+          {sourceIds.map((id) => (
+            <option key={id} value={id}>{t.sources[id]}</option>
+          ))}
+        </select>
       </Field>
 
       <div ref={statusRef} tabIndex={-1} aria-live="assertive" className="outline-none">

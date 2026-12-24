@@ -115,7 +115,7 @@ See `.env.example` for the full annotated list.
    and an optional "follow up on WhatsApp" link) **only if at least one channel confirmed receipt**.
    With no channel configured, the form says sending is unavailable and the server logs the configuration error.
 
-For Supabase: run `supabase/migrations/0001_leads.sql` in the SQL editor, then set `SUPABASE_URL` and
+For Supabase: run `supabase/migrations/0001_leads.sql` then `0002_lead_source.sql` in the SQL editor, then set `SUPABASE_URL` and
 `SUPABASE_SERVICE_ROLE_KEY` (server-side only — never expose it as `NEXT_PUBLIC_`).
 
 ## Deployment

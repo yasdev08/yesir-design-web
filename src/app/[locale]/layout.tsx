@@ -10,6 +10,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { MetaPixel } from "@/components/analytics/MetaPixel";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
+import { FirstUtm } from "@/components/analytics/FirstUtm";
 import { business } from "@/content/business";
 import "../globals.css";
 
@@ -65,6 +66,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
         {children}
         <Analytics />
         <SpeedInsights />
+        <FirstUtm />
         <MetaPixel />
         <GoogleAnalytics />
         <JsonLd data={organizationSchema(locale, t.meta.description, Object.values(c.services).map((s) => s.name))} />

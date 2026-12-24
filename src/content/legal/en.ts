@@ -1,7 +1,7 @@
 import type { LegalCopy } from "./types";
 
 const en: LegalCopy = {
-  updated: "2026-11-03",
+  updated: "2026-12-24",
   privacy: {
     intro:
       "This policy explains what personal data {brand} collects through this website, why, how long it is kept and how to exercise your rights. It follows Algerian Law No. 18-07 of 10 June 2018 on the protection of natural persons in the processing of personal data.",
@@ -14,6 +14,7 @@ const en: LegalCopy = {
           "name, business name and city;",
           "phone / WhatsApp number and, if you provide it, email address;",
           "service needed, estimated budget, preferred contact method and project description;",
+          "if you tell us, how you heard about us, and the source of the link that brought you to the website (utm_source);",
           "limited technical information related to the submission (originating page, browser type), used for security and abuse prevention.",
         ],
       },

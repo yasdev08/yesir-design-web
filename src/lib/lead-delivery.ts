@@ -1,5 +1,6 @@
 import "server-only";
 import { createHmac } from "node:crypto";
+import fr from "@/i18n/dictionaries/fr";
 
 /** Reads a variable, tolerating stray spaces or quotes pasted into the Vercel dashboard. */
 const env = (name: string) => process.env[name]?.trim().replace(/^["']|["']$/g, "") || undefined;
@@ -25,6 +26,10 @@ export interface LeadRecord {
   budget: string | null;
   contact_method: string;
   description: string;
+  /** "How did you hear about us?" (sourceIds). */
+  source: string | null;
+  /** utm_source of the first page visited. */
+  utm_source: string | null;
   page: string | null;
   user_agent: string | null;
 }
@@ -32,6 +37,7 @@ export interface LeadRecord {
 type Channel = { name: string; send: (lead: LeadRecord) => Promise<void> };
 
 const TIMEOUT = 8000;
+const sourceLabels: Record<string, string> = fr.form.sources;
 
 async function ensureOk(res: Response, channel: string) {
   if (!res.ok) {
@@ -56,6 +62,12 @@ function webhookChannel(): Channel | null {
   };
 }
 
+/** PostgREST (PGRST204) and Postgres (42703) codes for "column does not exist". */
+async function isMissingColumn(res: Response) {
+  const body = (await res.json().catch(() => null)) as { code?: string } | null;
+  return body?.code === "PGRST204" || body?.code === "42703";
+}
+
 function supabaseChannel(): Channel | null {
   const url = env("SUPABASE_URL");
   const key = env("SUPABASE_SERVICE_ROLE_KEY");
@@ -64,17 +76,27 @@ function supabaseChannel(): Channel | null {
   return {
     name: "supabase",
     async send(lead) {
-      const res = await fetch(`${url.replace(/\/$/, "")}/rest/v1/${table}`, {
-        method: "POST",
-        headers: {
-          "content-type": "application/json",
-          apikey: key,
-          authorization: `Bearer ${key}`,
-          prefer: "return=minimal",
-        },
-        body: JSON.stringify(lead),
-        signal: AbortSignal.timeout(TIMEOUT),
-      });
+      const insert = (row: Partial<LeadRecord>) =>
+        fetch(`${url.replace(/\/$/, "")}/rest/v1/${table}`, {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            apikey: key,
+            authorization: `Bearer ${key}`,
+            prefer: "return=minimal",
+          },
+          body: JSON.stringify(row),
+          signal: AbortSignal.timeout(TIMEOUT),
+        });
+      let res = await insert(lead);
+      if (!res.ok && (await isMissingColumn(res.clone()))) {
+        // 0002_lead_source.sql has not been run yet: a request must never be lost.
+        console.error("[leads] supabase: columns source/utm_source missing — run supabase/migrations/0002_lead_source.sql. Saving without them.");
+        const { source, utm_source, ...row } = lead;
+        void source;
+        void utm_source;
+        res = await insert(row);
+      }
       await ensureOk(res, "supabase");
     },
   };
@@ -104,6 +126,8 @@ function emailChannel(): Channel | null {
         lead.budget && `Budget : ${lead.budget}`,
         `Contact préféré : ${lead.contact_method}`,
         `Langue : ${lead.locale}`,
+        lead.source && `Nous a connus par : ${sourceLabels[lead.source] ?? lead.source}`,
+        lead.utm_source && `Source du lien (utm_source) : ${lead.utm_source}`,
         "",
         lead.description,
         "",

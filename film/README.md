@@ -56,4 +56,13 @@ python styles.py toon --size 3840x2160 --samples 4
 `toon` is inked and cel-shaded, `ink` is black and white with coloured lamplight, `neon` is glowing outlines.
 Add `--draft` for a quick small version, or `--size 1080x1920` for vertical.
 
+## The YESIR DESIGN ad
+
+`ad.py` is an 11.5 s vertical toon cut with its own soundtrack. The sign, caption and cuts are constants at the top:
+
+```bash
+python ad.py            # out/yesir_ad.mp4
+python ad.py --draft    # quick check
+```
+
 `engine.py` is the renderer: triangles, shadows, sunbeams, motion blur, film look.

@@ -221,6 +221,7 @@ def body(t, cam, R, yaw, s, tall):
     for side, mesh in ((1, s['arms'][0]), (-1, s['arms'][1])):
         if side == 1: W, elbow = H, np.array([.46 * k + .02, -.46, .22])
         else: sw = np.sin(ph) * run * (1 - air); W = np.array([-.34 * k - .10 * air * k, -.40 + .10 * max(0, sw) + .22 * air - .22 * (1 - run), .50 + .20 * sw + .16 * air]) @ R + cam; elbow = np.array([-.42 * k - .04, -.56, .02 + .18 * sw + .10 * air])
+        if tall: elbow = elbow - [0, 1.3 * gone, 0]                 # the narrow frame sees lower, so drop the arms right out of it
         E = elbow @ R + cam; d = W - E; d /= np.linalg.norm(d); r = np.cross(R[1], d); r /= np.linalg.norm(r); B = np.stack([r, np.cross(d, r), d]); V, N, C, T, m = mesh; V = V * [side, 1, 1]; N = N * [side, 1, 1]; out.append((V @ B + W - d * .63, N @ B, C, T, m))
     held = 1 - ramp(t, PLACE + .7, PLACE + .8); swing = held * (.22 * run * np.sin(2 * ph + 1.1) - .55 * air * np.cos(np.pi * sj) + .05 * np.sin(2.6 * t)); side_ = held * .10 * np.sin(ph + .5) * (.3 + run); top_ = (H - np.array([0, .022, 0])) * held + hook * (1 - held)
     c, sn = np.cos(swing), np.sin(swing); c2, s2 = np.cos(side_), np.sin(side_); Q = np.array([[c2, s2, 0], [-s2, c2, 0], [0, 0, 1]]) @ np.array([[1, 0, 0], [0, c, sn], [0, -sn, c]]) @ np.array([[np.cos(yaw), 0, -np.sin(yaw)], [0, 1, 0], [np.sin(yaw), 0, np.cos(yaw)]])
@@ -329,7 +330,7 @@ class Renderer:
         self.s, self.w, self.h, self.ns = s, w, h, ns; nv, nt = len(s['town'][0]) + 20000, len(s['town'][5]) + 30000; self.W, self.N, self.C, self.S = (np.empty((nv, 3), np.float32) for _ in range(4)); self.UV = np.zeros((nv, 2), np.float32); self.T = np.empty((nt, 3), np.int32); self.M = np.empty(nt, np.uint8); self.zb = np.empty((h, w), np.float32); self.idb = np.empty((h, w), np.int32); self.noise = en.make_noise()
 
     def frame(self, i):
-        s, w, h, ns = self.s, self.w, self.h, self.ns; t0 = i / FPS; tall = h > w; img = np.zeros((h, w, 3), np.float32); g = (self.W, self.N, self.C, self.UV, self.T, self.M); nv0, nt0 = en.gather(s['town'], 0, sc.NCH, *g, 0, 0, t0, .8, 0.); f = w * .5 / np.tan(np.radians((30 if tall else 45) - (6 if tall else 13) * ramp(t0, TURN + .6, TURN + 4)))
+        s, w, h, ns = self.s, self.w, self.h, self.ns; t0 = i / FPS; tall = h > w; img = np.zeros((h, w, 3), np.float32); g = (self.W, self.N, self.C, self.UV, self.T, self.M); nv0, nt0 = en.gather(s['town'], 0, sc.NCH, *g, 0, 0, t0, .8, 0.); f = w * .5 / np.tan(np.radians((30 if tall else 45) - (0 if tall else 13) * ramp(t0, TURN + .6, TURN + 4) - 17 * tall * ramp(t0, BACK + .5, LIT + .5)))
         for k in range(ns):
             t = t0 + ((k + .5) / ns - .5) * .5 / FPS; cam, R, yaw = camera(t); parts, LP = body(t, cam, R, yaw, s, tall); nv, nt = nv0, nt0
             for V, N, C, T, m in parts: n, q = len(V), len(T); self.W[nv:nv + n] = V; self.N[nv:nv + n] = N; self.C[nv:nv + n] = C; self.UV[nv:nv + n] = 0; self.T[nt:nt + q] = T + nv; self.M[nt:nt + q] = m; nv += n; nt += q

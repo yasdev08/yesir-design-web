@@ -33,6 +33,8 @@ export function GET() {
     `- [About the agency](${url("fr", routes.about)})`,
     `- [Request a quote](${url("fr", routes.quote)})`,
     `- [Restaurants: animated TV menu + QR menu, prices and examples](${url("fr", routes.restaurants)})`,
+    `- [Illuminated signs in Oran and Mascara: how it works, FAQ](${url("fr", routes.service("enseignes-lumineuses"))})`,
+    `- [Partners: installers, electricians, decorators, architects, estate agents who refer a client needing a sign](${url("fr", routes.partners)})`,
     `- [Contact](${url("fr", routes.contact)})`,
     "",
     "## Services",

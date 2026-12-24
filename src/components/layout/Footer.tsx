@@ -60,6 +60,7 @@ export async function Footer() {
                 [routes.services, t.nav.services],
                 [routes.projects, t.nav.projects],
                 [routes.about, t.nav.about],
+                [routes.partners, t.partners.navLabel],
                 [routes.contact, t.nav.contact],
                 [routes.quote, t.common.requestQuote],
               ].map(([path, label]) => (

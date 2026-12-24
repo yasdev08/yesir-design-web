@@ -11,6 +11,7 @@ export const routes = {
   contact: "/contact",
   quote: "/devis",
   restaurants: "/restaurants",
+  partners: "/partenaires",
   privacy: "/confidentialite",
   terms: "/conditions",
 } as const;

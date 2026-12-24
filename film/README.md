@@ -45,4 +45,15 @@ after changing the code, delete the matching `out/` frame folder or old frames a
 - **World:** `scene.py` (forest), `build()` in `heron.py` (canal city) and `guardian.py` (Harlem).
 - **Sound:** `sound.py`, `write_sound()` in `heron.py` and `guardian.py`.
 
+## Other looks for Lampkeeper
+
+`styles.py` redraws the film with extra animation (birds, sparks, blown paper, speed lines):
+
+```bash
+python styles.py toon --size 3840x2160 --samples 4
+```
+
+`toon` is inked and cel-shaded, `ink` is black and white with coloured lamplight, `neon` is glowing outlines.
+Add `--draft` for a quick small version, or `--size 1080x1920` for vertical.
+
 `engine.py` is the renderer: triangles, shadows, sunbeams, motion blur, film look.

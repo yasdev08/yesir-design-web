@@ -165,7 +165,8 @@ export function LeadForm({ kind, locale, t, serviceGroups = [], initialService =
       <input type="hidden" name="kind" value={kind} />
       <input type="hidden" name="locale" value={locale} />
       <input ref={startedRef} type="hidden" name="startedAt" defaultValue="" />
-      <input ref={utmRef} type="hidden" name="utm_source" defaultValue="" />
+      {/* No defaultValue: React would write it back over the value set in the effect on every render. */}
+      <input ref={utmRef} type="hidden" name="utm_source" />
       {/* Honeypot: hidden from people, tempting for bots */}
       <div aria-hidden className="absolute -start-[9999px] h-px w-px overflow-hidden">
         <label htmlFor={`${kind}-website`}>{t.honeypot}</label>

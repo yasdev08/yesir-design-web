@@ -146,7 +146,7 @@ class Styled(g.Renderer):
         nv, nt = len(s['town'][0]) + 90000, len(s['town'][5]) + 110000          # room for the birds, embers and paper
         self.W, self.N, self.C, self.S = (np.empty((nv, 3), np.float32) for _ in range(4)); self.UV = np.zeros((nv, 2), np.float32); self.T = np.empty((nt, 3), np.int32); self.M = np.empty(nt, np.uint8)
 
-    def lens(self, t, tall): return (30 if tall else 46) - (0 if tall else 14) * ramp(t, g.TURN + .6, g.TURN + 4) - 17 * tall * ramp(t, g.BACK + .5, g.LIT + .5)       # half the view, in degrees
+    def lens(self, t, tall): return (30 if tall else 46) - (0 if tall else 14) * ramp(t, g.TURN + .6, g.TURN + 4) - 14 * tall * ramp(t, g.BACK + .5, g.LIT + .5)       # half the view, in degrees
 
     def frame(self, i, at=None):                                # 'at' shows another moment of the film at frame i
         s, w, h, ns = self.s, self.w, self.h, self.ns; t0 = i / FPS if at is None else at; tall = h > w; img = np.zeros((h, w, 3), np.float32); E = np.zeros((h, w), np.float32); nv0, nt0 = en.gather(s['town'], 0, sc.NCH, self.W, self.N, self.C, self.UV, self.T, self.M, 0, 0, t0, .8, 0.); f = w * .5 / np.tan(np.radians(self.lens(t0, tall)))

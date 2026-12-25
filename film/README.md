@@ -65,6 +65,11 @@ python ad.py            # out/yesir_ad.mp4
 python ad.py --draft    # quick check
 ```
 
+## Three styles clip
+
+`trio.py` runs the ad's cut while switching between toon, ink and neon, then shows all three signs together.
+Same options as `ad.py`.
+
 ## Sword-hit demo
 
 `hit.py` shows how a hit gets its weight: the same swing, with one more layer each time (reaction, hit-stop,

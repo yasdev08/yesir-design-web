@@ -1,11 +1,10 @@
 import { Check } from "lucide-react";
-import { digitalPresence, formatDA, qrOnly } from "@/content/pricing";
+import { digitalPresence } from "@/content/pricing";
 import type { RestaurantsCopy } from "@/content/restaurants-copy";
-import type { Locale } from "@/i18n/config";
 import { cn } from "@/lib/cn";
 import { WaLink } from "./ContactLinks";
 
-export function Pricing({ copy, locale }: { copy: RestaurantsCopy; locale: Locale }) {
+export function Pricing({ copy }: { copy: RestaurantsCopy }) {
   const p = copy.pricing;
   return (
     <section id="tarifs" aria-labelledby="pricing-title" className="bg-lp-surface text-lp-ink">
@@ -13,10 +12,11 @@ export function Pricing({ copy, locale }: { copy: RestaurantsCopy; locale: Local
         <p className="font-mono text-xs uppercase tracking-[0.16em] text-lp-blue rtl:tracking-normal">{p.eyebrow}</p>
         <h2 id="pricing-title" className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl rtl:tracking-normal">{p.title}</h2>
         <p className="mt-2 text-lp-muted-dark">{p.sub}</p>
+        <p className="mt-6 text-4xl font-bold tracking-tight rtl:tracking-normal">{p.from}</p>
+        <p className="mt-2 text-sm text-lp-muted-dark">{p.exact}</p>
 
         <ul className="mt-10 grid gap-4 md:grid-cols-3 md:items-stretch">
           {digitalPresence.packs.map((pack) => {
-            const price = formatDA(pack.price, locale);
             const highlighted = Boolean(pack.recommended);
             return (
               <li
@@ -32,12 +32,9 @@ export function Pricing({ copy, locale }: { copy: RestaurantsCopy; locale: Local
                   </span>
                 )}
                 <h3 className="text-xl font-semibold">{pack.name}</h3>
-                <p className="mt-3 text-4xl font-bold tracking-tight" dir={locale === "ar" ? undefined : "ltr"}>
-                  <span className="sr-only">{pack.name}: </span>
-                  {price}
-                </p>
+                <p className="mt-3 text-2xl font-bold tracking-tight rtl:tracking-normal">{p.screens(pack.screens)}</p>
                 <ul className="mt-6 space-y-3 text-[0.97rem]">
-                  {[p.qr, p.screens(pack.screens), p.video4k].map((item) => (
+                  {[p.qr, p.video4k].map((item) => (
                     <li key={item} className="flex items-start gap-3">
                       <Check aria-hidden className="mt-0.5 size-5 shrink-0 text-lp-blue" strokeWidth={2.25} />
                       {item}
@@ -45,12 +42,13 @@ export function Pricing({ copy, locale }: { copy: RestaurantsCopy; locale: Local
                   ))}
                 </ul>
                 <WaLink
-                  message={copy.messages.pack(pack.name, price)}
+                  message={copy.messages.pack(pack.name)}
                   track={`pricing-${pack.id}`}
                   variant={highlighted ? "primary" : "outline"}
                   className="mt-8 w-full"
                 >
-                  {p.cta(pack.name)}
+                  {p.cta}
+                  <span className="sr-only"> — {pack.name}</span>
                 </WaLink>
               </li>
             );
@@ -60,13 +58,7 @@ export function Pricing({ copy, locale }: { copy: RestaurantsCopy; locale: Local
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           <div className="rounded-card border border-zinc-200 bg-white p-6">
             <p className="text-lg font-semibold">{p.qrOnlyLine}</p>
-            <ul className="mt-3 flex flex-wrap gap-2 text-sm text-lp-muted-dark">
-              {qrOnly.tiers.map((tier) => (
-                <li key={tier.name} className="rounded-full border border-zinc-200 px-3 py-1.5">
-                  {tier.name} · <span dir={locale === "ar" ? undefined : "ltr"}>{formatDA(tier.price, locale)}</span>
-                </li>
-              ))}
-            </ul>
+            <p className="mt-1 text-sm text-lp-muted-dark">{p.exact}</p>
           </div>
           <div className="rounded-card border border-zinc-200 bg-white p-6">
             <p className="text-lg font-semibold">{p.monthly}</p>

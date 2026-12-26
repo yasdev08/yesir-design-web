@@ -11,7 +11,7 @@ export function restaurantsCopy(locale: Locale) {
   const da = (n: number) => formatDA(n, locale);
   const { min, max } = business.delivery.typicalDays;
   const maxDays = business.delivery.maxDays;
-  const packFrom = da(digitalPresence.packs[0].price);
+  const packFrom = da(digitalPresence.from);
   const qrFrom = da(qrOnly.from);
   const monthly = da(monthlyPlan.price);
 
@@ -41,7 +41,9 @@ export function restaurantsCopy(locale: Locale) {
         screens: (n: number) => (n === 1 ? "1 écran TV animé" : `${n} écrans TV animés`),
         video4k: "Vidéos livrées en 4K",
         recommended: "RECOMMANDÉ",
-        cta: (name: string) => `Choisir ${name}`,
+        cta: "Demander un devis",
+        from: `Dès ${packFrom}`,
+        exact: "Le prix exact est écrit dans votre devis.",
         qrOnlyLine: `Menu QR seul dès ${qrFrom}`,
         monthly: `Forfait mensuel : ${monthly} / mois`,
         monthlyIncludes: monthlyPlan.includes.fr,
@@ -98,7 +100,7 @@ export function restaurantsCopy(locale: Locale) {
       floating: "Écrire sur WhatsApp",
       messages: {
         base: "MENU — je viens de votre page Restaurants",
-        pack: (name: string, price: string) => `MENU — je viens de votre page Restaurants · Pack ${name} (${price})`,
+        pack: (name: string) => `MENU — je viens de votre page Restaurants · je voudrais un devis pour le pack ${name}`,
         same: (name: string) => `MENU — je veux la même chose que ${name}`,
       },
     },
@@ -123,7 +125,9 @@ export function restaurantsCopy(locale: Locale) {
         screens: (n: number) => (n === 1 ? "1 animated TV screen" : `${n} animated TV screens`),
         video4k: "Videos delivered in 4K",
         recommended: "RECOMMENDED",
-        cta: (name: string) => `Choose ${name}`,
+        cta: "Request a quote",
+        from: `From ${packFrom}`,
+        exact: "The exact price is written in your quote.",
         qrOnlyLine: `QR menu only, from ${qrFrom}`,
         monthly: `Monthly plan: ${monthly} / month`,
         monthlyIncludes: monthlyPlan.includes.en,
@@ -175,7 +179,7 @@ export function restaurantsCopy(locale: Locale) {
       floating: "Message us on WhatsApp",
       messages: {
         base: "MENU — I'm coming from your Restaurants page",
-        pack: (name: string, price: string) => `MENU — I'm coming from your Restaurants page · ${name} pack (${price})`,
+        pack: (name: string) => `MENU — I'm coming from your Restaurants page · I'd like a quote for the ${name} pack`,
         same: (name: string) => `MENU — I want the same as ${name}`,
       },
     },
@@ -200,7 +204,9 @@ export function restaurantsCopy(locale: Locale) {
         screens: (n: number) => (n === 1 ? "شاشة عرض متحرّكة واحدة" : n === 2 ? "شاشتا عرض متحرّكتان" : `${n} شاشات عرض متحرّكة`),
         video4k: "فيديوهات بدقّة 4K",
         recommended: "الأنسب",
-        cta: (name: string) => `اختر ${name}`,
+        cta: "اطلب عرض سعر",
+        from: `ابتداءً من ${packFrom}`,
+        exact: "السعر الدقيق مكتوب في عرض السعر.",
         qrOnlyLine: `قائمة QR وحدها ابتداءً من ${qrFrom}`,
         monthly: `الاشتراك الشهري: ${monthly} / شهر`,
         monthlyIncludes: monthlyPlan.includes.ar,
@@ -252,7 +258,7 @@ export function restaurantsCopy(locale: Locale) {
       floating: "راسلنا على واتساب",
       messages: {
         base: "MENU — جئت من صفحة المطاعم",
-        pack: (name: string, price: string) => `MENU — جئت من صفحة المطاعم · باقة ${name} (${price})`,
+        pack: (name: string) => `MENU — جئت من صفحة المطاعم · أريد عرض سعر لباقة ${name}`,
         same: (name: string) => `MENU — أريد مثل ${name}`,
       },
     },

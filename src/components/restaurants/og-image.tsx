@@ -15,7 +15,7 @@ export function restaurantsOgImage(locale: string) {
   const en = locale === "en";
   const title = en ? ["Animated TV menu", "+ mobile QR menu"] : ["Menu TV animé", "+ menu QR mobile"];
   const sub = en ? "for your restaurant · Oran & all of Algeria" : "pour votre restaurant · Oran & toute l'Algérie";
-  const from = `${en ? "From" : "Dès"} ${formatDA(digitalPresence.packs[0].price, en ? "en" : "fr")}`;
+  const from = `${en ? "From" : "Dès"} ${formatDA(digitalPresence.from, en ? "en" : "fr")}`;
   const cta = en ? "Send MENU on WhatsApp" : "Écrivez MENU sur WhatsApp";
   return new ImageResponse(
     (

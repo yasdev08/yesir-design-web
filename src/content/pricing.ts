@@ -5,29 +5,24 @@ type L = Record<Locale, string>;
 export interface Pack {
   id: "essentiel" | "pro" | "premium";
   name: string;
-  price: number;
   screens: number;
   recommended?: boolean;
 }
 
-/** Pack "Digital Presence" = animated TV menu + mobile QR menu. */
+/** Pack "Digital Presence" = animated TV menu + mobile QR menu. Only the starting price is public; the rest goes in the quote. */
 export const digitalPresence = {
   name: "Digital Presence",
+  from: 59000,
   packs: [
-    { id: "essentiel", name: "Essentiel", price: 59000, screens: 1 },
-    { id: "pro", name: "Pro", price: 79000, screens: 2, recommended: true },
-    { id: "premium", name: "Premium", price: 99000, screens: 3 },
+    { id: "essentiel", name: "Essentiel", screens: 1 },
+    { id: "pro", name: "Pro", screens: 2, recommended: true },
+    { id: "premium", name: "Premium", screens: 3 },
   ] satisfies Pack[],
 };
 
 /** QR menu on its own. */
 export const qrOnly = {
   from: 35000,
-  tiers: [
-    { name: "Starter", price: 35000 },
-    { name: "Standard", price: 50000 },
-    { name: "Premium", price: 75000 },
-  ],
 };
 
 export const monthlyPlan = {

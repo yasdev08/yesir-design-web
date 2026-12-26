@@ -29,7 +29,7 @@ export default async function RestaurantsPage() {
     <>
       <Hero copy={copy} />
       <Proof copy={copy} locale={locale} />
-      <Pricing copy={copy} locale={locale} />
+      <Pricing copy={copy} />
       <Projects copy={copy} locale={locale} />
       <HomeScreen copy={copy} />
       <Steps copy={copy} />

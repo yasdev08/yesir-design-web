@@ -23,7 +23,8 @@ export function restaurantsSchema(locale: Locale, copy: RestaurantsCopy, homeLab
       slogan: business.tagline[locale],
       description: copy.metaDescription,
       url,
-      image: `${url}/opengraph-image`,
+      // The restaurants preview image gets a hashed address, so use the stable business one.
+      image: absoluteUrl(`${localePath(locale, "/")}/opengraph-image`),
       logo: absoluteUrl("/icon.svg"),
       telephone: business.phone.e164,
       sameAs: Object.values(business.social),

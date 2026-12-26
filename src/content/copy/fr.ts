@@ -453,7 +453,7 @@ const fr: ContentCopy = {
       context: "Wonder Food's Maraval, à Oran, propose crêpes, gaufres et desserts spéciaux. Ses clients devaient pouvoir consulter la carte depuis leur table.",
       approach: "Un menu mobile aux couleurs de l'enseigne, organisé par catégories (Spécial, Crêpes, Gaufres…), avec photos, prix et descriptions. Il s'ouvre par QR code, sans application à installer.",
       scope: ["Menu mobile aux couleurs de la marque", "Catégories, photos, prix et descriptions", "Accès par QR code", "Mise en ligne"],
-      coverAlt: "Menu QR Wonder Food's Maraval sur téléphone : catégorie Spécial avec photos et prix.",
+      coverAlt: "Menu QR Wonder Food's Maraval sur téléphone : accueil avec la façade, et plats avec photos et prix.",
     },
     "meat-love": {
       name: "Meat Love",

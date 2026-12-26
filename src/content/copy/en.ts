@@ -404,7 +404,7 @@ const en: ContentCopy = {
       context: "Wonder Food's Maraval in Oran serves crêpes, waffles and special desserts. Customers needed to browse the menu from their table.",
       approach: "A mobile menu in the brand's colours, organised by category (Special, Crêpes, Waffles…), with photos, prices and descriptions. It opens from a QR code, with no app to install.",
       scope: ["Mobile menu in the brand's colours", "Categories, photos, prices and descriptions", "QR code access", "Go-live"],
-      coverAlt: "Wonder Food's Maraval QR menu on a phone: Special category with photos and prices.",
+      coverAlt: "Wonder Food's Maraval QR menu on a phone: opening screen with the shop front, and dishes with photos and prices.",
     },
     "meat-love": {
       name: "Meat Love",

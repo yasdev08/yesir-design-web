@@ -3,7 +3,7 @@ import { Check } from "lucide-react";
 import type { RestaurantsCopy } from "@/content/restaurants-copy";
 import { hasPublicAsset } from "@/lib/public-asset";
 
-const shot = "/projects/wonder-food/home-screen.jpg";
+const shot = "/projects/wonder-food/home-screen-v2.jpg";
 
 /** "Keep the menu on your phone": live on the Wonder Food menu, shown with a real capture. */
 export function HomeScreen({ copy }: { copy: RestaurantsCopy }) {

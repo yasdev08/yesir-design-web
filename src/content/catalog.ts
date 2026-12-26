@@ -220,8 +220,8 @@ export const projects: Project[] = [
     cover: "menu",
     featured: false,
     images: [
-      { src: "/projects/wonder-food/portfolio.jpg", width: 1600, height: 1000 },
-      { src: "/projects/wonder-food/poster.jpg", width: 586, height: 1200 },
+      { src: "/projects/wonder-food/portfolio-v2.jpg", width: 1600, height: 1000 },
+      { src: "/projects/wonder-food/poster-v2.jpg", width: 780, height: 1598 },
     ],
     url: "https://wonderfood-menu.vercel.app",
   },

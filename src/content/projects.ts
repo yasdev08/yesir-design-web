@@ -44,8 +44,8 @@ export const restaurantProjects: RestaurantProject[] = [
       ar: "قائمتك على هاتف زبائنك، بمسحة واحدة.",
     },
     video: "/projects/wonder-food/reel.mp4",
-    poster: "/projects/wonder-food/poster.jpg",
-    cover: "/projects/wonder-food/cover.jpg",
+    poster: "/projects/wonder-food/poster-v2.jpg",
+    cover: "/projects/wonder-food/cover-v2.jpg",
     place: {
       src: "/projects/wonder-food/facade.jpg",
       alt: {

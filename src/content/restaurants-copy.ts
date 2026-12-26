@@ -55,6 +55,14 @@ export function restaurantsCopy(locale: Locale) {
         live: "Voir en ligne",
         cta: "Je veux la même chose",
       },
+      homeScreen: {
+        eyebrow: "Nouveau sur le menu QR",
+        title: "Votre menu reste sur leur téléphone",
+        text: "Après une commande ou à leur visite suivante, vos clients peuvent ajouter votre menu à l'écran d'accueil de leur téléphone. Ils vous retrouvent en un clic, comme une application.",
+        note: "Rien à télécharger sur un store.",
+        where: "En ligne chez Wonder Food's Maraval",
+        alt: "Menu de Wonder Food's Maraval sur téléphone, avec le bouton pour garder le menu",
+      },
       steps: {
         eyebrow: "Comment ça marche",
         title: "5 étapes, tout se passe sur WhatsApp",
@@ -124,6 +132,14 @@ export function restaurantsCopy(locale: Locale) {
         delay: `Timeline: usually ${min} to ${max} days, up to ${maxDays} days for a large project (stated in the quote).`,
       },
       projects: { eyebrow: "Our work", title: "Restaurants already using it", live: "View live", cta: "I want the same" },
+      homeScreen: {
+        eyebrow: "New on the QR menu",
+        title: "Your menu stays on their phone",
+        text: "After an order or on their next visit, your customers can add your menu to their phone's home screen. They find you again in one tap, like an app.",
+        note: "Nothing to download from an app store.",
+        where: "Live at Wonder Food's Maraval",
+        alt: "Wonder Food's Maraval menu on a phone, with the button to keep the menu",
+      },
       steps: {
         eyebrow: "How it works",
         title: "5 steps, all on WhatsApp",
@@ -193,6 +209,14 @@ export function restaurantsCopy(locale: Locale) {
         delay: `الأجل: من ${min} إلى ${max} أيام عادةً، وحتى ${maxDays} يومًا للمشاريع الكبيرة (يُكتب في عرض السعر).`,
       },
       projects: { eyebrow: "إنجازاتنا", title: "مطاعم تستعملها بالفعل", live: "شاهد على الإنترنت", cta: "أريد مثلها" },
+      homeScreen: {
+        eyebrow: "جديد في قائمة QR",
+        title: "قائمتك تبقى على هاتف زبائنك",
+        text: "بعد الطلب أو في الزيارة التالية، يمكن لزبائنك إضافة قائمتك إلى الشاشة الرئيسية لهواتفهم. يعودون إليك بلمسة واحدة، مثل تطبيق.",
+        note: "لا حاجة إلى التحميل من متجر التطبيقات.",
+        where: "متاح الآن لدى Wonder Food's Maraval",
+        alt: "قائمة Wonder Food's Maraval على الهاتف مع زرّ الاحتفاظ بالقائمة",
+      },
       steps: {
         eyebrow: "كيف نعمل",
         title: "5 خطوات، وكل شيء عبر واتساب",

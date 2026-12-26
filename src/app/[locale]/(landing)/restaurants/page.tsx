@@ -9,6 +9,7 @@ import { Hero } from "@/components/restaurants/Hero";
 import { Proof } from "@/components/restaurants/Proof";
 import { Pricing } from "@/components/restaurants/Pricing";
 import { Projects } from "@/components/restaurants/Projects";
+import { HomeScreen } from "@/components/restaurants/HomeScreen";
 import { Steps } from "@/components/restaurants/Steps";
 import { Faq } from "@/components/restaurants/Faq";
 import { FinalCta } from "@/components/restaurants/FinalCta";
@@ -30,6 +31,7 @@ export default async function RestaurantsPage() {
       <Proof copy={copy} locale={locale} />
       <Pricing copy={copy} locale={locale} />
       <Projects copy={copy} locale={locale} />
+      <HomeScreen copy={copy} />
       <Steps copy={copy} />
       <Faq copy={copy} />
       <FinalCta copy={copy} locale={locale} />

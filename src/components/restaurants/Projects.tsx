@@ -36,6 +36,14 @@ export function Projects({ copy, locale }: { copy: RestaurantsCopy; locale: Loca
                   ))}
                 </ul>
               )}
+              {project.place && hasPublicAsset(project.place.src) && (
+                <figure className="px-4 pt-4">
+                  <div className="relative aspect-[2/1] overflow-hidden rounded-md border border-lp-line">
+                    <Image src={project.place.src} alt={project.place.alt[locale]} fill sizes="(min-width: 768px) 530px, 92vw" className="object-cover" />
+                  </div>
+                  <figcaption className="mt-2 text-sm text-lp-muted">{project.place.caption[locale]}</figcaption>
+                </figure>
+              )}
               <div className="flex flex-1 flex-col p-5">
                 <h3 className="text-xl font-semibold">{project.name}</h3>
                 <p className="mt-1 text-sm text-lp-sky">{project.kind[locale]}</p>

@@ -18,6 +18,8 @@ export interface RestaurantProject {
   cover: string;
   /** Extra captures shown under the cover, with their aspect ratio. */
   gallery?: { aspect: "16/9" | "9/16"; images: string[] };
+  /** Photo of the client's premises. The caption must say what YESIR made there. */
+  place?: { src: string; alt: L; caption: L };
   live?: string;
 }
 
@@ -44,6 +46,19 @@ export const restaurantProjects: RestaurantProject[] = [
     video: "/projects/wonder-food/reel.mp4",
     poster: "/projects/wonder-food/poster.jpg",
     cover: "/projects/wonder-food/cover.jpg",
+    place: {
+      src: "/projects/wonder-food/facade.jpg",
+      alt: {
+        fr: "Façade de Wonder Food's Maraval, à Oran",
+        en: "Shop front of Wonder Food's Maraval, in Oran",
+        ar: "واجهة Wonder Food's Maraval في وهران",
+      },
+      caption: {
+        fr: "Le restaurant, à Maraval. Notre travail : le menu QR.",
+        en: "The restaurant, in Maraval. Our work: the QR menu.",
+        ar: "المطعم في مرافال. عملنا: قائمة QR.",
+      },
+    },
     live: "https://wonderfood-menu.vercel.app",
   },
   {

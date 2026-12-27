@@ -89,7 +89,7 @@ export const categories: Category[] = [
     tier: "core",
     index: "01",
     services: ["creation-site-web", "site-e-commerce", "applications-web"],
-    photo: { src: "/projects/cyno-protection-service/portfolio.jpg", width: 1600, height: 1000, project: "cyno-protection-service" },
+    photo: { src: "/projects/cyno-protection-service/portfolio-v2.jpg", width: 1600, height: 1000, project: "cyno-protection-service" },
   },
   {
     id: "signage",
@@ -207,9 +207,10 @@ export const projects: Project[] = [
     cover: "web",
     featured: true,
     images: [
-      { src: "/projects/cyno-protection-service/portfolio.jpg", width: 1600, height: 1000 },
-      { src: "/projects/cyno-protection-service/home.jpg", width: 413, height: 893 },
-      { src: "/projects/cyno-protection-service/services.jpg", width: 413, height: 893 },
+      { src: "/projects/cyno-protection-service/portfolio-v2.jpg", width: 1600, height: 1000 },
+      { src: "/projects/cyno-protection-service/home-v2.jpg", width: 780, height: 1688 },
+      { src: "/projects/cyno-protection-service/services-v2.jpg", width: 780, height: 1688 },
+      { src: "/projects/cyno-protection-service/devis-v2.jpg", width: 780, height: 1688 },
     ],
   },
   {

@@ -20,6 +20,8 @@ export interface RestaurantProject {
   gallery?: { aspect: "16/9" | "9/16"; images: string[] };
   /** Photo of the client's premises. The caption must say what YESIR made there. */
   place?: { src: string; alt: L; caption: L };
+  /** Measured result, published with the client's agreement. Always give its source and date. */
+  result?: { value: string; label: L; source: L };
   live?: string;
 }
 
@@ -58,6 +60,11 @@ export const restaurantProjects: RestaurantProject[] = [
         en: "The restaurant, in Maraval. Our work: the QR menu.",
         ar: "المطعم في مرافال. عملنا: قائمة QR.",
       },
+    },
+    result: {
+      value: "250",
+      label: { fr: "clics depuis Google en 28 jours", en: "clicks from Google in 28 days", ar: "نقرة من Google خلال 28 يومًا" },
+      source: { fr: "Source : Google Search Console, 26 décembre 2026", en: "Source: Google Search Console, 26 December 2026", ar: "المصدر: Google Search Console، 26 ديسمبر 2026" },
     },
     live: "https://wonderfood-menu.vercel.app",
   },

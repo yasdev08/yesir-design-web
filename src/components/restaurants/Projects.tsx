@@ -48,6 +48,15 @@ export function Projects({ copy, locale }: { copy: RestaurantsCopy; locale: Loca
                 <h3 className="text-xl font-semibold">{project.name}</h3>
                 <p className="mt-1 text-sm text-lp-sky">{project.kind[locale]}</p>
                 <p className="mt-3 text-lp-muted">{project.line[locale]}</p>
+                {project.result && (
+                  <div className="mt-5 border-t border-lp-line pt-5">
+                    <p className="flex flex-wrap items-baseline gap-x-3">
+                      <span className="text-4xl font-bold tracking-tight">{project.result.value}</span>{" "}
+                      <span className="font-medium">{project.result.label[locale]}</span>
+                    </p>
+                    <p className="mt-1 text-sm text-lp-muted">{project.result.source[locale]}</p>
+                  </div>
+                )}
                 <div className="mt-auto flex flex-col gap-3 pt-6 sm:flex-row sm:items-center">
                   <WaLink message={copy.messages.same(project.name)} track={`project-${project.slug}`} className="w-full sm:w-auto">
                     {pr.cta}

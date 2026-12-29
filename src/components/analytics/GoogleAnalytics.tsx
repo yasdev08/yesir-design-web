@@ -17,6 +17,13 @@ export const GA_ID = (process.env.NEXT_PUBLIC_GA_ID ?? business.gaMeasurementId)
 /** Google Tag Manager container (GTM-XXXXXXX). Empty string disables GTM. */
 export const GTM_ID = (process.env.NEXT_PUBLIC_GTM_ID ?? business.gtmContainerId).trim();
 
+/** Counts one lead in GA4 and GTM. Never pass personal data here. */
+export function trackLead(method: "whatsapp" | "phone" | "form", section: string) {
+  const params = { method, section, page_path: window.location.pathname, ...storedUtm() };
+  if (GA_ID) window.gtag?.("event", "generate_lead", params);
+  if (GTM_ID) (window.dataLayer = window.dataLayer || []).push({ event: "generate_lead", ...params });
+}
+
 /**
  * Site-wide Google Analytics 4:
  * - page_view on load; client-side navigations are counted by GA4's
@@ -24,6 +31,10 @@ export const GTM_ID = (process.env.NEXT_PUBLIC_GTM_ID ?? business.gtmContainerId
  * - generate_lead on every WhatsApp (wa.me) or phone (tel:) click, with
  *   method = whatsapp | phone and section = the link's data-track (or "site").
  *   Mark generate_lead as a key event in GA4 to count leads.
+ * - generate_lead with method = form when a quote or contact form is delivered
+ *   (sent by LeadForm through trackLead). A link with data-lead-counted is
+ *   skipped: that person was already counted by the form.
+ * No name, phone number or message is ever sent.
  * gtag.js loads after the page is interactive; queued events are replayed.
  *
  * Google Tag Manager (when GTM_ID is set) loads the container and receives
@@ -36,13 +47,11 @@ export function GoogleAnalytics() {
     if (!GA_ID && !GTM_ID) return;
     const onClick = (event: MouseEvent) => {
       const link = (event.target as Element | null)?.closest?.<HTMLAnchorElement>("a[href]");
-      if (!link) return;
+      if (!link || link.dataset.leadCounted !== undefined) return;
       const href = link.getAttribute("href") ?? "";
       const method = href.startsWith("https://wa.me/") ? "whatsapp" : href.startsWith("tel:") ? "phone" : null;
       if (!method) return;
-      const params = { method, section: link.dataset.track ?? "site", page_path: window.location.pathname, ...storedUtm() };
-      if (GA_ID) window.gtag?.("event", "generate_lead", params);
-      if (GTM_ID) (window.dataLayer = window.dataLayer || []).push({ event: "generate_lead", ...params });
+      trackLead(method, link.dataset.track ?? "site");
     };
     document.addEventListener("click", onClick, { capture: true });
     return () => document.removeEventListener("click", onClick, { capture: true });

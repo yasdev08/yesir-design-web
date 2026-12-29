@@ -10,6 +10,7 @@ import type { Locale } from "@/i18n/config";
 import { budgetIds, contactMethodIds, emptyLead, formFields, OTHER_SERVICE, sourceIds, validateLead, type FieldError, type LeadErrors, type LeadField, type LeadInput, type LeadKind, type LeadResult } from "@/lib/leads";
 import { firstUtmSource } from "@/lib/first-utm";
 import { cn } from "@/lib/cn";
+import { trackLead } from "@/components/analytics/GoogleAnalytics";
 import { Arrow, buttonClasses } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/ChannelIcon";
 
@@ -61,6 +62,11 @@ export function LeadForm({ kind, locale, t, serviceGroups = [], initialService =
     if (startedRef.current && !startedRef.current.value) startedRef.current.value = String(Date.now());
     if (utmRef.current) utmRef.current.value = firstUtmSource();
   }, []);
+
+  // Count the lead once per confirmed delivery, never on an error.
+  useEffect(() => {
+    if (result.status === "success") trackLead("form", kind);
+  }, [result, kind]);
 
   // Move focus to the result so screen-reader and keyboard users notice it.
   useEffect(() => {
@@ -132,7 +138,7 @@ export function LeadForm({ kind, locale, t, serviceGroups = [], initialService =
         <p className="mt-4 font-mono text-xs text-fg-subtle" dir="ltr">REF. {result.reference}</p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           {wa && (
-            <a href={wa} target="_blank" rel="noopener noreferrer" className={buttonClasses("secondary", "md")}>
+            <a href={wa} data-lead-counted target="_blank" rel="noopener noreferrer" className={buttonClasses("secondary", "md")}>
               <WhatsAppIcon className="text-[#25d366]" />
               {t.result.continueWhatsapp}
             </a>
